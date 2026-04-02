@@ -1,0 +1,4323 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{longtable,booktabs}
+%\usepackage[margin=2.5cm,marginpar=2cm]{geometry}
+%\usepackage{varioref}
+\usepackage{mathtools}
+%\usepackage{graphicx}
+%\usepackage{showkeys}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+\usepackage{stackrel}
+%\usetikzlibrary{arrows.meta,positioning}
+\usepackage{todonotes}
+%\usepackage{cleveref}
+
+% Showkey work with cleveref:
+%\usepackage{Xy-pic}
+%\usepackage{xymatrix}
+
+%% Prevent overflow of line
+\setlength\emergencystretch{\hsize}
+
+%\usepackage{verbatim}
+%\usepackage{enumerate}
+\usepackage{multirow}
+\usepackage[normalem]{ulem}
+
+%\newcommand\hmmax{0}
+
+%\usepackage[abbrev]{amsrefs}
+%\usepackage{amsrefs}
+\usepackage{amsthm}
+
+\usepackage{graphicx}
+\usepackage{braket}
+%\usepackage[pointedenum]{paralist}
+%\usepackage{paralist}
+\usepackage{enumitem}
+\usepackage[all,cmtip]{xy}
+\usepackage{rotating}
+
+\usepackage[cmyk,table]{xcolor}
+%\usepackage{mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{matrix,arrows,decorations.pathreplacing,decorations.pathmorphing,cd,calc,patterns,patterns.meta}
+\usepackage{comment}
+
+\usepackage{accents}
+
+%% FONTS
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathrsfs}
+%\usepackage{unicode-math}
+%\usepackage{bbold}
+\usepackage{mathbbol}
+
+% \DeclareSymbolFontAlphabet{\amsmathbb}{AMSb}%
+\usepackage{bbm}
+
+%% STIX Font seems not work with arxiv
+%\usepackage{stix}
+
+%\usepackage[abbrev]{amsrefs}
+
+%\usepackage{biblatex}
+%\addbibresource{Thetacell.bib}
+
+
+
+\definecolor{refkey}{gray}{.3}
+\definecolor{labelkey}{gray}{.3}
+
+
+
+
+% \def\cone{\ding{172}}/Users/lokehungyean/Desktop/Google Chrome.app
+% \def\ctwo{\ding{173}}
+% \def\cthree{\ding{174}}
+% \def\cfour{\ding{175}}
+% \def\cfive{\ding{176}}
+
+\def\mand{\quad \text{and}\quad}
+
+
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\cqq}{\mathscr{D}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\rSp}{\mathrm{Sp}}
+\newcommand{\rO}{\mathrm{O}}
+\newcommand{\rsym}{\mathrm{sym}}
+\newcommand{\rskew}{\mathrm{skew}}
+\newcommand{\fraksp}{\mathfrak{sp}}
+\newcommand{\frakso}{\mathfrak{so}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\rhopst}{\rho'^*}
+\newcommand{\Rad}{\mathrm{Rad}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\Hol}{\mathrm{Hol}}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\AV}{\mathrm{AV}}
+\newcommand{\VC}{\mathrm{V}_\bC}
+\newcommand{\bfv}{\mathbf{v}}
+\newcommand{\depth}{\mathrm{depth}}
+\newcommand{\wtH}{\widetilde{H}}
+\newcommand{\wtM}{\widetilde{M}}
+\newcommand{\wtMone}{{\widetilde{M}^{(1,1)}}}
+\newcommand{\nullpp}{N(\fpp'^*)}
+\newcommand{\nullp}{N(\fpp^*)}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\GGP}{\mathrm{GGP}}
+\newcommand{\KZ}{K_0}
+
+\DeclareMathOperator{\Mod}{Mod}
+
+\def\bfone{\mathbf{1}}
+\def\bbone{\mathbbm{1}}
+\newcommand{\piSigma}{\pi_\Sigma}
+\newcommand{\piSigmap}{\pi'_\Sigma}
+
+
+\newcommand{\sfVprime}{\mathsf{V}^\prime}
+\newcommand{\sfVdprime}{\mathsf{V}^{\prime \prime}}
+\newcommand{\gminusone}{\mathfrak{g}_{-\frac{1}{m}}}
+
+\newcommand{\eva}{\mathrm{eva}}
+
+% \newcommand\iso{\xrightarrow{
+%    \,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+\def\Ueven{{U_{\rm{even}}}}
+\def\Uodd{{U_{\rm{odd}}}}
+\def\ttau{\tilde{\tau}}
+\def\Wcp{W}
+\def\Kur{{K^{\mathrm{u}}}}
+
+
+\providecommand{\bcN}{{\overline{\cN}}}
+\providecommand{\bcO}{{\overline{\cO}}}
+
+\def\olC{\overline{C}}
+\def\olF{\overline{F}}
+\def\olcCp{\overline{\cC'}}
+
+\def\Mpii{M'^{(1,1)}}
+\def\Mptz{M'^{(2,0)}}
+\def\Mpzt{M'^{(0,2)}}
+\def\mpii{\fmm'^{(1,1)}}
+\def\mptz{\fmm'^{(2,0)}}
+\def\mpzt{\fmm'^{(0,2)}}
+\def\bcOp{\overline{\cO'}}
+\newcommand{\lb}{\left(} \newcommand{\rb}{\right)}
+
+\def\frakN{\mathfrak{N}}
+\def\topform{\mbox{$\bigwedge^{\! \mathrm{top} \, }$}}
+
+\def\barbB{\overline{\bB}}
+\def\barbH{\overline{\bH}}
+
+\def\barxi{{\overline{\xi}}}
+\def\Stab{{\rm Stab}}
+\def\ad{{\rm ad}}
+\def\id{{\rm id}}
+\def\idCx{\id_{\bC^\times}}
+\def\tv{\bfone}
+\def\sgn{{\rm sgn}}
+\def\gcd{{\rm gcd}}
+
+\def\psiS{\psi^S}
+
+\makeatletter
+\def\inn#1#2{\left\langle 
+\def\ta{#1}\def\tb{#2}
+\ifx\ta\@empty{\;} \else {\ta}\fi ,
+\ifx\tb\@empty{\;} \else {\tb}\fi
+\right\rangle} 
+\makeatother
+
+% \makeatletter
+% \def\binn#1#2{\left\lAngle 
+%       \def\ta{#1}\def\tb{#2}
+%       \ifx\ta\@empty{\;} \else {\ta}\fi ,
+%       \ifx\tb\@empty{\;} \else {\tb}\fi
+%       \right\rAngle} 
+% \makeatother
+
+\makeatletter
+\def\binn#1#2{\overline{\inn{#1}{#2}}} 
+\makeatother
+
+
+\def\si#1{{}^i \! #1} 
+\def\sj#1{{}^j \! #1}
+
+\def\innuga#1#2{\inn{#1}{#2}_{V_\Gamma}}
+\def\innw#1#2{\inn{#1}{#2}_{W}}
+\def\innv#1#2{\inn{#1}{#2}_{V}}
+\def\innvv#1#2{\inn{#1}{#2}_{\bV}}
+\def\innvl#1#2{\inn{#1}{#2}_{V_l}}
+\def\innvz#1#2{\inn{#1}{#2}_{V_0}}
+\def\innvp#1#2{\inn{#1}{#2}_{V'}}
+\def\innvpl#1#2{\inn{#1}{#2}_{V'_{l'}}}
+\def\innGa#1#2{\inn{#1}{#2}_{\Gamma}}
+\def\innGap#1#2{\inn{#1}{#2}_{-\Gamma'}}
+\def\binnGa#1#2{\binn{#1}{#2}_{\Gamma}}
+\def\binnGap#1#2{\binn{#1}{#2}_{-\Gamma'}}
+
+% choose one of then 
+\def\simrightarrow{\iso}
+\def\surj{\xrightarrow{\hspace*{1.5em}}\!\!\!\!\!\to}
+%\def\simrightarrow{\xrightarrow{\sim}}
+
+\newcommand\iso{\xrightarrow{
+\,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+\newcommand\riso{\xleftarrow{
+\,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+
+
+
+
+\def\abs#1{\left|{#1}\right|}
+\def\norm#1{{\left\|{#1}\right\|}}
+\def\Sp{{\rm Sp}}
+\def\Rep{\mathcal{R}}
+\def\Rep{\mathrm{Rep}}
+\def\rSp{{\rm Sp}}
+\def\SL{{\rm SL}}
+\def\sl{{\frak{sl}}}
+\def\O{{\rm O}}
+\def\rmT{{\rm T}}
+\def\rmS{{\rm S}}
+\def\rmSK{{\rm S}_K}
+\def\SO{{\rm SO}}
+\def\det{{\rm det}}
+
+\def\NV{{\cN_{\bV}}}
+\def\tNV{{\widetilde{\cN}_{\bV}}}
+
+%% Define symboles 
+\usepackage{xparse}
+\def\usecsname#1{\csname #1\endcsname}
+\def\useLetter#1{#1}
+\def\usedbletter#1{#1#1}
+
+
+\usepackage{stackengine}
+\stackMath
+\newcommand\tsup[2][2]{%
+ \def\useanchorwidth{T}%
+  \ifnum#1>1%
+    \stackon[-1.3ex]{\tsup[\numexpr#1-1\relax]{#2}}{\mathchar"307E}%
+  \else%
+    \stackon[-1ex]{#2}{\mathchar"307E}%
+  \fi%
+}
+
+% \def\useCSf#1{\csname f#1\endcsname}
+
+\ExplSyntaxOn 
+
+\def\mydefol#1#2#3{\expandafter\def\csname ol#3{#1}\endcsname{\overline{#2{#1}}}}
+\def\mydefbar#1#2#3{\expandafter\def\csname bar#3{#1}\endcsname{\bar{#2{#1}}}}
+\def\mydefhat#1#2#3{\expandafter\def\csname hat#3{#1}\endcsname{\hat{#2{#1}}}}
+\def\mydefwh#1#2#3{\expandafter\def\csname wh#3{#1}\endcsname{\widehat{#2{#1}}}}
+\def\mydeft#1#2#3{\expandafter\def\csname t#3{#1}\endcsname{\tilde{#2{#1}}}}
+\def\mydefu#1#2#3{\expandafter\def\csname u#3{#1}\endcsname{\underline{#2{#1}}}}
+\def\mydefr#1#2#3{\expandafter\def\csname r#3{#1}\endcsname{\mathrm{#2{#1}}}}
+\def\mydefb#1#2#3{\expandafter\def\csname b#3{#1}\endcsname{\mathbb{#2{#1}}}}
+\def\mydefwt#1#2#3{\expandafter\def\csname wt#3{#1}\endcsname{{\widetilde{#2{#1}}}}}
+\def\mydeff#1#2#3{\expandafter\def\csname f#3{#1}\endcsname{\mathfrak{#2{#1}}}}
+\def\mydefbf#1#2#3{\expandafter\def\csname bf#3{#1}\endcsname{\mathbf{#2{#1}}}}
+\def\mydefc#1#2#3{\expandafter\def\csname c#3{#1}\endcsname{\mathcal{#2{#1}}}}
+\def\mydefsf#1#2#3{\expandafter\def\csname sf#3{#1}\endcsname{\mathsf{#2{#1}}}}
+\def\mydefs#1#2#3{\expandafter\def\csname s#3{#1}\endcsname{\mathscr{#2{#1}}}}
+\def\mydefcks#1#2#3{\expandafter\def\csname cks#3{#1}\endcsname{{\check{
+\csname s#2{#1}\endcsname}}}}
+\def\mydefckc#1#2#3{\expandafter\def\csname ckc#3{#1}\endcsname{{\check{
+\csname c#2{#1}\endcsname}}}}
+\def\mydefck#1#2#3{\expandafter\def\csname ck#3{#1}\endcsname{{\check{#2{#1}}}}}
+
+
+\NewDocumentCommand{\doGreek}{m}
+{
+\clist_map_inline:nn {alpha,beta,gamma,Gamma,delta,Delta,epsilon,varepsilon,zeta,eta,theta,vartheta,Theta,iota,kappa,lambda,Lambda,mu,nu,xi,Xi,pi,Pi,rho,sigma,varsigma,Sigma,tau,upsilon,Upsilon,phi,varphi,Phi,chi,psi,Psi,omega,Omega,tG} {#1{##1}{\usecsname}{\useLetter}} 
+}
+
+\NewDocumentCommand{\doAtZ}{m}
+{
+\clist_map_inline:nn {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {#1{##1}{\useLetter}{\useLetter}} 
+}
+\NewDocumentCommand{\doatz}{m}
+{
+\clist_map_inline:nn {a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z} {#1{##1}{\useLetter}{\usedbletter}} 
+}
+
+\NewDocumentCommand{\doallAtZ}{}
+{
+\clist_map_inline:nn {mydefol,mydefsf,mydeft,mydefu,mydefwh,mydefhat,mydefr,mydefwt,mydeff,mydefb,mydefbf,mydefc,mydefs,mydefck,mydefcks,mydefckc,mydefbar} {\doAtZ{\csname ##1\endcsname}}
+}
+\NewDocumentCommand{\doallatz}{}
+{
+\clist_map_inline:nn {mydefol,mydefsf,mydeft,mydefu,mydefwh,mydefhat,mydefr,mydefwt,mydeff,mydefb,mydefbf,mydefc,mydefs,mydefck,mydefbar} {\doatz{\csname ##1\endcsname}}
+}
+
+\NewDocumentCommand{\doallGreek}{}
+{
+\clist_map_inline:nn {mydefol,mydefck,mydefwt,mydeft,mydefwh,mydefbar,mydefu} {\doGreek{\csname ##1\endcsname}}
+}
+
+\NewDocumentCommand{\doGroups}{m}
+{
+\clist_map_inline:nn {GL,Sp,rO,rU,fgl,fsp,foo,fuu,fkk,fuu,ufkk,uK} {#1{##1}{\usecsname}{\useLetter}} 
+}
+\NewDocumentCommand{\doallGroups}{}
+{
+\clist_map_inline:nn {mydefol,mydeft,mydefu,mydefwh,mydefhat,mydefwt,mydefck,mydefbar} {\doGroups{\csname ##1\endcsname}}
+}
+
+
+\doallAtZ
+\doallatz
+\doallGreek
+\doallGroups
+\ExplSyntaxOff
+
+
+\def\wtGL{\widetilde{\GL}}
+\def\wtSp{\widetilde{\rSp}}
+\def\tSp{\tilde{\rSp}}
+
+\def\td{{\tilde{d}}}
+
+
+\def\teta{{\widetilde{\eta}}}
+\def\tSigma{{\widetilde{\Sigma}}}
+\def\tSigmap{{\widetilde{\Sigma}'}}
+\def\trho{{\tilde{\rho}}}
+\def\tiota{{\widetilde{\iota}}}
+\def\biota{{\,\bar{\iota}\,}}
+
+
+\def\sfGL{\mathsf{GL}}
+\def\GL{\mathrm{GL}}
+\def\wtSp{\widetilde{\mathrm{Sp}}}
+\def\fsp{{\mathfrak{sp}}}
+\def\fgl{{\mathfrak{gl}}}
+
+\def\Id{\mathrm{Id}}
+\def\Ann{{\mathrm{Ann}\,}}
+\def\Isom{{\rm Isom}}
+\def\Ker{{\rm Ker}\,}
+\def\Lie{{\rm Lie}}
+\def\Im{{\rm Im\,}}
+\def\Mat{{\rm Mat}}
+\def\Ind{{\rm Ind}}
+\def\ind{{\rm ind}}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\triv}{triv}
+\DeclareMathOperator{\IC}{IC}
+\DeclareMathOperator{\Shuff}{Shuff}
+\DeclareMathOperator{\NI}{NI}
+\DeclareMathOperator{\PI}{PI}
+
+\def\Supp{\mathrm{Supp}}
+\def\Sym{\mathrm{Sym}}
+\def\Alt{\mathrm{Alt}}
+\def\Gr{\mathrm{Gr\,}}
+\def\codim{\mathrm{codim}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Norm}{Norm}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\an}{an}
+
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\St}{St}
+
+\def\lD{\cD}
+\def\nD{\mathring{\lD}}
+\def\nrho{\mathring{\rho}}
+\def\nnrho{{\ddot{\rho}}}
+\def\tD{\widetilde{\lD}}
+\def\tnD{\widetilde{\nD}}
+\def\tpiD{\tpi_{\tD}}
+\def\tpiDp{\tpi'_{\tD'}}
+\def\etaSigma{\eta_{\Sigma}}
+\def\tetaSigma{\teta_{\tSigma}}
+\def\etaSigmap{\eta'_{\Sigma'}}
+\def\tetaSigmap{\teta'_{\tSigma'}}
+\def\etaD{\eta_{\lD}}
+\def\tetaD{\teta_{\tD}}
+\def\etanD{\eta_{\nD}}
+\def\etaaanD{\eta_{\aanD}}
+\def\etabbnD{\eta_{\bbnD}}
+\def\tetanD{\teta_{\tnD}}
+
+\def\nosizesub#1#2{{{#1}_{\makebox[0pt][l]{$\scriptstyle {#2}$}}}}
+
+% editing macros. 
+\long\def\okay#1{\ifcsname highlightokay\endcsname 
+{\color{red} #1}
+\else
+{#1}
+\fi
+}
+\long\def\mjj#1{{{\color{purple}MJJ: #1}}}
+\long\def\qcl#1{{{\color{green}QCL: #1}}}
+%\long\def\zjl#1{{{\color{blue}ZJL: #1}}}
+\long\def\Yun#1{{{\color{brown}Yun: #1}}}
+\def\LSG{\widehat{\mathcal{N}}_G}
+\def\LSGO{\widehat{\mathcal{N}}_{G^\circ}}
+\def\LSGS{\widehat{\mathcal{N}}_{G^{\star}}}
+\def\LSGi{\widehat{\mathcal{N}}_{G_i}}
+
+\newcommand{\zjl}[2][]{\if\relax\detokenize{#1}\relax{\color{blue}\vspace{0em}{ZJL:}#2}\else\ifx#1h\relax\else{\color{blue}\vspace{0em}{ZJL}#2}\fi\fi
+}
+
+%\long\def\zjl#1{\relax}
+%\long\def\qcl#1{\relax}
+%\long\def\zjl#1{\relax}
+
+\long\def\mjjd#1#2{{\color{purple} #1 \sout{#2}}}
+
+\long\def\mv#1{{{\color{red} {\bf move to a proper place:} #1}}}
+\long\def\delete#1{}
+
+%\reversemarginpar
+\newcommand{\mjjc}[1]{\marginpar{\color{green}MJJ: \tiny #1 \mbox{--ma}}}
+\newcommand{\zjlc}[1]{\marginpar{\color{purple}ZJL: \tiny #1 \mbox{--zou}}}
+\newcommand{\qclc}[1]{\marginpar{\color{blue}QCL: \tiny #1 \mbox{--qiu}}}
+
+\newcommand{\trivial}[2][]{\if\relax\detokenize{#1}\relax {\color{red} \vspace{0em} {[} #2 {]}} \else\ifx#1h\ifcsname showtrivial\endcsname{\color{orange} \vspace{0em} {[}  #2 {]}}\fi\else {\red Wrong argument!} \fi\fi}
+
+\def\floor#1{{\lfloor #1 \rfloor}}
+\def\ceil#1{{\lceil #1 \rceil}}
+\def\foo{{\mathfrak{o}}}
+\def\sV{{\mathscr{V}}}
+\def\tjj{{\tilde{j}}}
+\def\wtA{{\widetilde{A}}}
+\def\iinn#1#2{\ll#1,#2\gg}
+\def\fF{{\mathfrak{F}}}
+\def\fM{{\mathfrak{M}}}
+\def\Hom{{\mathrm{Hom}}}
+
+\def\tww{{\tilde{w}}}
+\def\tgg{{\tilde{g}}}
+\def\hG{{\hat{G}}}
+\def\LG{{{}^LG}}
+\def\LN{{{}^LN}}
+\def\hn{{\hat{n}}}
+\def\hns{{\hat{n}_s}}
+\def\hnt{{\hat{n}_t}}
+
+
+\def\sW{{\mathscr{W}}}
+\def\Stab{{\mathrm{Stab}}}
+\def\Sp{{\mathrm{Sp}}}
+\def\cX{{\mathcal{X}}}
+\def\cW{{\mathcal{W}}}
+\def\rG{{\mathrm{G}}}
+
+\def\Xllp{{{\mathsf{X}}_{\lambda,\lambda'}}}
+\def\Pil{{\pi_{\lambda,\check{\rho}}}}
+\def\Pilp{{\pi'_{\lambda',\rho'}}}
+
+\def\tpiSigma{\tpi_{\tSigma}}
+\def\tpiSigmap{\tpi'_{\tSigma'}}
+\def\tpiSigmapp{\tpi'_{\tSigma''}}
+
+
+\def\wteta{{\widetilde{\eta}}}
+\def\wtdoteta{{\widetilde{\dot{\eta}}}}
+\def\wtpi{{\widetilde{\pi}}}
+\def\tpidotSigma{\tpi_{\dot{\tSigma}}}
+\def\tpiSigmap{{\tpi'_{\tSigma'}}}
+\def\tpiSigmapp{{\tpi'_{\tSigma''}}}
+
+\def\Latto{{\mathrm{Latt^1}}}
+
+
+\def\half{{\frac{1}{2}}}
+\def\quarter{{\frac{1}{4}}}
+\def\third{{\frac{1}{3}}}
+\def\halfm{{\frac{m}{2}}}
+\def\halfmm{{\frac{m-1}{2}}}
+\def\fracmm{{\frac{1}{m}}}
+\def\fracdmm{{\frac{1}{2m}}}
+
+\def\cdt{{c}}
+\def\bPsi{{\overline{\Psi}}}
+\def\bpsi{{\overline{\psi}}}
+
+\def\vG{{\overrightarrow{G}}}
+\def\vrr{{\overrightarrow{r}}}
+\def\vphi{{\overrightarrow{\phi}}}
+
+\def\Cent#1#2{{\mathrm{Z}_{#1}({#2})}}
+\NewDocumentCommand\cent{m o}{ 
+\IfValueTF{#2}{\mathrm{Z}_{#1}({#2})
+}{\mathrm{Z}({#1})}
+}
+\def\omegaGa{\omega_\Gamma}
+
+\def\bomega{{\overline{\omega}}}
+\def\bomegab{\overline{\omega}_{\bfbb}}
+\def\bomegabz{\overline{\omega}_{\bfbbz}}
+
+\def\bcB{\overline{\cB}}
+\def\bcH{\overline{\cH}}
+\def\bcM{\overline{\cM}}
+
+\def\Dmix{D_m^b}
+\def\Dtate{D^{\mathrm{Tate}}}
+\def\Htate{\cH^{\mathrm{Tate}}}
+\def\Mtate{\cM^{\mathrm{Tate}}}
+\def\NL{\cN_{\bL}}
+\def\NLp{\cN_{\bL'}}
+\def\Ql{\overline{\bQ_\ell}}
+\def\fmix{f^{\mathrm{mix}}}
+\def\fmix{{\bar{f}}}
+\def\fmixq{{\fmix_{\sqrt{q}}}}
+\def\barcH{\bar{\cH}}
+\def\sp{\mathfrak{sp}}
+\def\spq{\sp_{\sqrt{q}}}
+
+%\def\triangle{{\mathrm{\Delta}}}
+
+
+\def\mstar{{\medstar}}
+%\def\dstar{{\medstarofdavid}}
+%\def\nequiv{\not{\equiv}}
+
+
+\def\skewinu{{\mathrm{skew-inu}}}
+\def\btt{{\mathbbm{t}}}
+
+\def\diagJ{{J^\triangle}}
+
+\def\dd{{\mathrm{d}}}
+\def\dalpha{{\dd\alpha}}
+\def\dalphap{{\dalpha^\perp}}
+\def\odalpha{\overline{\dalpha}}
+\def\odalphaprime{\overline{\dalpha'}}
+\def\odalphap{\overline{\dalpha}^\perp}
+
+\def\vol{{\mathrm{vol}}}
+
+\def\Jump{{\mathrm{Jump}}}
+
+
+\def\ckfgg{{\check{\fgg}}}
+\def\ckfgl{{\check{\fgl}}}
+\def\ckGamma{{\check{\Gamma}}}
+\def\ckww{{\check{w}}}
+\def\ckD{{\check{D}}}
+
+\def\sspan{{\mathrm{Span}}}
+
+
+
+\def\dbbfW{{\breve{\bfW}}}
+\def\dbKp{{\dbK_+}}
+\def\dbKzp{{\dbK_{0^+}}}
+\def\dbbomega{{\breve{\bomega}}}
+\def\dbsfGz{{\breve{\sfG}^0}}
+
+\def\mydefdb#1#2#3{\expandafter\def\csname db#3{#1}\endcsname{\breve{#2{#1}}}}
+\doGreek{\mydefdb}
+\doAtZ{\mydefdb}
+\doatz{\mydefdb}
+
+\def\SK{S_K}
+
+
+\def\TTidx#1#2{\,{}^{#1}\hspace{-0.1em}#2} %the hspace need to be adjust later. 
+\def\dg{\boxbackslash}
+
+\def\any{\smblksquare}
+\def\mydefTT#1#2#3{
+\expandafter\def\csname ii#3{#1}\endcsname{\TTidx{i}{#2{#1}}}
+\expandafter\def\csname jj#3{#1}\endcsname{\TTidx{j}{#2{#1}}}
+\expandafter\def\csname zz#3{#1}\endcsname{\TTidx{0}{#2{#1}}}
+\expandafter\def\csname ll#3{#1}\endcsname{\TTidx{l}{#2{#1}}}
+\expandafter\def\csname aa#3{#1}\endcsname{\TTidx{a}{#2{#1}}}
+\expandafter\def\csname bb#3{#1}\endcsname{\TTidx{b}{#2{#1}}}
+\expandafter\def\csname oo#3{#1}\endcsname{\TTidx{1}{#2{#1}}}
+\expandafter\def\csname ss#3{#1}\endcsname{\TTidx{\boxslash}{#2{#1}}}
+\expandafter\def\csname dg#3{#1}\endcsname{\TTidx{\boxbackslash}{#2{#1}}}
+\expandafter\def\csname any#3{#1}\endcsname{\TTidx{\any}{#2{#1}}}
+}
+\def\usecsname#1{\csname #1\endcsname}
+\def\useLetter#1{#1}
+\def\usedbletter#1{#1#1}
+
+\def\cTp{\cT'}
+\def\VGa{V_\Gamma}
+\def\Vp{V'}
+\def\sLp{\sL'}
+\def\Sigmap{\Sigma'}
+\def\Gammap{\Gamma'}
+\def\fggp{\fgg'}
+\def\OmegaK{\Omega_K}
+
+ \def\ol{\overline}
+\doGreek{\mydefTT}
+\doAtZ{\mydefTT}
+\doatz{\mydefTT}
+
+\mydefTT{cTp}{\usecsname}{\useLetter}
+\mydefTT{sB}{\usecsname}{\useLetter}
+\mydefTT{sL}{\usecsname}{\useLetter}
+\mydefTT{tD}{\usecsname}{\useLetter}
+\mydefTT{tSigma}{\usecsname}{\useLetter}
+\mydefTT{Sigmap}{\usecsname}{\useLetter}
+\mydefTT{ckGamma}{\usecsname}{\useLetter}
+\mydefTT{Gammap}{\usecsname}{\useLetter}
+\mydefTT{OmegaK}{\usecsname}{\useLetter}
+\mydefTT{etanD}{\usecsname}{\useLetter}
+\mydefTT{teta}{\usecsname}{\useLetter}
+\mydefTT{dbkappa}{\usecsname}{\useLetter}
+\mydefTT{bomega}{\usecsname}{\useLetter}
+\mydefTT{biota}{\usecsname}{\useLetter}
+\mydefTT{nrho}{\usecsname}{\useLetter}
+\mydefTT{nnrho}{\usecsname}{\useLetter}
+\mydefTT{dbrho}{\usecsname}{\useLetter}
+\mydefTT{bfbb}{\usecsname}{\useLetter}
+\mydefTT{sL}{\usecsname}{\useLetter}
+\mydefTT{sLp}{\usecsname}{\useLetter}
+\mydefTT{lD}{\usecsname}{\useLetter}
+\mydefTT{nD}{\usecsname}{\useLetter}
+\mydefTT{tnD}{\usecsname}{\useLetter}
+\mydefTT{Vp}{\usecsname}{\useLetter}
+\mydefTT{bfW}{\usecsname}{\useLetter}
+\mydefTT{dbK}{\usecsname}{\useLetter}
+\mydefTT{dbeta}{\usecsname}{\useLetter}
+\mydefTT{dbG}{\usecsname}{\useLetter}
+\mydefTT{dbJ}{\usecsname}{\useLetter}
+\mydefTT{SK}{\usecsname}{\useLetter}
+\mydefTT{ckG}{\usecsname}{\useLetter}
+\mydefTT{End}{\usecsname}{\useLetter}
+\mydefTT{fgg}{\usecsname}{\useLetter}
+\mydefTT{fggp}{\usecsname}{\useLetter}
+\mydefTT{sH}{\usecsname}{\useLetter}
+
+\def\zzll{\ell}
+
+\def\dgsSB{\sS(\dgsB_0)}
+\def\bbsSB{\sS(\bbsB_0)}
+\def\aasSB{\sS(\aasB_0)}
+\def\iisSB{\sS(\iisB_0)}
+\def\ssdbkappa{\TTidx{\boxslash}{\dbkappa}}
+
+\def\basB{{}^{ba}\sB}
+\def\absB{{}^{ab}\sB}
+\def\ssiota{\TTidx{\boxslash}{\iota}}
+
+\def\babfbb{\bfbb^{ba}}
+\def\abbfbb{\bfbb^{ab}}
+
+
+\def\baW{{}^{ba}W}
+\def\abW{{}^{ab}W}
+
+\def\ggs{\fgg_{x,s}}
+\def\ggsp{\fgg'_{x',s}}
+\def\ggss{\fgg_{x,s:s^+}}
+\def\ggssp{\fgg'_{x',s:s^+}}
+
+
+\def\nuD{{\nu_D}}
+\def\nuE{{\nu_E}}
+\def\nuF{{\nu_F}}
+\def\fooD{{\foo_D}}
+\def\fppD{{\fpp_D}}
+\def\fffD{{\fff_D}}
+
+\def\tkappa{{\widetilde{\kappa}}}
+\def\tpsi{{\widetilde{\psi}}}
+
+\def\sfGz{\sfG^0_x}
+\def\sfGzp{\sfG'^0_{x'}}
+
+\def\II{\mathcal{I}}
+
+\def\TT{\mathfrak{T}}
+
+\def\fglDV{{\fgl(V)}}
+\def\fglDVp{{\fgl(V')}}
+
+\def\EndDV{{\End_D(V)}}
+\def\EndDVp{{\End_D(V')}}
+
+
+\def\ufN{\underline{\fN}}
+
+\def\Sec#1{\S~#1}
+
+\def\sfSp{\mathsf{Sp}}
+\def\dotsfV{\dot{\sfV}}
+\def\momega{{\bomega^\flat\!}}
+\def\bsfP{\overline{\sfP}}
+\def\bcCp{\overline{\cC'}}
+\def\bcC{\overline{\cC}}
+\def\mM{{\rM^\flat\!}}
+\def\mTheta{{\sfTheta^\flat\!}}
+\def\srank{\text{rk}}
+\def\bigboxtimes{{\scalebox{2}{$\boxtimes$}}}
+
+\def\cf{{\it cf.\ }}
+\def\mand{\quad \text{and} \quad}
+
+% Bruhat-Tits Building 
+\newcommand{\BTB}[2][]{\if\relax\detokenize{#1}\relax
+\cB(#2)
+\else 
+\cB(#2,#1)
+\fi
+}
+\newcommand{\rBTB}[2][]{\if\relax\detokenize{#1}\relax
+\cB_{\rm red}(#2)
+\else 
+\cB_{\rm red}(#2,#1)
+\fi
+}
+%\def\BTB#1{\cB(#1,F)}
+
+
+
+\newcommand{\remove}[1]{\relax}
+
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\red}{\color{red}}
+\newcommand{\blue}{\color{blue}}
+\newcommand{\green}{\color{green}}
+
+
+\newcommand{\Gtheta}{{{\mathsf{H}}^\theta}}
+\newcommand{\Gprimetheta}{{{\mathsf{H}}^{\prime \theta'}}}
+%\newcommand{\sfGL}{{{\mathsf{G}}_L}}
+\newcommand{\sfGprimeL}{{{\mathsf{G}}_{L'}'}}
+
+%\newtheorem{thmA}{Theorem}
+
+\crefformat{equation}{(#2#1#3)}
+
+\crefformat{enumi}{(#2#1#3)}
+\crefformat{enumi}{(#2#1#3)}
+\Crefformat{enumi}{part (#2#1#3)}
+\crefmultiformat{enumi}{(#2#1#3)}{ and~(#2#1#3)}{, (#2#1#3)}{ and~(#2#1#3)}
+\Crefmultiformat{enumi}{part~(#2#1#3)}{ and~(#2#1#3)}{, (#2#1#3)}{ and~(#2#1#3)}
+\crefrangeformat{enumi}{(#3#1#4) to~(#5#2#6)}
+\Crefrangeformat{enumi}{part~(#3#1#4) to~(#5#2#6)}
+\crefformat{rmk}{remark~#2#1#3}
+
+%\renewcommand*{\thethmA}{\Alph{thmA}}
+%\newtheorem{lemA}[thmA]{Lemma}
+%\newtheorem{propA}[thmA]{Proposition}
+%\newtheorem{corA}[thmA]{Corollary}
+\newtheorem*{thmM}{Main Theorem}
+\crefformat{thmM}{main theorem}
+\Crefformat{thmM}{Main Theorem}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{Thm}[thm]{Theorem}
+\newtheorem{conv}[thm]{Convention}
+\newtheorem{theorem}[thm]{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{con}[thm]{Conjecture}
+\newtheorem{Con}[thm]{Conjecture}
+\newtheorem{example}[thm]{Example}
+\newtheorem{ass}[thm]{Assumption}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{lemdef}[thm]{Lemma-Definition}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{Prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{Exa}[thm]{Example}
+\newtheorem{Cor}[thm]{Corollary}
+\newtheorem{fact}[thm]{Fact}
+%\newtheorem*{prop*}{Proposition}
+\newtheorem{claim}{Claim}
+\newtheorem*{claim*}{Claim}
+\newtheorem*{problema}{Problem A}
+\newtheorem*{problemb}{Problem B}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{Def}[thm]{Definition}
+\newtheorem*{IndH}{Induction Hypothesis}
+\newtheorem{warning}[thm]{Warning}
+
+%\theoremstyle{remark}
+%\newtheorem*{remark}{Remark}
+%\newtheorem*{remarks}{Remarks}
+
+
+\crefformat{del}{{\mbox{\red Deleted reference!}}}
+\Crefformat{del}{{\mbox{\red Deleted reference!}}}
+
+\def\utrianglez{\overline{\triangle^0}}
+
+
+
+
+
+\def\pidotSigma{\pi_{\dot{\Sigma}}}
+\def\doteta{\dot{\eta}}
+
+\def\dotGamma{{\dot{\Gamma}}}
+\def\dotxi{{\dot{\xi}}}
+\def\tdotxi{{\tilde{\dotxi}}}
+\def\dotphi{{\dot{\phi}}}
+\def\dotrho{{\dot{\rho}}}
+\def\dotSigma{{\dot{\Sigma}}}
+\def\dottSigma{{\dot{\tSigma}}}
+
+\def\varpiD{\varpi_{D}}
+\def\varpiFp{\varpi_{F'}}
+\def\varpiF{\varpi_{F}}
+
+\def\SH{\zeta}
+\def\sFf{\mathrm F}
+%\def\remark{\noindent {\bf Remark. }}
+%\def\remark{\subsection*{Remark}}
+
+
+
+%% Enumitem 
+\newlist{enumR}{enumerate}{1} % Remarks
+\setlist[enumR]{wide,label=\arabic*.}
+
+\newlist{enumC}{enumerate}{3} % Conditions in Lemma/Theorem/Prop
+\setlist[enumC]{label=(\alph*)}
+\newlist{enumP}{enumerate}{3} % "Proposition"=conclusions in Lemma/Theorem/Prop
+\setlist[enumP]{label=(\roman*)}
+\setlist[enumP,1]{label=(\roman*)}
+\setlist[enumP,2]{label=(\alph*)}
+\setlist[enumP,3]{label=(\arabic*)}
+\newlist{enumPF}{enumerate}{3}
+\setlist[enumPF]{label=(\roman*),wide}
+\setlist[enumPF,1]{label=(\roman*),wide}
+\setlist[enumPF,2]{label=(\alph*)}
+\setlist[enumPF,3]{label=\arabic*).}
+\newlist{enumS}{enumerate}{3} % Statement outside Lemma/Theorem/Prop
+\setlist[enumS]{label=\roman*)}
+\setlist[enumS,1]{label=\roman*)}
+\setlist[enumS,2]{label=\alph*)}
+\setlist[enumS,3]{label=\arabic*.}
+\newlist{enumIL}{enumerate*}{1} % inline enum
+\setlist*[enumIL]{label=\roman*)}
+\newlist{enumI}{itemize}{1} % item enum
+\setlist*[enumI]{label=\textbullet}
+
+\newlist{enumST}{enumerate}{2} % item enum
+\setlist*[enumST,1]{wide,font=\bfseries,label=Step~\arabic*,leftmargin=2em}
+\setlist*[enumST,2]{wide,font=\bfseries, label*=.\arabic*,leftmargin=2em}
+
+
+
+\def\IGamma{{\fI_\Gamma}}
+\def\CC{\sfC}
+\def\AA{\sfA}
+
+
+% Zhiwei's addition
+
+
+
+\newcommand{\VV}{\mathbb{V}}
+\newcommand{\WW}{\mathbb{W}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\ZZ}{\mathbb{Z}}
+ 
+\newcommand{\frb}{\mathfrak{b}}
+\newcommand{\frg}{\mathfrak{g}}
+\newcommand{\frh}{\mathfrak{h}}
+\newcommand{\frk}{\mathfrak{k}}
+\newcommand{\frl}{\mathfrak{l}}
+\newcommand{\frn}{\mathfrak{n}}
+\newcommand{\fru}{\mathfrak{u}}
+\newcommand{\frp}{\mathfrak{p}}
+\newcommand{\frM}{\mathfrak{M}}
+\newcommand{\Four}{\mathrm{Four}}
+
+
+
+
+\newcommand{\ov}{\overline}
+\newcommand{\ot}{\otimes}
+\def\wt#1{{\widetilde{#1}}}
+\newcommand{\bt}{\boxtimes}
+\newcommand{\Qlbar}{\overline{\mathbb{Q}}_{\ell}}
+\newcommand{\bij}{\longleftrightarrow}
+\newcommand{\Gm}{\mathbb{G}_{m}}
+\newcommand{\reg}{\textup{reg}}
+
+
+
+\newtheorem{ques}[thm]{Question}
+\newtheorem{exam}[thm]{Example}
+\newtheorem{cons}[thm]{Construction}
+
+
+%%%%% Greek %%%%%
+
+\renewcommand\a\alpha
+\renewcommand\b\beta
+\newcommand\G\Gamma
+\newcommand\g\gamma
+\renewcommand\d\delta
+\newcommand\D{\Delta}
+\newcommand{\e}{\epsilon}
+\newcommand{\io}{\iota}
+\renewcommand{\k}{\kappa}
+\renewcommand{\th}{\theta}
+\newcommand{\Th}{\Theta}
+\newcommand{\ph}{\varphi}
+\renewcommand{\r}{\rho}
+\newcommand{\s}{\sigma}
+\renewcommand{\t}{\tau}
+\newcommand{\x}{\chi}
+\newcommand{\y}{\eta}
+\newcommand{\z}{\zeta}
+\newcommand{\ep}{\epsilon}
+\newcommand{\vp}{\varpi}
+\renewcommand{\l}{\lambda}
+\renewcommand{\L}{\Lambda}
+\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\AS}{\mathcal{AS}}
+
+\def\NLC{\cN_{\bL}^{\bC}}
+\def\PM{{\mathrm{PM}}}
+\def\SPM{{\mathrm{SPM}}}
+\def\add{{\mathrm{add}}}
+\newcommand\chM[2]{\mathrm{H}_{c}^{#1}(#2)}
+\newcommand\hBM[2]{\mathrm{H}^{\mathrm{BM}}_{#1}(#2)}
+\newcommand\xr{\xrightarrow}
+\newcommand\cohog[2]{\mathrm{H}^{#1}(#2)}
+\newcommand{\Stb}{\mathrm{St}}
+\newcommand{\Corr}{\mathrm{Corr}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\rs}{\mathrm{rs}}
+
+\def\HBMtop#1{\mathrm{H}^{\mathrm{BM}}_{\mathrm{top}}(#1)}
+\author{Jia-jun Ma}
+\address{
+School of Mathematical Sciences, Xiamen University,
+Xiamen China
+}
+
+\email{hoxide@xmu.edu.cn}
+
+\author{Zhiwei Yun}
+\address{
+Department of Mathematics, 77 Massachusetts Avenue, Cambridge, MA 02139, USA
+}
+\email{zyun@mit.edu}
+
+%\author{Congling Qiu}
+%\address{
+%Department of Mathematics, 77 Massachusetts Avenue, Cambridge, MA 02139, USA 
+%}
+%\email{qiuc@mit.edu}
+
+
+\author{Jia-liang Zou}
+\address{
+Department of Mathematics, 77 Massachusetts Avenue, Cambridge, MA 02139, USA
+}
+\email{jlzou@mit.edu}
+
+\def\CC{\mathrm{CC}}
+
+
+\subjclass{22E46, 22E47}
+
+
+\numberwithin{equation}{section}
+
+%\keywords{Generic Hecke algebra, Hecke module, Tits's deformation, Theta correspondence, Finite fields, }
+
+
+\title[]{The Koszul duality between type II theta correspondence and the Gan-Gross-Prasad conjecture.}
+
+
+% Begin Release mode 
+\def\highlightokay{} 
+% \long\def\editc#1{}
+% \long\def\mjj#1{#1}
+% \long\def\loke#1{#1}
+% \long\def\mv#1{}
+% \long\def\delete#1{}
+% \long\def\mjjd#1#2{#1}
+% End Release mode
+
+\def\HW{\rH(W)}
+
+\def\sSB{{\sS(\sB_0)}}
+\def\Sww{{S_{w}}}
+\def\bSb{{\bS(\bfbb)}}
+\def\bSbz{{\bS(\bfbbz)}}
+\def\dgbSb{{\bS(\dgbfbb)}}
+\def\ssbSb{{\bS(\ssbfbb)}}
+
+\def\bfSp{\mathbf{Sp}}
+\def\bfSH{\mathbf{SH}}
+
+\def\ch{\mathrm{ch}}
+\def\chA{\mathrm{ch^A}}
+
+\def\KSp{{\Sp_{\sB}}}
+\def\KSpp{{\Sp_{\sB,0^+}}}
+\def\wtKSp{{\wtSp_{\sB}}}
+\def\wtKSpp{{\wtSp_{\sB,0^+}}}
+\def\CSPT{\Xi}
+
+\def\wteep{\widetilde{e'}}
+\def\op{{\mathrm{op}}}
+\def\sfTheta{\mathsf{\Theta}}
+\def\sftheta{\mathsf{\theta}}
+\def\dbsfN{\breve{\sfN}}
+\def\dotcF{\dot{\cF}}
+\def\dotxx{\dot{x}}
+\def\Cusp#1{\mathrm{Cusp}({#1})}
+
+\def\No{N_1}
+
+\def\IInd#1#2{I_{#1,#2}}
+
+\def\AND{\quad\text{and}\quad}
+\providecommand{\Span}{\mathrm{Span}}
+\providecommand{\qtoone}{\xrightarrow{\ \ q\to 1\ \ }}
+
+\def\barcA{\overline{\cA}}
+\def\barcAkk{\overline{\cA}_{k}}
+\def\dcA{{\partial\cA}}
+\def\hatcA{\widehat{\cA}}
+
+\def\daa{\dot{a}}
+\def\dww{\dot{w}}
+
+\def\BWp{B_{W^+}}
+\def\BVp{B_{V^+}}
+\def\SSS{\subsection{}}
+
+\def\tcV{\widetilde{\cV}}
+
+%\defs{s}
+%\deft{t}
+
+
+\def\Akk{A_{k}}
+\def\cAkk{\cA_{k}}
+\def\Ak'{A'_{k-1}}
+\def\cAk'{\cA'_{k-1}}
+\def\tcB{{\widetilde{\cB}}}
+\def\tcO{{\widetilde{\cO}}}
+
+\def\PGL{{\mathrm{PGL}}}
+
+\def\RS{\mathrm{RS}}
+\def\tcN{{\widetilde{\cN}}}
+\def\tcG{{\widetilde{\mathfrak g}}}
+\def\tcR{{\widehat{\cR}}}
+\def\btcN{{\widetilde{\ov \cN}}}
+\def\ttcN{{\tsup[2]{\cN}}}
+\def\Herm{\mathrm{Herm}}
+\def\pt{\mathrm{pt}}
+\def\Supp{\mathrm{Supp}\,}
+\def\For {\mathrm {For}}
+
+\def\Znu{\bZ[\nu^{\half},\nu^{-\half}]}
+
+\def\NLone{\cN_{\bL_1}}
+\def\NLtwo{\cN_{\bL_2}}
+
+\def\PB{{\mathrm{Perv}}_{B}}
+\def\Dmb#1{{D_{m,#1}^b}}
+\def\Db#1{{D_{#1}^b}}
+\def\starbarB{\stackrel[\barB]{}{\star}}
+\def\starbarbB{\stackrel[{\barbB}]{}{\star}}
+\def\starB{\stackrel[B]{}{\star}}
+\def\DB{D^b_{m,B}}
+\def\DtateB{D^{Tate}_{B}}
+\def\Dpari{D^{pari}}
+\def\Mpari{\cM^{pari}}
+\def\Hpari{\cH^{pari}}
+\def\bHpari{\overline{\cH}^{pari}}
+\def\cHtate{\cH^{Tate}}
+\def\Infl{{\mathrm{Infl}}}
+\def\Perv{{\mathrm{Perv}}}
+%\def\St#1{{\mathrm{St}_{\VV}}}
+%\def\St#1{{\tcN_{\VV}}}
+\def\calD{\mathcal{D}}
+
+\def\tcE{\widetilde{\cE}}
+\def\tsE{\widetilde{\sE}}
+
+\def\tcF{\widetilde{\cF}}
+\def\tsF{\widetilde{\sF}}
+\def\tsG{\widetilde{\sG}}
+
+\def\Semi{\mathrm{Semi}}
+\def\brH{\overline{\mathrm{H}}}
+\def\NLone{\cN_{\bL_1}}
+\def\NLtwo{\cN_{\bL_2}}
+\def\CM{\mathrm{FT}}
+
+\def\DbarBB{D_{m,\barB_1\times \barB_2}^b}
+\def\DbarBB{D_{m,\barB}^b}
+\def\GmBB{\Gm\times \barB_1\times \barB_2}
+\def\GmBB{\Gm\times \barB}
+\def\BB{\barB_1\times \barB_2}
+\def\DGmBB{D_{m,\GmBB}^b}
+\def\kk{\mathbb{k}}
+
+\def\wtfll{{\widetilde{\fll}}}
+\def\wtfgg{{\widetilde{\fgg}}}
+
+\def\oddeven{\mathrm{OE}}
+\def\evenodd{\mathrm{EO}}
+\def\eveneven{\mathrm{EE}}
+\def\oddodd{\mathrm{OO}}
+\def\odd{\mathrm{O}}
+\def\even{\mathrm{E}}
+
+
+\def\bL{{\mathbb L}}
+
+\tikzcdset{
+  cells={font=\everymath\expandafter{\the\everymath\displaystyle}},
+}
+\def\WP{{W_P}}
+\def\WL{{W_{L}}}
+
+\def\quot#1#2{{\frac{#1}{#2}}}
+\def\quot#1#2{{{#1}{}}}
+
+\def\rhors{\rho^{rs}}
+
+\def\barG{\overline{G}}
+\def\barB{\overline{B}}
+
+\def\PP{\mathrm{PP}}
+\def\SPP{\mathrm{SPP}}
+
+
+\begin{document}
+
+\def\sfPp{\sfP_{V'^+}}
+\def\xiVpp{\xi_{V'^+}}
+\def\sfbb{\bW}
+\def\disc{\mathrm{disc}}
+
+\def\lVp{l'}
+\def\lWp{l}
+\def\ZV{Z'}
+\def\ZW{Z}
+\def\PV{P'}
+\def\PW{P}
+\def\LV{L'}
+\def\LW{L}
+\def\UV{U'}
+\def\UW{U}
+%\def\lVp{l_{V^+}}
+%\def\lWp{l_{W^+}}
+%
+%\def\ZV{Z_{V^+}}
+%\def\ZW{Z_{W^+}}
+%\def\PV{P_{V^+}}
+%\def\PW{P_{W^+}}sfM
+%\def\LV{L_{V^+}}
+%\def\LW{L_{W^+}}
+%\def\UV{U_{V^+}}
+%\def\UW{U_{W^+}}
+
+\def\cksigmaP{\cksigma_{P}}
+\def\cksigmaPp{\cksigma'_{P'}}
+\def\sigmaP{\sigma_{l}}
+\def\sigmaL{\sigma_{L}}
+\def\tsigmaL{\widetilde{\sigma}_{L}}
+\def\sigmaPp{\sigma'_{l'}}
+
+\def\tsgn{\widetilde{\sgn}}
+\def\sigmaPW{\sigma_{\PW}}
+\def\sigmaPV{\sigma'_{\PV}}
+\def\eV{\varepsilon_V}
+
+\def\Mp{\mathrm{Mp}}
+
+\def\SPM{\mathrm{SPM}}
+\def\Tate{\mathrm{Tate}}
+\def\bcF{\overline{\cF}}
+
+
+\def\barX{\overline{X}}
+
+\def\Iso{\mathrm{Iso}}
+\def\CIC{{\mathcal{IC}}}
+\def\IC{{\mathcal{IC}}}
+\def\ICone{{\mathrm{{}^1IC}}}
+\def\ICtwo{{\mathrm{{}^2IC}}}
+\def\barIC{\overline{\mathrm{IC}}}
+\def\DBB{D_{\barB_1\times B_2}(\cN_{\bL})}
+\def\piSpr{\pi^{\mathrm{Spr}}}
+\def\NCC{\mathrm{cc}}
+\def\cNC{{\cN^\bC}}
+\def\cNF{{\cN^{\olF}}}
+\def\HBM{{\textup{H}_{\textup{top}}^{\textup{BM}}}}
+
+%\def\deltaan{\delta_{\rm an}}
+\def\deltaan{\delta}
+
+\def\Weil#1{{{\omega}_{\ensuremath{#1}}}}
+\def\tNM{\widetilde{\mathcal{N}}_{M}}
+\def\tNV{\widetilde{\mathcal{N}}_{\mathbb V}}
+\def\tNVs{\widetilde{\mathcal{N}}_{\mathbb V, s}}
+\def\ttNVs{\accentset{\approx}{\mathcal{N}}_{\mathbb V, s}}
+\def\NV{{\mathcal{N}}_{\mathbb V}}
+\def\OSP{\mathcal {OSP}}
+\def\ROSP{\mathcal {ROSP}}
+\def\BP{{\mathcal {DP}}}
+\def\RBP{{\mathcal {RDP}}}
+\def\RT{{\mathcal {RT}}}
+\def\RQ{{\mathcal {RQ}}}
+\def\bsfH{\overline{\sfH}}
+\def\res{{\mathrm{res}}}
+\def\hS{{\mathscr{X}}}
+\def\hSX{{\mathscr{X}}}
+\def\hSXY{{\mathscr{X}}}
+\def\bH{\mathbb H}
+\def\LS{\mathrm{LS}}
+\def\RS{\mathrm{RS}}
+\def\LM{\mathrm{LM}}
+\def\RM{\mathrm{RM}}
+\def\RB{\mathrm{RB}'}
+\def\DRB{\mathrm{RB}}
+\def\FL{\mathrm{FL}}
+
+
+\def\LXY{\Lambda(X,Y)}
+\def\cRX{\wt {\mathcal R}^{\diamond}}
+
+\def\cNCL#1{\cN_{\bL_{#1}}^\bC}
+%\def\char{\mathrm{char}}
+
+\def\SRHom{\mathcal{R}\mathcal{H}om}
+
+\def\cRV{\mathcal{R}^{\heartsuit}_{G_1\times G_2}(\mathbb V)}
+\def\cRL{\mathcal{R}^{\heartsuit}_{\ov G_1\times \ov G_2}(\ov \bL)}
+
+\def\BC{B^{\bC}}
+\def\cBC{\cB^{\bC}}
+\def\barBC{\overline{B}^{\bC}}
+\def\cNC{\mathcal{N}^{\bC}}
+\def\fnnC{\mathfrak{n}^{\bC}}
+\def\act{\mathrm{act}}
+\def\ckact{\check{\mathrm{act}}}
+\def\FT{\mathrm{FT}}
+\def\SemiBBNL{\Semi_{\barB_1\times B_2}(\cN_{\bL_1})}
+\def\lsim{{\sim \hspace{-.8em} \raisebox{-0.4em}{\tiny{L}}\hspace{.2em}}}
+\def\piCC{\pi^{\CC}}
+\def\Mod#1{\mathrm{Mod}(#1)}
+\def\AS{\mathrm{AS}}
+\def\BS{\mathrm{BS}}
+\def\*S{\mathrm{*Sym}}
+\def\AJ{\mathrm{AJ}}
+\def\BJ{\mathrm{BJ}}
+%\def\*M{\mathrm{*M}}
+\def\AM{\mathrm{AM}}
+\def\BM{\mathrm{BM}}
+\newcommand{\bsfM}{\overline{\mathsf{M}}}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\bs}{\backslash}
+\newcommand{\Frob}{\mathrm{Frob}}
+\newcommand{\un}{\underline}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\wh}{\widehat}
+\newcommand{\FJ}{\mathrm{FJ}}
+\newcommand{\Be}{\mathrm{Bessel}}
+\newcommand{\isom}{\xrightarrow{\sim}}
+\newcommand{\Spr}{\textup{Spr}}
+\def\ptau{{}^p\tau}
+
+\newcommand{\bigset}[1]{\left\{\,\begin{aligned} #1 \end{aligned}\,\right\}}
+
+
+\newcommand{\Comp}{\mathrm{Comp}}
+
+\newcommand{\hs}{\heartsuit}
+\newcommand{\spd}{\spadesuit}
+
+\def\cNL#1{\cN_{\bL_{#1}}}
+\def\Orb#1#2{\underline{#1 \backslash #2}}
+
+\def\TOP{\mathrm{top}}
+
+\maketitle
+\setcounter{tocdepth}{1}
+
+
+
+\newcommand{\dashedbackslash}{%
+  \tikz[baseline, x=1.2ex, y=1.2ex, line width=0.1ex, dash pattern=on 0.4ex off 0.3ex]{
+  \draw (0.6,0) -- (0,1.5); % This draws the backslash
+   %\draw (0.6,1.5) -- (0,0); % This draws the dash
+  }\,%
+}
+
+
+\newcommand{\dashedslash}{%
+  \tikz[baseline, x=1.2ex, y=1.2ex, line width=0.1ex, dash pattern=on 0.4ex off 0.3ex]{
+    \draw (0,0) -- (0.6,1.5); % This draws the slash
+  }%
+}
+
+% ---------- Styles ----------
+% ---------- Styles ----------
+\tikzset{
+  wgraph/node/.style={draw, thick, circle, minimum size=14mm, align=center},
+  wgraph/edge/.style={-Latex, line width=0.9pt}
+}
+
+% \WNode[<pos>]{name}{(x,y)}{text in circle}{length label}
+% <pos> 缺省为 below，可以写 below left, below right, left, right 等
+\newcommand{\WNode}[5][]{%
+  \node[wgraph/node] (#2) at #3 {#4};
+  \node[#1=2pt of #2] {\scriptsize #5};
+}
+
+\newcommand{\WEdge}[3]{%
+  \ifnum#3=0
+    \draw[wgraph/edge] (#1) -- (#2);
+  \else
+    \draw[wgraph/edge] (#1) to[bend left=#3] (#2);
+  \fi
+}
+\newcommand{\WEdgeBoth}[3]{%
+  \ifnum#3=0
+    \draw[<->,thick] (#1) -- (#2);
+  \else
+    \draw[<->,thick,bend left=#3] (#1) to (#2);
+  \fi
+}
+
+\newcommand{\bnum}[1]{\textcolor{blue}{#1}}
+\newcommand{\rnum}[1]{\textcolor{red}{#1}}
+
+
+\section*{Abstract}
+
+
+ \tableofcontents 
+\section{Introduction}
+\subsection{Motivation}
+Recently in \cite{ben2024relative}, Ben-Zvi, Sakellaridis and Venkatesh proposed a relative Langlands program, which unifies the study of branching problems (in local fields) and periods (in global fields). According to their new proposal, the basic objects considered by the relative Langlands program should be a class of Hamiltonian $G$-varieties $\mathscr{X}$ called hyperspherical varieties for reductive group $G$. By the process of quantization, these hyperspherical $G$-varieties give rise to unitary $G$ representations whose spectral decomposition is what the relative Langlands program should be concerned with. This includes the following two examples
+\begin{enumerate}
+    \item Let $X$ be a $G$-spherical variety, then the cotangent bundle $\mathscr{X}\coloneqq T^*(X)$ is a $G$ hyperspherical varieties and the quantization of  $\mathscr{X}$ gives rises to $L^2(X)$;
+    \item Let $V$ and $W$ be a quadratic and symplectic space and $\mathrm O(V)$ and $\Sp(W)$ be the associated orthogonal and symplectic group. The tensor product $\mathscr{X}\coloneqq V\otimes W$ carries a natural symplectic structure and is a $G=\mathrm O(V)\times \Sp(W)$ hyperspherical varieties. The quantization of $\mathscr{X}=V\otimes W$ gives rise to the Weil representations $\omega$ for $G=\mathrm O(V)\times \Sp(W)$, which give rise to the theta correspondence. 
+\end{enumerate}
+This point of view unifies the branching problems for spherical varieties and the theta correspondence. Moreover, they proposed and partially defined a duality between hyperspherical varieties:
+\[
+G \circlearrowright \mathscr{X} \longleftrightarrow \mathscr{X}^{\vee} \circlearrowleft G^{\vee},
+\]
+%relating seemingly unrelated instances of the relative Langlands program. 
+Here, $G^\vee$ denotes the Langlands dual group of $G$.  Under this duality, the spectral decomposition of the quantization of $\mathscr{X}$ is related to the geoemtry of the $\mathscr{X}^{\vee} $, and vice visa. We refer the reader to consult  \cite{ben2024relative}, \cite[\S 1]{MR4857571} for details. 
+
+More recently in  \cite{MR4865134}, Finkelberg, Ginzburg, and Travkin  provide a geometric conjecture expressing this duality as an isomorphism of two Borel–Moore homology groups associated to $\mathscr{X}$ and $\mathscr{X}^\vee$. Let $\frak g$ be the Lie algebra of $G$ and 
+and $\mu: \mathscr{X}\rightarrow \frak g^\vee$. Let $\cB$ be the flag variety of $G$ and $\tcN =T^*(\cB)$ with moment map $\pi:\tcN \to \frg^\vee$. We define Steiberg variety associates to $\mathscr{X}$ by 
+\begin{equation*}   
+\St_{\mathscr{X}}\coloneqq \mathscr{X}\times_{\frg^*}\tcN
+\end{equation*}
+so that $G\bs \St_{\mathscr{X}}$ is  the Hamiltonian reduction of $\mathscr{X}\times \tcN$ by $G$. Similar constructions applies to the $G^\vee$
+hyperspherical varieties $\mathscr{X}^\vee$. Note that if we take $\mathscr{X}=\tcN$, then $\St_{G}=\St_{\tcN}$ is the Steiberg variety associated to $G$ and we know that $\St_{G}$ is a Lagrangian sub-variety of $\tcN\times \tcN$ and  $\HBM(\St_G,\bC) $, the top Borel-Moore homology of $\St_G$ equipped with the convolution operations forms an algebra isomorphic to the group algebra $\mathbb C[W]$ of the Weyl group of $G$. The following conjecture is made in \cite[Conjecture 1.1.1]{MR4865134}.
+\begin{con}\label{FGT conjecture numerical}
+    \begin{enumerate}
+        \item For a $G$-hyperspherical varieties $\mathscr{X}$,  $\St_{\mathscr{X}}$ is a Lagrangian sub-variety of $ \mathscr{X}\times \tcN$. Therefore, there natural convolution operation gives rise to an action of  $\HBM(\St_G,\bC) \cong \mathbb C[W]$ on $\HBM(\St_{\mathscr{X}},\bC)$. 
+        \item There is a natural isomorphism 
+\begin{equation}\label{FGT conjecture iso}
+    \HBM(\St_{\mathscr{X}},\bC) \cong \HBM(\St_{\mathscr{X}^\vee},\bC)
+\end{equation}
+as $W = W^\vee$-modules, where $W$ and $W^\vee$ are the Weyl group of $G$ and $G^\vee$.
+    \end{enumerate}
+\end{con}
+ Going further in the spirit of Koszul duality, they also conjecture an equivalence between suitably defined sheaf categories attached to the $B$-Hamiltonian reduction of $\mathscr{X}$ and the $B^\vee$-Hamiltonian reduction of $\mathscr{X}^\vee$. Moreover, such an equivalence should intertwine the actions of the Hecke categories of $G$ and $G^\vee$ under the Koszul duality in \cite{MR3003920}. \Cref{FGT conjecture numerical} is a numerical shadow of the above Koszul duality between these two categories. 
+
+We recall their conjecture in the mixed version over finite field. Fix a finite field $\bF_q$. For a scheme $X$ over $\bF_q$ with a smooth group scheme $A$ over $\bF_q$ acting
+from the left, we denote by $D^{b}_{m,A}(X)$ or $D^{b}_{m}(A\backslash X)$
+the derived category of $A$-equivariant mixed $\overline{\mathbb Q}_{\ell}$-complexes on $X$.  
+
+Let $G$ be a split reductive group over $\bF_q$. Let $B=TU$ be a Borel subgroup of $G$ with unipotent radical $U$ and Cartan subgroup $T$. Let $G^\vee$ be the Langlangs dual group of $G$ with Borel subgroup $B^\vee=T^\vee U^\vee$. The Koszul duality proved in \cite{MR3003920} states that there is a monoidal equivariance
+\begin{equation}\label{eq Koszul}
+    \Phi: \mathsf{D}_m^b(B \backslash G / B) \longrightarrow \widehat{\mathsf{D}}_m^b(B^\vee \dashedbackslash G^\vee \dashedslash B^\vee),
+\end{equation}
+where 
+\begin{itemize}
+    \item $\mathsf{D}_m^b(B \backslash G / B)$ is the derived category of $B$-equivariant mixed $\overline{\mathbb{Q}}_\ell$-complexes on the flag variety $\mathcal{B}=G/B$;
+    \item  $\widehat{\mathsf{D}}_m^b(B^\vee \dashedbackslash G^\vee \dashedslash B^\vee)$ is a completion of $\mathsf{D}_m^b(B^\vee \dashedbackslash G^\vee \dashedslash B^\vee)$, the latter being the derived category of left $U^\vee$-equivariant mixed complexes on the enhanced flag variety $G^\vee / U^\vee$, which along the $T^\vee$-orbits have unipotent monodromy (see \cite[Appendix A]{MR3003920} for the formal definition of completion).
+\end{itemize}
+Let $ \mathscr{X} $ be a $G$-hyperspherical variety and $ \mathscr{X} ^\vee$ be the dual $G^\vee$-hyperspherical variety. We assume here that both $ \mathscr{X} $ and $ \mathscr{X} ^\vee$ are polarized. Therefore, we have 
+\[
+\mathscr{X} =T^*(X),\qquad  \mathscr{X}^\vee=T^*(X^\vee)
+\]
+for a $G$ and $G^\vee$-spherical variety $X$ and $X^\vee$. Let $\widehat{D}^{b}_{m}(B\dashedbackslash  X)$ be the completion of $D^{b}_{m}(B\dashedbackslash  X)$, the latter being the derived category of left $U$-equivariant mixed complexes on $X$, which along the $T$-orbits have unipotent monodromy. Similar notations for $\widehat{D}^{\,b}_{m}(B^{\vee}\backslash X^{\vee})$. 
+
+\begin{con}[\cite{MR4865134}]\label{Con Koszual dual}
+    There are equivalences of triangulated categories:
+  \[
+    \Psi : D^{b}_{m}(B\backslash X)
+      \xrightarrow{\sim}
+      \widehat{D}^{\,b}_{m}(B^{\vee}\dashedbackslash X^{\vee});
+  \]
+  and 
+  \[
+   \Psi' :\widehat{D}^{b}_{m}(B\dashedbackslash  X)
+      \xrightarrow{\sim}
+     D^{\,b}_{m}(B^{\vee}\backslash X^{\vee});
+  \]
+  which intertwines the monoidal action of $ D^{b}_{m}(B\backslash G/B)$ and  $\widehat{D}^{\,b}_{m}(B^{\vee}\backslash G^{\vee}/B^{\vee})$ under \Cref{eq Koszul}. 
+\end{con}
+
+
+One striking instance of this duality is that the hyperspherical variety underlying the type II theta correspondence, is dual to the hyperspherical variety  underlying the branching problem occurring in the Gan-Gross-Prasad conjecture for general linear groups (the Rankin-Selberg case). The main result of this paper is to prove \Cref{Con Koszual dual} for this case, which will be introduced in next section.
+
+
+\subsection{Main result}
+For the introduction, we will focus on the duality between the Bessel case GGP and almost equal rank type II theta correspondence. 
+
+Let $V$ be finite-dimensional vector spaces over $\bF_q$ of dimensions $n$ with a decomposition 
+\begin{equation}\label{decomsposition V W-dup1}
+V=W\oplus L \quad L=\langle e\rangle. 
+\end{equation}
+Let $G_1=\GL(W)$ and $G_2=\GL(V)$ and we view $G_1$ as a subgroup of $G_2$ using the above decomposition. Let $B_1$ and $B_2$ be Borel subgroups of $\GL(L_1)$ and $\GL(L_2)$ and 
+$B=B_1\times B_2$ be the Borel subgroup of $G$.
+
+Let $G= G_1\times G_2=\GL(W)\times \GL(V)$ and $X=\GL(V)$. $X$ is a $G$-spherical variety via the action
+\[
+(g_1,g_2)\cdot g= (g_1 g g_2^{-1}, g_2), \quad (g_1,g_2)\in  G_1\times G_2,\,\,  g \in \GL(V). 
+\]
+
+On the other hand, Let $G_1^\vee=\GL(W)$, $G_2^\vee=\GL(V)$ and $G^\vee=G_1^\vee\times G_2^\vee$. Let $X^\vee = \Hom(W, V)$. Then $X^\vee$ is a spherical $G^\vee$-variety with the action given by 
+\[
+(g_1,g_2)\cdot T= g_1^{-1} T  g_2, \quad (g_1,g_2)\in  G_1^\vee \times G_2^\vee, \,\, T \in X^\vee .
+\]
+
+The hyper-spherical $G$-variety $
+\mathscr{X} =T^*(X)$ and hyper-spherical $G^\vee$-variety $\mathscr{X}^\vee=T^*(X^\vee)$ is dual to each other under BZSV duality. The main theorem of this paper is 
+\begin{Thm}\label{Main theorem}
+    \Cref{Con Koszual dual} holds for this case. 
+\end{Thm}
+
+\subsection{A baby case}
+\subsection{Sketch of the proof}
+\subsection{Organization of the paper}
+
+\section{Geometrization of Hecke modules from spherical varieties and Soergel functor}\label{Sec. geom gen}
+\subsection{Geometrization of Hecke modules from spherical varieties}
+In this subsection, we work over $\bF_q$ and sheaves are constructible sheaves in the \'etale topology with $\Qlbar$-coefficients. Let $k=\ov\bF_q$.
+Let $G$ be a split connected reductive group over $\bF_q$. 
+Fix a Borel subgroup $B=TU$, where $U=[B,B]$ is its unipotent radical 
+and $T \cong B/U$ is the maximal torus.
+Let $W$ be the Weyl group of $G$, and let $\Delta\subset W$ be the set of 
+simple reflections determined by the choice of $B$.
+
+Let $X$ be a spherical $G$-variety over $\bF_q$, 
+i.e. a normal $G$-variety with finitely many geometric $B$-orbits. 
+Denote these orbits by $\{X_\alpha\}_{\alpha\in I}$. 
+We equip $I$ with the partial order defined by
+\[
+\alpha \le \beta 
+\quad \Longleftrightarrow \quad 
+X_\alpha \subset \overline{X_\beta}.
+\]
+We refer to this as the Bruhat order on $I$.
+
+\begin{defn}\label{length and rank}
+Let $\alpha\in I$ and choose a representative point $x_\alpha\in X_\alpha$.
+\begin{enumerate}
+\item The \emph{length} of $\alpha$ is
+\[
+\ell(\alpha)=\dim X_\alpha.
+\]
+
+\item Let $B_{x_\alpha}=\Stab_B(x_\alpha)$ and let $T_{x_\alpha}$ be the image of 
+$B_{x_\alpha}$ in $T=B/U$. 
+The \emph{torus rank} of $\alpha$ is defined by
+\[
+\rank(\alpha)=\dim T-\dim T_{x_\alpha}.
+\]
+\end{enumerate}
+\end{defn}
+
+We make the following simplifying assumption:
+\begin{equation}\label{orbit assumption}
+    \mbox{Each geometric orbit $X_\a$ contains an $\bF_q$-point with connected stabilizer.}
+\end{equation} 
+This assumption implies that each $X_\a$ is defined over $\bF_q$, and that $B(\bF_q)$ acts transitively on $X_\a(\bF_q)$.  We choose a point $x_\a\in X_\a(\bF_q)$.
+
+
+We recall some notions of the spherical varieties from \cite[\S 3 and \S 4]{MR1324631}. Let $s\in \Delta$ be a simple reflection, and $P_s$ be the parabolic subgroup of $G$ containing $B$ whose Levi quotient has roots $\pm\a_s$. 
+Let $\widetilde a_s: P_s\times^B X\to X$ is the action map. Let $\a\in I$, and $D_{x_\a}=\widetilde a_s^{-1}(x_\a)$, which is isomorphic to $P_s/B\cong \bP^1$. Now $D_{x_\a}$ has an action of $P_{s,x_\a}=\Stab_{P_s}(x_\a)$ with finitely many orbits. The action of $P_{s,x_\a}$ on $D_{x_\a}$ factors through a quotient $Q_{x_\a}\subset \Aut(D_{x_\a})\cong \PGL_2$, in which $Q_{x_\a}$ is a spherical subgroup. According to the possibilities of $Q_{x_\a}$ we call $(s,X_\a)$
+    \begin{enumerate}
+        \item[\textbf {Type (G)}:] if $Q_{x_\a}=\PGL_2$. In this case  $D_{x_\a}$ is a single $Q_{x_\a}$-orbit, and $\widetilde a_s^{-1}(X_\a)$ is a single $B$-orbit.
+        \item[\textbf {Type (U)}:] if $Q_{x_\a}$ is contained in a Borel subgroup of $\PGL_2$ and contains its unipotent radical. Then $D_{x_\a}$ decomposes into two $Q_{x_\a}$-orbits $D^\circ_{x_\a}\cup \{\infty_{x}\}$, where $D^\circ_{x_\a}\cong \bA^1$. Accordingly,  $\widetilde a_s^{-1}(X_\a)$  contains two $B$-orbits. 
+        
+        \item[\textbf {Type (T)}:] if $Q_{x_\a}$ is a maximal torus of $\PGL_2$. Then $D_{x_\a}$ decomposes into three $Q_{x_\a}$-orbits $D^\circ_{x_\a}\cup \{\infty_{x_\a}\}\cup \{0_{x_\a}\}$, where $D^\circ_{x_\a}\cong \bG_m$. Accordingly,  $\widetilde a_s^{-1}(X_\a)$  contains three $B$-orbits, one open and two closed.       
+    \end{enumerate}
+    
+\begin{remark} The so-called type (N) case cannot occur under our assumption \eqref{orbit assumption}:  if $Q_{x_\a}$ was the normalizer of a maximal torus of $\PGL_2$, then the stabilizer of $y$ in the open $Q_{x_\a}$-orbit of $D_{x_\a}$ would be disconnected, which would imply that $B_y=\Stab_B(y)$ was disconnected. 
+\end{remark}
+
+
+
+\begin{defn}
+\begin{enumerate}
+    \item  When $(s,X_\a)$ is of type (U) or (T), any orbit $X_{\a'}$ that intersects $D_{x_\a}$ (equivalently $X_{\a'}\subset P_s\cdot 
+    X_\a$) is called a {\em $s$-companion} of $X_\a$. By convention, $X_\a$ is its own $s$-companion. We use $\b\sim_s\a$ to denote that $X_\b$ is an $s$-companion of $X_\a$. 
+    \item We say  $(s,X_\a)$ is of type (U+) (resp.  (T+)) if $(s,X_\a)$ is of type (U) (resp. (T)) and $X_\a$ has larger dimension than its $s$-companions; otherwise we say $(s,X_\a)$ is of type (U-) (resp.  (T-)).
+\end{enumerate}
+\end{defn}
+
+\begin{lemma}\label{torus rank and type}
+Let $\alpha\in I$ and let $s\in \Delta$ be a simple reflection.
+\begin{enumerate}
+\item If $(s,X_\alpha)$ is of type $U^-$ and $X_\beta$ is the $s$-companion of $X_\alpha$, then
+\[
+\rank(\beta)=\rank(\alpha).
+\]
+
+\item If $(s,X_\alpha)$ is of type $T^-$, let $X_{\alpha'}$ be the $s$-companion of $X_\alpha$ of type $T^-$ and let $X_\beta$ be the $s$-companion of $X_\alpha$ of type $T^+$. Then
+\[
+\rank(\beta)=\rank(\alpha)+1=\rank(\alpha')+1.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\zjl{Double check and write a proof.}
+\end{proof}
+
+
+\begin{defn}\label{def. I heartsuit}
+ For $\a\in I$, we define $\cD(\a)=\{s\in S|(s,X_\a) \mbox{is of type (G), (U+) or (T+)}\}$ and call it the descending set of $\a$. We define the following subsets of $I=\un{B\bs X}$:
+ \[
+ I^\heartsuit=\{\a\in I \mid \cD(\a)=\Delta\},\qquad  I_\heartsuit=\{\a\in I \mid \cD(\a)=\emptyset \}.
+ \]
+ equivalently
+  \[
+  \begin{split}
+   &  I^\heartsuit=\{\a\in I \mid \text{for all $s\in S$, $(s,X_\a)$ is of type (G), (U+), or (T+)}\},\\
+   &  I_\heartsuit=\{\a\in I \mid \text{for all $s\in S$, $(s,X_\a)$ is of type (U-), or (T-)}\}.  
+  \end{split}
+ \]
+\end{defn}
+
+
+
+
+\begin{defn}\label{def. I0}
+We define the following subset of $I=\un{B\bs X}$:
+\begin{equation*}
+    I_\diamond=\{\a\in I \mid \text{for all $s\in S$, $(s,X_\a)$ is of type (G), (U-), or (T-)}\}.
+\end{equation*}
+and 
+\begin{equation*}
+    I^\diamond=\{\a\in I \mid \text{for all $s\in S$, $(s,X_\a)$ is of type (U+), or (T+)}\}.
+\end{equation*}
+\end{defn}
+\begin{remark}
+    If $X=G/K$ is a symmetric variety, then for each $\a\in I_\diamond$, $X_\a$ is always closed \cite[\S 6.6]{MR1600804}. This is false however in the general case, see \Cref{Bruhat order on miminam} and \Cref{Bruhat order on basis set} for example. 
+\end{remark} 
+For each $\alpha\in I$, define $\a_\leq =\{ \b |\b\leq \a\}$.
+\begin{lemma}\label{Bruhat order one step property}
+    Let $\alpha\in I$ and $s\in W$ be a simple reflection. Suppose that $(s,X_\a)$ is of type $U^-$ or $T^-$. Let $\b$ be the $s$-companion of $\a$ such that $(s,X_\b)$ is of type $U^+$ or $T^+$. Then 
+    \[
+    \b_\leq= \bigcup_{\a'\leq \a} \beta' \quad \mbox{with $\b'\sim_s\a'$}.
+    \]
+\end{lemma}
+\begin{proof}
+    \zjl{find a reference.}
+\end{proof}
+\Cref{Bruhat order one step property} reduce the determine of Bruhat order on $I$ to determine the Bruhat order on $I_\diamond$.
+
+
+\trivial[h]{
+We propose the following strategy to establish the purity of all $\IC_{X_\alpha}$.
+\begin{enumerate}
+\item \textbf{Initial parity.}  
+First, we prove that for all $\alpha \in I_\diamond$, the complex $\IC_{X_\alpha}$ satisfies the parity condition.
+In many cases this is immediate: for example, when $\overline{X}_\alpha$ is smooth, the parity condition holds automatically.
+
+\item \textbf{Propagation via convolution.}  
+Next, we propagate purity by convolution with $\IC_s$.
+
+Suppose that $\IC_{X_\alpha}$ is pure and that $\alpha$ is of type $U^-$ or $T^-$ with respect to a simple reflection $s$.
+We aim to show that $\IC_s \star \IC_{X_\alpha}$ is also pure.
+Let $\alpha' \sim^s \alpha$ be such that $\alpha'$ is larger than $\alpha$.
+By Lemma~3.14 in our paper, together with the induction hypothesis, the purity of $\IC_s \star \IC_{X_\alpha}$
+implies the purity of $\IC_{X_{\alpha'}}$.
+
+Thus it suffices to verify the purity of $\IC_s \star \IC_{X_\alpha}$.
+Equivalently, for each $\beta$, we must show that the stalk
+\[
+(\IC_s \star \IC_{X_\alpha})|_{x_\beta}
+\]
+is pure.
+Since $\IC_s \star \IC_{X_\alpha}$ is constant along $P_s$-orbits, we may assume that $\beta$ is of type
+$U^+$, $T^+$, or $G$.
+By Lemma~3.14, we have a distinguished triangle
+\[
+\xymatrix{
+\IC_\alpha|_{x_\beta} \otimes H_c^*(D^\circ_{x_\beta})\langle 1\rangle \ar[r] &
+(\IC_s \star \IC_\alpha)|_{x_\beta} \ar[r] &
+\displaystyle\bigoplus_{\beta' \sim_s \beta,\; s \notin \mathcal D(\beta')}
+\IC_\alpha|_{x_{\beta'}}\langle 1\rangle \ar[r] &
+}.
+\]
+
+The ideal situation is as follows:
+\begin{itemize}
+  \item If $\beta$ is of type $G$ or $U^+$ with respect to $s$, then $D^\circ_{x_\beta}$ is $\mathbb A_1$ or $\mathbb P_1$, $H_c^*(D^\circ_{x_\beta})$ is pure.
+  \item If $\beta$ is of type $T^+$, then $\IC_\alpha|_{x_\beta} = 0$.
+\end{itemize}
+In both cases, the left term is pure (or vanishes), and hence purity propagates to the middle term. To summary, we can propogate from $\a$ to $\a'\sim^s \a$ if for all down-set $\b \leq \a$, $\b$ is not of type $T^+$ for $s$. 
+\end{enumerate}
+
+The remaining question is whether this propagation argument can be carried out for all orbits using only the above ideal situations. 
+}
+
+% (Suggested preamble)
+% \usepackage{amsmath,amssymb,amsthm}
+\subsection{Purity and Parity}
+Recall the weight polynomial
+\[
+\ch(\mathcal{F})
+=
+\sum_{\a\in I}
+\left(
+  \sum_{i}\sum_{j}
+  (-1)^j
+  \dim \Gr^W_i H^j(\mathcal{F}_x)
+  \, v^i
+\right)\mathbf{1}_\a .
+\]
+For $\a\in I$, we define
+\[
+\ch(\mathcal{F})_\a
+=
+\sum_i
+\left(
+  \sum_j
+  (-1)^j
+  \dim \Gr^W_i H^j(\mathcal{F}_x)
+\right)
+v^i .
+\]
+
+
+\begin{lemma}\label{parity Weight}
+Let $\a\in I$ and consider the weight polynomial $\ch(\IC_\a)$. 
+\begin{itemize}
+    \item If $d(\a)$ is even, then 
+$\ch(\IC_\a)_\b$ (if non-zero) is a polynomial of even degree for any $\b\in I$,
+\item If $d(\a)$ is odd, then 
+$\ch(\IC_\a)_\b$ (if non-zero) is a polynomial of odd degree for any $\b\in I$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+The proof follows the same argument as in \cite[Proposition~3.9]{ma2025theta}
+using the fact that 
+\[
+\ch\bigl(R\Gamma(\mathbb{P}_1,\overline{\mathbb{Q}}_\ell)\bigr) = 1+t^2,\quad 
+\ch\bigl(R\Gamma(\mathbb{A}_1,\overline{\mathbb{Q}}_\ell)\bigr) = 1\quad,
+\ch\bigl(R\Gamma(\mathbb{G}_m,\overline{\mathbb{Q}}_\ell)\bigr) = 1+t^2.
+\]
+and they are all polynomials of even degree.\zjl{write in detail}
+\end{proof}
+
+\begin{cor}
+If $\IC_\a$ is Tate and $*$-pure of weight $0$, then $\IC_\a$ is $*$-parity with parity $d_\a$.
+\end{cor}
+\begin{proof}
+If $\IC_\a$ is Tate and pure of weight $0$, then
+\[
+\ch(\IC_\a)_\b
+=
+\sum_i
+(-1)^i \dim H^i({\IC_\a}|_\b)\, v^i .
+\]
+The rest follows from \Cref{parity Weight}.
+\end{proof}
+
+\begin{defn}
+Let $H$ be a connected linear algebraic group and $X$ be a normal $H$-scheme. Fix a point $x \in X$, let $\mathcal{O} = G \cdot x$ be its orbit. A 
+A \emph{contracting slice}  at $x$ with respect to $\mathcal{O}$ is a locally closed subscheme  $S\subset X$ defined over $\mathbb F_q$ such that 
+\begin{enumerate}
+\item $S$ contains $x$,
+\item the restriction of the action map
+\[
+a \colon H \times S \longrightarrow X
+\]
+is smooth;
+\item there exists a one-parameter subgroup
+\[
+\lambda \colon \mathbb{G}_m \longrightarrow H
+\]
+such that $S$ is preserved by $\lambda(\mathbb{G}_m)$, and the induced
+$\mathbb{G}_m$-action on $S$ extends to a morphism
+\[
+\mathbb{A}^1 \times S \longrightarrow S
+\]
+sending $\{0\} \times S$ to $x$.
+\end{enumerate}
+\end{defn}
+
+\begin{lemma}\label{lemma transversal slice I}
+    Let $\cF\in D_m^{b}(G\backslash X)$ be a pure complex of weight $w$. Assume that there exists a contracting slice at each point $x\in X$ with respect to the orbit $\cO=H\cdot x$, Then $\cF$ is $*$-pure of weight $w$.
+\end{lemma}
+\begin{proof}
+    See \cite[2.3.2]{MR1600804}. 
+    \trivial[]{We first have the upper bound $H^i(\cF_x)\in D_{m,\leq w}^{b}(\pt)$ by Deligne. To get the lower bound, use the map $j: S\rightarrow G\backslash X$ is smooth and the localization theorem. 
+    }
+\end{proof}
+
+\begin{lemma}\label{lemma transversal slice II}
+Let $H$ be a connected linear algebraic group and $X$ be a normal $H$-scheme. Fix a point $x \in X$, let $\mathcal{O} = G \cdot x$ be its orbit. Assume that there exists a one-parameter subgroup $\lambda: \mathbb G_m \rightarrow G$ fixing $x$ and the eigenvalue in the normal space $T_x(X)/T_x(\cO)$ are all positive. Then there exists a \emph{contracting slice}  at $x$ with respect to $\mathcal{O}$.
+\end{lemma}
+\begin{proof}
+    See \cite{MR337963}. \zjl{Wrote a proof}
+\end{proof}
+
+We make the following assumption:
+\begin{equation}\label{purity assumption}
+    \mbox{For each $\alpha\in I$, $\IC_\a$ is $*$-pure of weight $0$}
+\end{equation}
+The assumption is satisfied in the following cases 
+\begin{enumerate}
+    \item If for all $s\in S$ and $\a\in I$,  $(s,X_\a)$ is of type (G) or (U).  Then the assumption \Cref{purity assumption} holds;
+    \item If for all  $\a\in I$ and $x\in X_\a$, there exists a contracting slice at $x$ with respect to the orbit $X_\a$,
+     % one-parameter subgroup $\lambda: \mathbb G_m \rightarrow B$ fixing $x$ and the eigenvalue in the normal space $T_x(X)/T_x(X_\a)$ are all positive. 
+   Then the assumption follows from \Cref{lemma transversal slice I}. This holds for all the symmetric variety $X$ (see \cite{MR689649} and \cite{MR1600804}). 
+\end{enumerate}
+\subsection{The generic Hecke action formula and it's degeneration}
+
+The module $\sfM$ carries a natural $\sfH$-module structure. 
+Explicitly, for any simple reflection $s\in \Delta$, the action of 
+$\sfT_s\in \sfH$ on the standard basis $\{\one_\alpha\}_{\alpha\in I}$ 
+is given by
+    \begin{equation}\label{equation Hecke standard basis}
+        \sfT_s \one_\a=
+        \begin{cases}
+             v^2\one_\a & \mbox{$(s,X_\a)$ is of type (G),}\\
+           (v^2-1)\one_\a+ v^2 \sum_{\b\sim_s \a,\b\neq \a} \one_\b  & \mbox{$(s,X_\a)$ is of type (U+),}\\
+(v^2-2) \one_a+ (v^2-1)\sum_{\b\sim_s \a,\b\neq \a}\one_\b & \mbox{$(s,X_\a)$ is of type (T+),}\\
+            \sum_{\b\sim_s \a, \b\neq \a}\one_\b   &\mbox{$(s,X_\a)$ is of type (U-) or (T-),}\\
+            %2\sum_{\b\sim_s\a}\one_\b &\mbox{$(s,X_\a)$ is of type (N-).}\\
+        \end{cases}
+    \end{equation}
+
+
+Specializing \eqref{equation Hecke standard basis} at $v=1$, we obtain the following.
+ 
+\begin{cor}\label{Cor. W action sph orb}
+The action of $\bZ[W]\cong K_0(\cH^k)$ on 
+$\bZ[\un{B\bs X}]\cong K_0(\cM^k)$ 
+is given on simple reflections $s\in \Delta$ by
+\begin{equation*}
+s\cdot \one_\alpha=
+\begin{cases}
+\one_\alpha, 
+& \text{if $(s,X_\alpha)$ is of type (G),} \\
+
+\one_{\alpha'}, 
+& \text{if $(s,X_\alpha)$ is of type (U) and $\alpha'\neq \alpha\sim_s \alpha'$,} \\
+
+-\one_\alpha, 
+& \text{if $(s,X_\alpha)$ is of type (T$^+$),} \\
+
+\one_{\alpha'}+\one_{\alpha''}, 
+& \text{if $(s,X_\alpha)$ is of type (T$^-$), where 
+$\{\alpha,\alpha',\alpha''\}$ are the $s$-companions of $\alpha$.}
+\end{cases}
+\end{equation*}
+\end{cor}
+
+Let $n=\dim T$. For $0\le k\le n$, define
+\begin{equation}\label{define I k}
+I^k=\{\alpha\in I \mid \rank(\alpha)=k\}, 
+\qquad 
+I^{\ge k}= \{\alpha\in I \mid \rank(\alpha)\ge k\}.
+\end{equation}
+Let $\bZ[I^{\ge k}]$ be the $\bZ$-span of $\{\one_\alpha \mid \alpha\in I^{\ge k}\}$.
+
+\begin{lemma}\label{lemma filtration by torus rank}
+The subgroup $\bZ[I^{\ge k}]$ is stable under the 
+$\bZ[W]$-action in \Cref{Cor. W action sph orb}. 
+In particular, it is a $\bZ[W]$-submodule of $\bZ[I]$.
+\end{lemma}
+
+\begin{proof}
+This follows immediately from 
+\Cref{torus rank and type} and 
+\Cref{Cor. W action sph orb}.
+\end{proof}
+
+We define the associated graded module
+\[
+\Gr \bZ[I^k]
+=
+\bZ[I^{\ge k}]/\bZ[I^{\ge k+1}],
+\qquad 
+\bZ[I^{\ge n+1}]=0.
+\]
+It has a $\bZ$-basis 
+$\{\bar \one_\alpha\}_{\alpha\in I^k}$, 
+where $\bar \one_\alpha$ denotes the image of 
+$\one_\alpha$ in $\Gr \bZ[I^k]$. 
+Set
+\[
+\Gr \bZ[I]=\bigoplus_{k=0}^n \Gr \bZ[I^k].
+\]
+
+\begin{cor}\label{Cor. W action sph orb graded}
+The induced action of $\bZ[W]$ on 
+$\Gr \bZ[I]$ is given on simple reflections $s\in 
+\Delta$ by
+\begin{equation*}
+s\cdot \bar \one_\alpha=
+\begin{cases}
+\bar \one_\alpha, 
+& \text{if $(s,X_\alpha)$ is of type (G),} \\
+
+\bar \one_{\alpha'}, 
+& \text{if $(s,X_\alpha)$ is of type (U) and $\alpha'\neq \alpha\sim_s \alpha'$,} \\
+
+-\bar \one_\alpha, 
+& \text{if $(s,X_\alpha)$ is of type (T$^+$),} \\
+
+\bar \one_{\alpha'}, 
+& \text{if $(s,X_\alpha)$ is of type (T$^-$), 
+where $\alpha'\neq \alpha\sim_s \alpha'$ 
+is the companion of type $T^-$.}
+\end{cases}
+\end{equation*}
+\end{cor}
+
+We now recall the Knop action \cite[\S 5]{MR1324631}, which is a permutation action of $W$ on $I$ defined by
+\begin{equation}\label{eq knop action}
+s * \alpha=
+\begin{cases}
+\alpha, 
+& \text{if $(s,X_\alpha)$ is of type (G),} \\
+
+\alpha', 
+& \text{if $(s,X_\alpha)$ is of type (U) and $\alpha'\neq \alpha\sim_s \alpha'$,} \\
+
+\alpha, 
+& \text{if $(s,X_\alpha)$ is of type (T$^+$),} \\
+
+\alpha', 
+& \text{if $(s,X_\alpha)$ is of type (T$^-$), 
+where $\alpha'\neq \alpha\sim_s \alpha'$ 
+is of type $T^-$.}
+\end{cases}
+\end{equation}
+
+By \Cref{Cor. W action sph orb graded}, this indeed defines a $W$-action: 
+the braid relations follow from the corresponding braid relations in the graded 
+$\bZ[W]$-module $\Gr \bZ[I]$. This recovers the calculation of Knop 
+\cite[\S 5]{MR1324631}.
+
+\subsection{Duality and Kazhdan--Lusztig polynomials}
+
+Let $\sfH$ be the generic Hecke algebra associated to $G$. Recall that there is a bar
+involution defined by
+\begin{equation}\label{Bar Hecke algebra}
+    \overline{(\cdot)}: \sfH \longrightarrow \sfH,\qquad
+\overline{v}=v^{-1},\qquad
+\overline{T_{w}}=(T_{w^{-1}})^{-1}.
+\end{equation}
+This is induced by the Grothendieck--Verdier duality on $D^\mix_B(\mathcal{B}) \;=\; D^\mix_G(\mathcal{B}\times \mathcal{B})$.
+\zjl{Is it easy to see that $\overline T_w= T_{w^{-1}}^{-1}$? 
+}
+We call it the bar involution. The IC-basis $\{IC_w\}_{w\in W}$ is fixed by the bar
+involution, i.e.
+\[
+\overline{IC_w}=IC_w\qquad \forall\, w\in W.
+\]
+
+The Grothendieck--Verdier duality on $D^\mix_B(X)$ also defines an involution on the
+$\sfH$-module $\sfM$, which we still call the bar involution:
+\[
+\overline{(\cdot)}: M \longrightarrow M.
+\]
+For each \( \s \in I \), we define
+\begin{equation}\label{define Kazhan-Lustig}
+    C'_\s := (-1)^{-d_\s} \, \ch(\IC_\s) \in \sfM.
+\end{equation}
+The element \( C'_\s \) serves as an analogue of the Kazhdan--Lusztig basis in \( \sfM\).
+
+
+% (the next line in your note is crossed out; include if you want)
+% The rest of this subsection is to review and prove how to compute the bar involution.
+
+
+\begin{lemma}\label{Cs property}
+The basis $\{C'_\s\}_{\s\in I}$ is the unique basis of $\sfM$ satisfying the following
+properties:
+\begin{enumerate}
+  \item For all $\s\in I$,  we have $\overline{C'_\s}=C'_\s$;
+  \item If we write $C'_\s$ as
+  \[
+  C'_\s \;=\; v^{-d_\s}\sum_{\s'\in I} P_{\s',\s}\,\one_{\s'},
+  \]
+  then the coefficient $P_{\s',\s}\in R$ satisfy 
+  \begin{enumerate}
+      \item $P_{\s',\s}=0$ unless $\s'\leq \s$;
+      \item $P_{\s,\s}=1$;
+      \item if $\s'<\s$, then $P_{\s',\s}$ has degree at most $d_\s-d_\s'-1$.
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+    See \cite[Lemma 3.20]{ma2025theta}.  
+\end{proof}
+
+The goal of this subsection is to provide an algorithm to compute the bar
+involution on $M$ and the Kazhdan--Lusztig polynomial $P_{b,b'}$ based on
+the algorithm on the Hecke algebra $H$.
+
+\begin{lemma}\label{bar compatible with action}
+We have
+\[
+\overline{r \cdot m} \;=\; \overline{r}\cdot \overline{m}
+\qquad \text{for all } r\in \sfH,\; m\in \sfM.
+\]
+\end{lemma}
+
+Recall that we defined $I_\diamond$ in \Cref{def. I0}. 
+\begin{lemma}\label{Lem. heart gen}
+ As an $\sfH$-module, $\sfM$ is generated by $\{\one_\b|\b\in I_\diamond\}$. 
+\end{lemma}
+\begin{proof}
+    See \cite[Lemma 3.17]{ma2025theta}. \zjl{\cite[Lemma 3.17]{ma2025theta} shows that $\sfM$ is generated by $C'_\s$ with $\s\in I^\diamond$. To deduce \Cref{Lem. heart gen}, we need to verify \Cref{I diamond vs Bruhat order}}
+\end{proof}
+
+The above lemma reduces the computation of the bar involution on $\sfM$ to the
+bar involution on the set $\{ I_\s \mid \s \in I^\diamond \}$.
+
+
+We impose the following simplifying assumption:
+\begin{equation}\label{assumption smooth on I diamond}
+  \text{ $\overline{X_\s}$ is smooth for all $\s\in I^\diamond$}.
+\end{equation}
+\zjl{Always true ?}
+
+\begin{lemma}\label{Cs I diamond}
+Under the Assumption \ref{assumption smooth on I diamond}, we have
+\[
+C'_\s \;=\; v^{-d(\s)} \sum_{\s' \le \s} \one_{\s'} .
+\]
+\end{lemma}
+\begin{proof}
+    Under the Assumption \ref{assumption smooth on I diamond}, we have 
+    \[
+    \IC_\s= \underline{\Ql}_{\overline X_\s}\braket{d(\s)}. 
+    \]
+    Then \Cref{Cs I diamond} follows by the definition \Cref{define Kazhan-Lustig}. 
+\end{proof}
+
+
+By \Cref{Cs property} and \Cref{Cs I diamond}, we have
+\[
+v^{-d(\s)} \sum_{\s' \le \s} \one_{\s'}
+\;=\;
+v^{d(\s)} \sum_{\s' \le \s} \overline{\one_{\s'}} .
+\]
+for all $\s\in I^\diamond$. Therefore,
+\begin{equation}\label{algorithm bar I diamond-dup1}
+    \overline{\one_\s}
+\;=\;
+v^{-2d(\s)} I_\s
+\;+\;
+\sum_{\s' < \s}
+\bigl(
+v^{-2d(\s)} \one_{\s'} - \overline{\one_{\s'}}
+\bigr).
+\end{equation}
+We can use this formula to compute $\overline{\one_\s}$ for $\s\in I^\diamond$ inductively on the Bruhat order.
+
+\medskip
+
+\noindent 
+\textbf{Algorithm to compute Bruhat order}\label{I diamond vs Bruhat order}
+f
+
+\noindent 
+\textbf{Algorithm to compute the bar involution on $\sfM$.}
+We assume that for each $\s\in I^\diamond$, the downset $\s_{\leq}$ is given. 
+
+We compute the bar involution inductively by the length
+\begin{enumerate}
+\item \textbf{Step 0 on length $0$} For element $\s\in I$ of length $0$. This lies in $I^\diamond$ (the basic set) and we have $\overline{T_\s}=T_\s$. 
+\item  \textbf{Induction on length.}
+Assume $\overline{T_\s}$ is known for all $\s$ with $\ell(\s)\le k$.
+Let $y_0\in B$ satisfy $\ell(y_0)=k+1$. There are two cases 
+\begin{enumerate}
+    \item If $y_0\in I^\diamond$ (is base element), then we set 
+ \begin{equation}\label{algorithm bar I diamond}
+    \overline{T_\s}
+\;=\;
+v^{-2d(\s)} T_\s
+\;+\;
+\sum_{\s' < \s}
+\bigl(
+v^{-2d(\s)} T_{\s'} - \overline{T_{\s'}}
+\bigr).
+\end{equation}
+\item If $y_0\notin I^\diamond$, then there is a simple reflection $s$ such that $y_0$ if of type $U^+$ or $T^+$. We choose an $s$-companion $x$ of $y_0$. Then we know $T_sT_x$ contains $T_{y_0}$ as the unique higher term with coefficient $1$.
+Write
+\[
+T_sT_x=\sum_{y\in B} c_y\,T_y.
+\]
+Then
+\[
+\overline{T_{y_0}}
+=
+\overline{T_s}\,\overline{T_x}
+-
+\sum_{y\neq y_0,y\in B}\overline{c_y}\,\overline{T_y}.
+\]
+Moreover,
+\[
+\overline{T_s}
+=
+q^{-1}T_s+(q^{-1}-1)
+=
+v^{-2}T_s+(v^{-2}-1).
+\]
+\item 
+Let \(s\) be a simple reflection and let \(x\) be an \(s\)-companion of \(y_0\), so that
+\[
+T_s T_x=\sum_{y} c_y\,T_y,
+\qquad
+c_{y_0}=1,
+\]
+and \(y_0\) is the unique higher term.
+
+Then
+\[
+\overline{T_{y_0}}
+=
+\overline{T_s}\,\overline{T_x}
+-
+\sum_{y\neq y_0}\overline{c_y}\,\overline{T_y},
+\qquad
+\overline{T_s}=q^{-1}T_s+(q^{-1}-1).
+\]
+
+\subparagraph{Type \(U^+\).}
+In this case \(T_sT_x=T_{y_0}\), hence
+\[
+\overline{T_{y_0}}
+=
+\overline{T_s}\,\overline{T_x}
+=
+\bigl(q^{-1}T_s+(q^{-1}-1)\bigr)\overline{T_x}.
+\]
+
+\subparagraph{Type \(T^+\).}
+In this case \(T_sT_x=T_{y_0}+T_z\), hence
+\[
+\overline{T_{y_0}}
+=
+\overline{T_s}\,\overline{T_x}
+-
+\overline{T_z}
+=
+\bigl(q^{-1}T_s+(q^{-1}-1)\bigr)\overline{T_x}-\overline{T_z}.
+\]
+\end{enumerate}
+\end{enumerate}
+
+
+\noindent 
+\textbf{Algorithm to compute the canonical basis and Kazhan-Lustig polynomial}
+
+
+\subsection{The $W$-graph}
+
+Fix a finite index set $I$. An \emph{$I$-labeled graph} is a triple $\Gamma=(V,\mu,\tau)$, where
+\begin{enumerate}[label=\normalfont(\roman*)]
+    \item $V$ is a finite vertex set,
+    \item $\mu$ is a map $V\times V \to \mathbb{Z}$ (i.e. a matrix),
+    \item $\tau$ is a map $V\to \{\text{subsets of $I$}\}$.
+\end{enumerate}
+The value of $\tau$ at a vertex $v$ is referred to as the \emph{$\tau$-invariant} of $v$.
+To emphasize the interpretation of these objects as directed graphs, we use the notation
+$\mu(u\to v)$ to refer to the $(u,v)$-entry of the matrix $\mu$. This entry should be viewed as
+the weight of an edge directed from vertex $u$ to vertex $v$ (if $\mu(u\to v)=0$, then there is no such edge). 
+
+Now let $W$ be a Coxeter group relative to a generating set of the form $S=\{s_i\mid i\in I\}$,
+and let $\{T_i\mid i\in I\}$ denote the corresponding set of generators of the associated
+generic--Hecke algebra $\sfH=\sfH(W,S)$ over the ground ring $R=\mathbb{Z}[\nu,\nu^{-1}]$.
+
+
+An $I$-labeled graph $\Gamma$ is a \emph{$W$-graph} if the $\mathbb{Z}[\nu^{\pm 2}]$-module
+$M_{\Gamma}$ freely generated by the vertex set $V$ may be given an $\mathcal H$-module structure such that
+for all $u\in V$,
+\begin{equation}\label{eq:W-graph-action}
+    T_i(u)=
+    \begin{cases}
+        \nu^2 u, & \text{if $i\in \tau(u)$},\\
+        -u+\nu \displaystyle\sum_{v\,:\, i\in \tau(v)} \mu(u\to v)\,v, & \text{if $i\notin \tau(u)$}.
+    \end{cases}
+\end{equation}
+It is easy to check that the quadratic relations $(T_i-\nu^2)(T_i+1)=0$ hold on $M_{\Gamma}$ for all graphs $\Gamma$;
+the content of this definition is that the braid relations should hold as well.
+
+It is important to note that if $\tau(u)\supseteq \tau(v)$, then the value of $\mu(u\to v)$ has no effect on the operators
+defined in \eqref{eq:W-graph-action}. Thus there is no loss of generality in restricting our attention to $W$-graphs that are
+\emph{reduced} in the sense that
+\begin{equation}\label{eq:W-graph-reduced}
+    \mu(u\to v)=0 \qquad \text{whenever $\tau(u)\supseteq \tau(v)$.}
+\end{equation}
+Henceforth, all $W$-graphs in this paper will be implicitly assumed to be reduced.
+
+For many $W$-graphs of interest, the matrix of edge weights is symmetric, at least to the extent permitted by
+\eqref{eq:W-graph-reduced}. Thus if
+\begin{equation}\label{eq:W-graph-edge-symmetric}
+    \mu(u\to v)=\mu(v\to u) \qquad \text{whenever $\tau(u)\not\subseteq \tau(v)$ and $\tau(v)\not\subseteq \tau(u)$,}
+\end{equation}
+then we say that $\Gamma$ is \emph{edge-symmetric}. All $W$-graphs in this paper will be implicitly assumed to be edge-symmetric.
+
+
+We define the \emph{dual} of an $I$-labeled graph $\Gamma=(V,\mu,\tau)$ to be the $I$-labeled graph
+\[
+\bar\Gamma=\bigl(V,\mu^{\mathrm T},\bar\tau\bigr),
+\]
+where $\mu^{\mathrm T}(u\to v)=\mu(v\to u)$ and $\bar\tau(v)=I\setminus \tau(v)$ (i.e. reverse all edges and complement all
+$\tau$-invariants).
+
+Let $*: R\to R$ be the unique ring automorphism of $R=\mathbb Z[\nu^{\pm}]$ such that $\nu\mapsto \nu^{-1}$. 
+
+\begin{Prop}\label{prop:dual-W-graph}
+If $\Gamma$ is a $W$-graph, then $\bar\Gamma$ is also a $W$-graph.
+\end{Prop}
+\begin{proof}
+Fix $i\in I$. Order the vertex set of $\Gamma=(V,\mu,\tau)$ so that those $v\in V$ with $i\in \tau(v)$ precede those with
+$i\notin \tau(v)$. With respect to this ordered basis, the matrix of $T_i$ on $M_{\Gamma}$ has the block form
+\begin{equation*}
+    E_i=
+    \begin{bmatrix}
+        \nu^2 & \nu \mu_i\\
+       0 & -1
+    \end{bmatrix},
+\end{equation*}
+where $\mu_i$ is the submatrix of $\mu$.
+
+Keeping this vertex ordering, but using that $\bar\tau$ reverses membership, one checks that the matrix of $T_i$ on
+$M_{\bar\Gamma}$ is
+\begin{equation*}
+    -\nu^2(E_i^*)^T=
+    \begin{bmatrix}
+        -1 & 0\\
+       \nu \mu_i^T & \nu^2
+    \end{bmatrix},
+\end{equation*}
+Given that the matrices $\{E_i\mid i\in I\}$ satisfy the braid relations, it is easy to check that  the same is true for
+$\{ -\nu^2(E_i^*)^T \mid i\in I\}$, and therefore $\bar\Gamma$ is a $W$-graph.
+\end{proof}
+
+\begin{remark}
+One can see from the above proof that the $W$-representations afforded by $M_{\Gamma}$ and $M_{\bar\Gamma}$ at $\nu=1$
+are sign-twisted duals of each other.
+\end{remark}
+
+I worked out the condition for the $W$-graph if we restricted to $T_s T_t$ with $T_s T_t=T_t T_s$. Let $\a \in I$, the condition 
+\[
+  T_s T_t \a =T_t T_s \a
+  \]
+is the following 
+\begin{enumerate}
+  \item If $\{s,t\}\in \tau(\a)$, no condition;
+  \item If If $\{s,t\}\cap \tau(\a)=\{s\}$ or $\{s,t\}\cap \tau(\a)=\{t\}$, then for any $\b\in I$ with $\mu(\a\mapsto \b)\neq 0$, we must have $\{s,t\}\cap \tau(\b)=\{s,t\}$; 
+  \item If If $\{s,t\}\cap \tau(\a)=\emptyset$, then for any $\b\in I$ with $\mu(\a\mapsto \b)\neq 0$ and $\{s,t\}\cap \tau(\b)=\{s,t\}$, we have 
+  \[
+    \sum_{\gamma}\mu(\a,\gamma)\mu(\gamma,\b)= \sum_{\gamma}\mu(\a,\gamma)\mu(\gamma,\b)
+  \]
+  where the first sum runs over all $\gamma\in I$ with $\{s,t\}\cap \tau(\gamma)=\{s\}$ and the  second sum runs over all $\gamma\in I$ with $\{s,t\}\cap \tau(\gamma)=\{t\}$. 
+\end{enumerate}
+This by comaring $(T_s+1)(T_t+1) \a$ with $(T_t+1)(T_s+1) \a$. 
+\zjl{Try the other cases. Vogan has done this ?}
+
+
+
+\begin{con}
+Assume that the hyperspherical $G$ variety $M=T^*(X)$ is polarized and it's dual $G^\vee$-hyperspherical variety  $M^\vee=T^*(X^\vee)$ is also polarized. Then $W$-graph obtained from $X$ and $X^\vee$ are dual to each other. 
+\end{con}
+\zjl{
+Here is a question, the $W$-graph is obtained geomterically using the $\IC$-basis, will the dual $W$-graph obtained by using the action of titlting on projective basis ? Check for this. Yun told us to comute the projective basis using BGG reciprocity. Do an example. 
+}
+\subsection{Equivariant Soergel functor}
+
+We impose the following assumption:
+\begin{equation}\label{orbit assumption pure parity}
+\begin{minipage}{0.85\textwidth}
+For each $\a\in I$,  $\IC_\a$ is $*$-pure of weight zero and $*$-parity with parity $\e$. 
+\end{minipage}
+\end{equation}
+
+
+\begin{defn}
+    An object $\sF\in D^{b}_{m}(B\backslash X)$
+\end{defn}
+
+Let 
+\[
+\Theta=\bigoplus_{\a\in I^\heartsuit} \IC_{X_a}. 
+\]
+We define an $\mathcal R$-algebra \zjl{Wrote $\mathcal R$, classical Soergel functor }
+\[
+\mathcal E=\SRHom(\bigoplus_{\a\in I^\heartsuit} \IC_{X_a}, \bigoplus_{\a\in I^\heartsuit} \IC_{X_a}).
+\]
+
+
+We define the equivariant Soergel functor
+\begin{equation}
+    \begin{split}
+        \VV_{eq}: D^{b}_{m}(B\backslash X)& \longrightarrow \mathcal E-module\\
+           \sF & \mapsto \SRHom(\bigoplus_{\a\in I^\heartsuit} \IC_{X_a}, \sF)
+    \end{split} 
+\end{equation}
+
+\begin{Thm}\label{Thm Soergel full faithful}
+Under the Assumption \Cref{orbit assumption pure parity}, the  equivariant Soergel functor $\VV_{eq}$ is faithfully on the $\IC$-sheaves.
+\end{Thm}
+\begin{proof}
+    sdd
+\end{proof}
+
+In theta side, we need to prove 
+\[
+\Hom (P_0, )
+\]
+is fully faithful on the projective objects, where $P_0$ is the projective cover of the orbit $\sigma_{n-1}$. 
+
+
+\[
+\Hom(P_X,P_Y)
+\]
+can reduce to one side is projective cover of the orbits. 
+
+
+%\subsection{Microlocal Soergel functor}
+\section{Hecke bimodules from FJ GGP}\label{sec: Hecke FJ}
+
+In this section study the spherical Hecke module arising from the Fourier-Jacobi Gan-Gross-Prasad conjecture for general linear groups over a finite field. We mainly follows the works of \cite{MR2511197}. 
+\zjl{Focu on the basic case. Add the Whittaker induction case later}
+
+\subsection{Fourier-Jacobi GGP for general linear group  over finite fields}\label{sec type II theta finite-dup1}
+\zjl{can delete this subsection}
+We work over the finite field $F = \bF_q$ throughout this subsection. Let $V$ be finite-dimensional vector spaces over $\bF_q$ of dimensions $n$. Let $G= G_1\times G_2=\GL(V)\times \GL(V)$ and $X=\GL(V)\times V$. We distinguished  the two $\GL(V)$ by $G_1$ and $G_2$. Then $X$ is a $G$-spherical variety via the action
+\[
+(g_1,g_2)\cdot (g, v)= (g_1 g g_2^{-1}, g_2 v), \quad (g_1,g_2)\in  G_1\times G_2, (g,v)\in \GL(V)\times V. 
+\]
+This induce a action of $G(\bF_q)$ on the function space $\bC[X(\bF_q)]$. Let $\pi_i\in G_i(\bF_q)), i=1,2$, the  Fourier-Jacobi GGP for general linear group studies when 
+\[
+\Hom_{G(\bF_q)} (\bC[X(\bF_q)], \pi_1\boxtimes \pi_2) \neq 0.
+\]
+
+Fix a Borel subgroup $B \subset \GL(V)$, and let $H=\bC[ B(\bF_q)\bs \GL(V)(\bF_q)/B(\bF_q)]$ denote the corresponding Iwahori–Matsumoto Hecke algebra of $\GL(V)(\bF_q)$. We distinguish $G_1$ and $G_2$, we denote the corresponding Borel subgroup and Hecke algebra of $G_i, i=1,2$ by $B_i$ and $H_i$. 
+Let
+\begin{equation*}
+     M \coloneqq \bC[X(\bF_q)]^{ B_1(\bF_q) \times  B_2(\bF_q)} = \bC\left[\underline{ B_1(\bF_q) \times B_2(\bF_q) \backslash X(\bF_q)}\right],
+\end{equation*}
+as modules over $H_1 \otimes H_2$. 
+
+
+\subsection{Geometrization of the bimodule for theFourier-Jacobi GGP }\label{Geometrization of the oscillator bimodule type II-dup1}
+
+We continue with the notation from \Cref{sec type II theta finite}. Let $W$ denote the Weyl group of $\GL(V)$, $\sfH_V$ the corresponding generic Hecke algebra. We again distinguish the corresponding Weyl group and generic Hecke algebra of $G_1$ and $G_2$ by $W_1, W_2$ and $\sfH_1,\sfH_2$. 
+Fix standard bases $\{e_i\}_{i=1}^n$ for $V$ such that the complete flags
+\[
+\cF\coloneqq 0\subset \langle e_1\rangle \subset \langle e_1,e_2\rangle\subset  \cdots \subset \langle e_1,e_2,\cdots, e_n\rangle =V
+%\Span\{e_1,\dots,e_i\} 
+\]
+are stabilized by the fixed Borel subgroup $B$. For $1 \le i \le n-1$, let $s_i \in  W$ correspond to the simple reflection swapping $e_i$ and $e_{i+1}$. Then $W \cong \bS_n$ are symmetric groups, with sets of simple reflections
+\[
+ \sfS = \{s_1, \dots, s_{n-1}\}. 
+\]
+The generic Hecke algebra $\sfH$ corresponds to the Coxeter system $( W,  \sfS)$. We distinguish the simple reflections in $W_1$ and $W_2$ by 
+\[
+ \sfS_1 = \{s_1, \dots, s_{n-1}\},\quad  \sfS_2 = \{s'_1, \dots, s'_{n-1}\}. 
+\]
+
+Let $\cH_i^\Tate$, $\cH_i^\mix$, and $\cH_i^k$ denote various versions of Hecke categories for $G_i$. We have canonical isomorphisms
+\[
+\ch^\Tate: K_0(\cH_i^\Tate) \xrightarrow{\sim} \sfH_i, \qquad \chi: K_0(\cH_i^k) \xrightarrow{\sim} \bZ[ W_i].
+\]
+We also let $\cH^\Tate_{\FJ}=\cH_1^\Tate\times \cH_2^\Tate$, $\cH^\mix_{\FJ}=\cH_1^\mix\times \cH_2^\mix$, $\cH^k_{\FJ}=\cH_1^k\times \cH_2^k$ and the generic Hecke algebra $\sfH_{\FJ}=\sfH_1\otimes \sfH_2$.
+
+We now turn to the geometry of the $G= G_1 \times G_2$-action on $X$. Let
+\begin{equation*}
+\cM_{\FJ}^{\Tate}=D^{\Tate}_{B_1\times B_2}(X)\hookrightarrow \cM^{\mix}=D^{\mix}_{B_1\times B_2}(X)\hookrightarrow
+\cM=D^{b}_{B_1\times B_2}(X)\to\cM^k=D^{b}_{B_{1,k}\times B_{2,k}}(X_k).
+\end{equation*}
+be the varioys category, which carries a momoid action of the various Hecke category $\cH_{\FJ}^\Tate$, $\cH_{\FJ}^\mix$, and $\cH_{\FJ}^k$.
+
+
+The following definition is taken from \cite[Lemma 2]{MR2511197}.
+\begin{defn}\label{def partial matching-dup1}
+\begin{enumerate}
+  \item A \emph{permutation of $n$ with an order idea} is a pair $(w,\beta)$ where $w\in S_n$ and $\beta\subset [n]$  such that if $i\in \beta$ and $j\in  \beta^c$, then either $i>j$ or $w(i)>w(j)$. We denote the set of all pairs $(w,\beta)$ by $\RB(n)$.
+\item A \emph{permutation of $n$ with an antichain} of $n$ is a pair $(w,\a)$ where $w\in S_n$ and $\a\subset [n]$ such that if $i,j\in \a$ with $i<j$, then $w(i)>w(j)$. We denote the set of all pairs $(w,\a)$ by $\DRB(n)$. 
+\end{enumerate}
+\end{defn}
+\begin{remark}
+As explained in \cite[Lemma 2]{MR2511197}. We think of elements of $\RB$ as of words colored in two colors; red and blue. Namely, if $(w,\beta)\in \RB(N)$, we consider the word $(w(1),\cdots, w(n))$ and paint $w(i)$ red if $w(i)\in \beta$ and blue if $w(i)\notin \beta$. Similar for $\DRB(n)$. \zjl{ paint $w(i)$ red if $i\in \s$ ? This is what we do in the code. In this way,the condition is visualized that the red words are in a decreasing order. Add a picture.
+}
+\end{remark}
+\begin{lemma}\label{lemma antichain vs lower set}
+    There is a natural bijection between $\RB(N)$ and $\DRB(N)$. 
+\end{lemma}
+\begin{proof}
+    The element $w\in S_n$ defines a partial order on $[n]$ by 
+    \[
+    i<_w j \coloneqq i<j \,\,\mbox{and}\,\, w(i)<w(j). 
+    \]
+    We denote this poset by $[n]_w$. Recall that a subset of the poset $[n]_w$ is an antichain if any two distinct elements in that subset are incomparable.  Recall also a subset $\s$ of the poset $[n]_w$ is called an order idea (or lower set) if it is closed by taking lower elements, i.e., 
+    \[
+    \forall i\in  \s, j\in [n]_w, j<_w i \Rightarrow j\in \s. 
+    \]
+    Given a finite poset, there is a bijection between the set of antichains and the set of order ideas: maping each antichain to it's lower closure; conversely, map each order idea to the set of it's maximal elements. 
+We check that $\RB(N)$ is the set of order ideas  in $[n]_{w^{-1}}$ and  $\DRB(n)$ is the set of antichains in  $[n]_{w^{-1}}$. Hence the bijection follows by the above argument. 
+\end{proof}
+The Hassel diagram for the $[n]_w$ is a direct graph, where the vertix is $[n]$ and there is a direct edge form $i$ to $j$ if $i>_w j$ and there is non other vertix $k\in [n]$ satisfying $i>_w k >_w j$. 
+   \begin{example}
+    Let $w=(3,1,4,2)$ (we use the one line notation), then the partial order is give by 
+\[
+2<_w 4, 2<_w 3, 1<_w 3. 
+\]
+The Hassel diagram given by 
+\[\begin{tikzcd}
+     4\arrow[d]& 3\arrow[dl] \arrow[d] \\
+    2  & 1
+\end{tikzcd}
+ \]
+ The set of order ideas 
+\[
+\beta=\{ \emptyset,\{4,2\},\{3,2,1\},\{3,4,2,1\},\{1\}, \{1,2\} ,\{2\}\}.
+\]
+ The set of anti-chains
+\[\a=\{ \emptyset,\{4\},\{3\},\{3,4\}, \{1\},\{1,2\} ,\{2\}\}\].
+They are list in order with respect to the bijection. 
+\end{example}
+
+
+
+Let $\FL(V)=\GL(V)/B$ be the flag variety of $\GL(V)$, it consist of the set of complete flags. The $B_1(\bF_q)\times B_2(\bF_q)$-orbits in $X(\bF_q)$ is in natural bijection with the $\GL(V)(\bF_q)$-orbits in $\FL(V)(\bF_q)\times \FL(V)(\bF_q)\times V(\bF_q)$. 
+\begin{lemma}\label{RB vs orbits}\label{PM vs orbits}
+\begin{enumerate}
+    \item There is a bijection between $\GL(V)(\bF_q)$-orbits in $\FL(V)(\bF_q)\times \FL(V)(\bF_q)\times V(\bF_q)$ and $\RB(n)$, which is also in bijection with $\DRB(n)$. 
+    \item The assumption \eqref{orbit assumption} holds for this action. %Consequently, each $\cO_\sigma(\bF_q)$ is a single $\ov B_1(\bF_q) \times \ov B_2(\bF_q)$-orbit, and the functions $\{\mathbf{1}_\sigma\}_{\sigma \in \PM(m,n)}$ form a $\bC$-basis of $\ov M_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+This is proved in \cite{MR2511197}. For the convenience of the reader, we sketch the proof here. Note that the $\GL(V)(\bF_q)$-orbits in $\FL(V)(\bF_q)\times \FL(V)(\bF_q)$ are parametrized by the Weyl group $W\cong S_n$. For each $w\in S_n$, the corresponding orbit has a represetative element $(\cF, w\cF)$.  The stabilizer of $(\cF, w\cF)$ in is given by 
+    \begin{equation}\label{equation Hw}
+        H_w\cong    B\cap w B w^{-1}= T\rtimes U_w 
+    \end{equation}
+    where 
+    \[
+    U_w=U\cap w U w^{-1}= \prod_{i<j, w^{-1}(i)<w^{-1}(j)} U_{i,j}=\prod_{i<_{w^{-1}} j} U_{i,j}. 
+    \] 
+    where $U_{i,j}$ is the one parameter unipotent subgroup of $\GL_n$ which is non-zero at $(i,j)$-position (sending $e_j$ to $e_i$). The 
+    action of $T$ on $V$ with respect to the basis $\{e_1,\cdots,e_n\}$  is by scaling and the action of $U_w$ on $V$ can be visualized by a flow along the directed graph of the Hassel diagram for the  poset $[n]_{w^{-1}}$. Therefore, it is easy to check that there is a bijection between $H_w$-orbits in $V$ with the set of anti-chains in $[n]_{w^{-1}}$, also with the set of order ideas in $[n]_{w^{-1}}$. Note that there is a bijection between the poset $[n]_{w}$ and $[n]_{w^{-1}}$ 
+    \[
+    \begin{split}
+        [n]_{w}&\longrightarrow [n]_{w^{-1}}\\
+          i & \mapsto w(i)
+    \end{split}
+    \]
+  For each $(w,\beta)\in \RB(n)$ or $(w,\a)\in \DRB(n)$ , the correspondence element in the orbit has representative element 
+    \[
+    v_{\beta}= \sum_{i\in \beta} e_{w(i)},\quad v_{\a}= \sum_{i\in \a} e_{w(i)}. 
+    \]   
+\zjl{This is different to \cite[Lemma 2]{MR2511197}. I think there is a mistake there}
+\end{proof}
+
+For each $(w,\beta)\in \RB(n)$ or $(w,\a)\in \DRB(n)$, we define an element 
+\begin{equation}\label{representative elements}
+   \begin{split}
+ x_{w,\b}=&  (\cF, w\cdot \cF, v_\b)\in  \FL(V)(\bF_q)\times \FL(V)(\bF_q)\times V(\bF_q)\\
+ y_{w,\a}=& (\cF, w\cdot \cF, v_\a)\in  \FL(V)(\bF_q)\times \FL(V)(\bF_q)\times V(\bF_q).
+\end{split} 
+\end{equation}
+The bijection in \Cref{RB vs orbits} can be make explicit by the above choice of representative elements. 
+
+
+For each $(w,\beta)\in \RB(n)$, we denote by $\cO_{(w,\b)}$ the corresponding geometric $B_1 \times B_2$-orbit corresponding to $(w,\beta)$. Write 
+$\mathbf{1}_{(w,\beta)}$ for the characteristic function of $\cO_{(w,\beta)}(\bF_q)$. We also denote $d_{(w,\beta)}=\dim \cO_{(w,\beta)}$. Similar notations holds for $(w,\a)\in \DRB(n)$. 
+
+\begin{lemma}\label{dimension for FJ}
+    For each $(w,\a)\in \DRB(n)$, we have 
+    \[
+  d_{(w,\a)}= l(w)+ |\b|.
+    \]
+    \zjl{To write}
+\end{lemma}
+\begin{proof}
+
+\end{proof}
+
+%For each $s_i\in W$ and $\s=(w,\a)\in \DRB(n)$, we define $\s \star s_i \subseteq \DRB(n)$ by 
+%\begin{equation}\label{s companion}
+%    \s \star s_i =
+%    \begin{cases}
+%        \{(w s_i, s_i(\a))\} \quad \mbox{if }\\
+%        \{(w s_i, s_i(\a)), (w, \a \Delta \{i\}\} \quad \mbox{if }
+%    \end{cases}
+%\end{equation}
+
+
+The following lemma computes the type $(s,\cO_\s)$ for each  simple reflection $s$ in $ W_1 \times  W_2$ and the orbit $\cO_\s$ with $\sigma=(w,\a) \in \DRB(n)$. 
+
+\clearpage
+\begin{lemma}\label{Lem. type G or U FJ}\label{Lem. type G or U FJ left}
+Let $s\in \sfS_1\sqcup \sfS_2$ be a simple reflection in $ W_1 \times W_2$, and let $\sigma=(w,\a) \in  \DRB(n)$. Then the pair $(s, \cO_\sigma)$ is of 
+type (U) or (T). 
+\begin{enumerate}
+\item Assume that $s=s_i\in \sfS_1$ for $i=1,\cdots,n-1$,
+\begin{enumerate}
+    \item If \[
+    l(s_i w)>l(w)\Leftrightarrow w^{-1}(i)<w^{-1}(i+1)\quad \mbox{and} \quad w(\alpha)\cap \{i,i+1\}=\{i\} \,\,\mbox{or}\,\,\,\emptyset,
+    \]
+    then $(s_i, \cO_\sigma)$ is of type $U^-$ and the $s_i$-companion of $\sigma$ is $\sigma'=\left(s_i w,\alpha\right)$;
+    \item If 
+    \[
+    l(s_i w)<l(w)\quad \mbox{and} \quad  w(\alpha)\cap \{i,i+1\}=\{i+1\} \,\,\mbox{or}\,\,\,\emptyset,
+    \]
+    then $(s_i, \cO_\sigma)$ is of type $U^+$ and the $s_i$-companion of $\sigma$ is $\sigma'=\left(s_i w,\alpha\right)$;
+    \item  If $  l(s_i w)>l(w)$,  $w(\alpha)\cap \{i,i+1\}=\{i+1\}$ and 
+ there is a $j>i+1$ with the property that 
+ \[
+ j\in w(\sigma),\qquad w^{-1}(i)<w^{-1}(j)<w^{-1}(i+1),
+ \]
+ then  $(s_i, \cO_\sigma)$ is of type $U^-$ and the $s_i$-companion of $\sigma$ is $\sigma'=\left(s_i w,\alpha\right)$.
+ \item If $  l(s_i w)<l(w)$,  $w(\alpha)\cap \{i,i+1\}=\{i\}$ and 
+ there is a $j>i+1$ with the property that 
+ \[
+ j\in w(\sigma),\qquad w^{-1}(i+1)<w^{-1}(j)<w^{-1}(i),
+ \]then  $(s_i, \cO_\sigma)$ is of type $U^+$ and the $s_i$-companion of $\sigma$ is $\sigma'=\left(s_i w,\alpha\right)$.
+ \item If $  l(s_i w)>l(w)$,  $w(\alpha)\cap \{i,i+1\}=\{i+1\}$ and 
+ there is no $j>i+1$ with the property that 
+ \[
+ j\in w(\sigma),\qquad w^{-1}(i)<w^{-1}(j)<w^{-1}(i+1),
+ \]then  $(s_i, \cO_\sigma)$ is of type $T^-$ and the $s_i$-companion of $\sigma$ is $\sigma'=\left(s_i w,\alpha\right)$ (type $T^-$) and  $\sigma''=\left(s_i w,\alpha\cup w^{-1}(i)\right)$ (type $T^+$)
+ \item If $  l(s_i w)<l(w)$,  $w(\alpha)\cap \{i,i+1\}=\{i\}$ and 
+ there is no $j>i+1$ with the property that 
+ \[
+ j\in w(\sigma),\qquad w^{-1}(i+1)<w^{-1}(j)<w^{-1}(i),
+ \]
+ then  $(s_i, \cO_\sigma)$ is of type $T^-$ and the $s_i$-companion of $\sigma$ is $\sigma'=\left(s_i w,\alpha\right)$ (type $T^-$) and  $\sigma''=\left(w,\alpha\cup w^{-1}(i+1)\right)$ (type $T^+$)
+      \item  If 
+    \[
+  l(s_i w)<l(w)\quad \mbox{and} \quad   w(\alpha)\cap \{i,i+1\}=\{i,i+1\},
+    \]
+    then $(s_i, \cO_\sigma)$ is of type $T^+$ and the $s_i$-companion of $\sigma$ is 
+    \[
+    \sigma'=\left(w,\alpha\backslash w^{-1}(i+1)\}\right),\quad  \sigma''=\left(s_i w,\alpha\backslash w^{-1}(i+1) \right)\].
+\end{enumerate}
+   \item Assume that $s=s'_i\in \sfS_2$ for $i=1,\cdots,n-1$,
+   \begin{enumerate}
+\item
+If $\ell(w s'_i)>\ell(w)\Leftrightarrow w(i)<w(i+1)$ and
+$\a\cap\{i,i+1\}=\{i\}$ or $\varnothing$, then
+$(s'_i,\cO_\sigma)$ is of type $U^-$ and the companion is
+\[
+\sigma'=(w s'_i,s'_i(\alpha)).
+\]
+
+\item
+If $\ell(w s'_i)<\ell(w)$ and
+$\a\cap\{i,i+1\}=\{i+1\}$ or $\varnothing$, then
+$(s'_i,\cO_\sigma)$ is of type $U^+$ and the companion is
+\[
+\sigma'=(w s'_i,s'_i(\alpha)).
+\]
+
+\item
+If $\ell(w s'_i)>\ell(w)$, $\a\cap\{i,i+1\}=\{i+1\}$,
+and there exists $j>i+1$ such that
+\[
+j\in\alpha,\qquad w(i)<w(j)<w(i+1),
+\]
+then $(s'_i,\cO_\sigma)$ is of type $U^-$ and the companion is
+\[
+\sigma'=(w s'_i,s'_i(\alpha)).
+\]
+
+\item
+If $\ell(w s'_i)<\ell(w)$, $\a\cap\{i,i+1\}=\{i\}$,
+and there exists $j>i+1$ such that
+\[
+j\in \a,\qquad w(i+1)<w(j)<w(i),
+\]
+then $(s'_i,\cO_\sigma)$ is of type $U^+$ and the companion is
+\[
+\sigma'=(w s'_i,s'_i(\alpha)).
+\]
+
+\item
+If $\ell(w s'_i)>\ell(w)$, $\a\cap\{i,i+1\}=\{i+1\}$,
+and \emph{no} $j>i+1$ satisfies
+\[
+j\in \a,\qquad w(i)<w(j)<w(i+1),
+\]
+then $(s'_i,\cO_\sigma)$ is of type $T^-$ and the companions are
+\[
+\sigma'=(w s'_i,s'_i(\alpha)),\qquad
+\sigma''=(w s'_i,s'_i(\alpha)\cup\{\,i+1\,\}).
+\]
+
+\item
+If $\ell(w s'_i)<\ell(w)$, $\a\cap\{i,i+1\}=\{i\}$,
+and \emph{no} $j>i+1$ satisfies
+\[
+j\in \a,\qquad w(i+1)<w(j)<w(i),
+\]
+then $(s'_i,\cO_\sigma)$ is of type $T^-$ and the companions are
+\[
+\sigma'=(w s'_i,s'_i(\alpha)),\qquad
+\sigma''=(w,\alpha\cup\{\,i+1\,\}).
+\]
+
+\item
+If $\ell(w s'_i)<\ell(w)$ and $\a\cap\{i,i+1\}=\{i,i+1\}$,
+then $(s'_i,\cO_\sigma)$ is of type $T^+$ and the companions are
+\[
+\sigma'=\bigl(w,\alpha\setminus\{\,i+1\,\}\bigr),\qquad
+\sigma''=\bigl(w s'_i,s'_i(\alpha)\setminus\{\,i\,\}\bigr).
+\]
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The formula is given in \cite[\S 4.2]{MR2511197}. For the convenience of the reader, we provided a proof here. We prove the case when $s=s_i$ for some $1\leq j\leq  n-1$. The other case are similar. Let $\FL_i(V)$ be the partial flag variety consisting of the flags 
+\[
+V_0\subseteq V_1\subseteq \cdots V_{i-1}\subseteq V_{i+1}\subseteq \cdots V_n=V
+\]
+with $\dim V_i=i$. Let 
+\[
+\pi_s: \FL(V)\times \FL(V)\times V\longrightarrow \FL_i(V)\times \FL(V)\times V
+\]
+be the natural projection map. Let $V_{s_i}=\langle e_{i},e_{i+1}\rangle$ and $\bP(V_{s_i})$ be the projective lines in $V_{s_i}$. 
+
+
+Let $\s=(w,\a)\in \DRB(n)$. Let $y_{w,\a}=(\cF, w\cdot \cF, e_\a) \in \FL(V)\times \FL(V)\times V$ defined in \eqref{representative elements} and $\overline y_{w,\a}=\pi_s(y_{w,\a})$. Then we have $\pi_s^{-1}(\overline y_{w,\a})\cong \bP(V_{s_i})$. Let 
+\[
+P_{s_i,\s}=\Stab_{\GL(V)}(\overline y_{w,\a}).
+\]
+The action of $P_{s_i,\s}$ on $\bP(V_{s_i})$ factors through a quotient $Q_{s_i,\s}\subset \Aut(\bP(V_{s_i}))\cong \PGL(V_{s_i})$. We denote it's image in  $\PGL(V_{s_i})$ by $\ov P_{s_i,\s}$. We write matrix in $\PGL(V_{s_i})$ in terms of the basis $\{ e_i,e_{i+1}\}$. Then we have 
+\begin{equation}
+ Q_{s_i,\s}=\begin{cases}
+ \{   \begin{pmatrix}
+          a & b \\
+          0 & c
+     \end{pmatrix} |a,c\in \bF^\times_q, c\in \bF_q \}\qquad & \mbox{if $l(s_iw)>l(w)$ and $w(\alpha)\cap \{i,i+1\}=\{i\} \,\,\mbox{or}\,\,\,\emptyset$} \\
+     \{   \begin{pmatrix}
+          a & 0 \\
+          0 & 1
+     \end{pmatrix} |a\in \bF^\times_q\}\qquad & \mbox{if $l(s_iw)<l(w)$ and $w(\alpha)\cap \{i,i+1\}=\{i+1\}$} \\
+      \{   \begin{pmatrix}
+          a & 0 \\
+          b & c
+     \end{pmatrix} |a,c\in \bF^\times_q, c\in \bF_q\}\qquad & \mbox{if $l(s_iw)>l(w)$ and $w(\alpha)\cap \{i,i+1\}=\{i+1\}\,\,\mbox{or}\,\,\,\emptyset$} \\
+      \{   \begin{pmatrix}
+          1& 0 \\
+          0 & c
+     \end{pmatrix} |c\in \bF^\times_q\}\qquad & \mbox{if $l(s_iw)>l(w)$ and $w(\alpha)\cap \{i,i+1\}=\{i\}\,\,\mbox{or}\,\,\,\{i,i+1\}$} \\
+ \end{cases}   
+\end{equation}
+We then can read the type of $\s$ from $Q_{s_i,\s}$. We determine the companions of  $\s$ for the second case and the other cases are similar. In the second case, one check that the $Q_{s_i,\s}$-orbits in $\bP(V_{s_i})$ has another two representive elements $
+(s_i\cdot \cF, w\cdot \cF, e_\s) $ and $
+(s_i\cdot \cF, w\cdot \cF, e_\s') $ with \zjl{to finish}
+This finishes the proof. 
+\end{proof}
+
+\begin{example}
+We list below the types and companions for several elements in $\DRB(3)$. For each element, its companions (excluding the element itself) are listed immediately after the corresponding type.
+\[
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.14\textwidth}
+                >{\raggedright\arraybackslash}p{0.21\textwidth}
+                >{\raggedright\arraybackslash}p{0.21\textwidth}
+                >{\raggedright\arraybackslash}p{0.21\textwidth}
+                >{\raggedright\arraybackslash}p{0.21\textwidth}}
+\toprule
+  & $s_1$ & $s_2$ & $s'_1$  & $s'_2$  \\
+\midrule
+$(\bnum{1},\bnum{3},\bnum{2})$
+& $\mathrm{U^-}$: $(\bnum{2},\bnum{3},\bnum{1})$
+& $\mathrm{U^+}$: $(\bnum{1},\bnum{2},\bnum{3})$
+& $\mathrm{U^-}$: $(\bnum{3},\bnum{1},\bnum{2})$
+& $\mathrm{U^+}$: $(\bnum{1},\bnum{2},\bnum{3})$ \\
+\midrule
+$(\bnum{1},\rnum{3},\bnum{2})$
+& $\mathrm{U^-}$: $(\bnum{2},\rnum{3},\bnum{1})$
+& $\mathrm{U^+}$: $(\bnum{1},\rnum{2},\bnum{3})$
+& $\mathrm{T^-}$: $(\rnum{3},\bnum{1},\bnum{2})$;$(\rnum{3},\rnum{1},\bnum{2})$
+& $\mathrm{T^-}$: $(\bnum{1},\bnum{2},\rnum{3})$;$(\bnum{1},\rnum{3},\rnum{2})$ \\
+\midrule
+$(\bnum{1},\rnum{3},\rnum{2})$
+& $\mathrm{U^-}$: $(\bnum{2},\rnum{3},\rnum{1})$
+& $\mathrm{T^+}$: $(\bnum{1},\bnum{3},\rnum{2})$; $(\bnum{1},\bnum{2},\rnum{3})$
+& $\mathrm{U^-}$: $(\rnum{3},\bnum{1},\rnum{2})$
+& $\mathrm{T^+}$: $(\bnum{1},\rnum{3},\bnum{2})$;$(\bnum{1},\bnum{2},\rnum{3})$ \\
+\bottomrule
+\end{tabular}
+\]
+\end{example}
+
+Note that the involutions $(F_1,F_2)\leftrightarrow (F_2,F_1)$ and $(F_1,F_2,v)\leftrightarrow (F_2,F_1,v)$ induce a anti-automorphisms of the Hecke algebra $\sfH$ and the module $\sfM_{\FJ}$. These anti-automorphisms send $T_{s_i}$ to $T_{s'_i}$ and $\one_{(w,\a)}$ to $\one_{(w^{-1},w(\a))}$.
+We denote by $\tau$ the anti-automorphisms on  $\sfM_{\FJ}$. Then we have 
+\begin{lemma}\label{involution}
+    We have 
+    \[
+   \tau( T_{s_i}\cdot \one_{(w,\a)}) = T_{s'_i}\cdot  \one_{(w^{-1},w(\a))}\qquad (w,\a)\in \DRB(n). 
+    \]
+\end{lemma}
+
+Let ${\DRB(n)}_\diamond \subseteq \DRB(n)$ be the subset defined in 
+\Cref{def. I0}, namely the set of all $\s \in \DRB(n)$ such that for every
+simple reflection $s \in \sfS_1 \cup \sfS_2$, the pair $(s,\cO_\s)$ is of type
+(G), (U$-$), or (T$-$). 
+
+For each $0 \le i \le n$, we define $\s^i_\diamond \in \DRB(n)$ by
+\begin{equation}\label{define si FJ}
+\s^i_\diamond =
+\begin{cases}
+(1,\emptyset) & \text{if } i=0, \\[4pt]
+(1,\{i\}) & \text{if } 1 \le i \le n.
+\end{cases}
+\end{equation}
+
+\begin{lemma}\label{Lem. lower heart for FJ GGP-dup1}
+We have $\DRB(n)_{\diamond}= \{\s^i_\diamond \mid 0 \le i \le n\}$.
+\end{lemma}
+
+\begin{proof}
+ Let $s'_i\in S_2$ be a simple reflection such that $\ell(ws'_i)<\ell(w)\Leftrightarrow w(i)>w(i+1)$, i.e. $i$ is a right descent of $w$. By \Cref{Lem. type G or U FJ}, the pair $(s'_i,O_\sigma)$ is of type $U^+$ or $T^+$ unless $\alpha\cap\{i,i+1\}=\{i\}$. We conclude that for every right descent $i$ of $w$, $\alpha\cap\{i,i+1\}=\{i\}$. Similarly, let $s_j\in S_1$ be a simple reflection such that $\ell(s_jw)<\ell(w)\Leftrightarrow w^{-1}(i)>w^{-1}(i+1)$, i.e. $j$ is a left descent of $w$. We must have $w(\alpha)\cap\{j,j+1\}=\{j\}$. 
+
+We denote by $R_w\subseteq \sfS$ be the right descent of $w$ and $L_w=R_{w^{-1}}$ be the left descent of $w$. We first prove that $|R_w|\leq 1$ for $(w,\a)\in \DRB(n)_0$. Prove by contradiction, assume that $|R_w|\geq 2$, let $i$ and $j$ be the minimal and maximal elements in $R_w$. Then we have 
+\[
+\sigma\cap \{i,i+1\}=\{i\},\quad \sigma\cap \{j,j+1\}=\{j\}. 
+\]
+and 
+\[
+w(i)>w(i+1),\quad w(j)>w(j+1).
+\]
+Since $(w,\a)\in \DRB(n)$, we also have $w(i)>w(j)$. 
+
+We first show that $w(i)-1\notin L_w$, i.e., $w^{-1}(w(i)-1)<w^{-1}(w(i))=i$. If not, then we have $w(\alpha)\cap \{w(i)-1, w(i)\}=w(i)-1$, which implies that $i\notin \sigma$. Contradiction. Similarly, we have $w(j+1)+1\notin L_w$. Consider the set $L_w\cap [w(j+1)+1, w(i)-1]$. Suppose $l\in L_w\cap [w(j+1)+1, w(i)-1]$, then we have 
+
+Suppose $l\in L_w\cap [w(j+1)+1, w(i)-1]$. Then $w(\alpha)\cap\{l,l+1\}=\{l\}$,
+so $l\in w(\alpha)$ and $l+1\notin w(\alpha)$.
+Let $t\in \alpha$ be the unique element such that $w(t)=l$.
+
+We claim that necessarily $i<t\le j$.
+Indeed:
+\begin{itemize}
+\item If $t<i$, then since $i\in \alpha$ and $\alpha$ is decreasing for $w$, we have
+$w(t)>w(i)$, i.e. $l>w(i)$, contradicting $l\le w(i)-1$.
+\item If $t>j$, then since $j\in \alpha$ and $\alpha$ is decreasing for $w$, we have
+$w(j)>w(t)$, i.e. $w(j)>l\ge w(j+1)+1$, which implies $w(j)\ge w(j+1)+2$.
+In particular, $w(j)-1\ge w(j+1)+1$ lies in $[w(j+1)+1, w(i)-1]$. Applying the same
+argument to $w(j)-1$ in place of $l$ shows that $w^{-1}(w(j)-1)\le j$, a contradiction
+to the choice of $j$ as the \emph{maximal} right descent (details just below).
+\end{itemize}
+
+Thus $t\in (i,j]$. \zjl{to continue}
+\end{proof}
+
+\begin{lemma}\label{Bruhat order on miminam}
+ For $0\leq i\leq n$, we have 
+   \[
+   {\sigma_i}_\leq =\{ \sigma_j |j\leq i\}.
+   \]
+\end{lemma}
+
+\begin{cor}\label{Cor. M1 IC typeII} 
+For any $\s\in \DRB(n)$,  $\IC_\s$ is Tate, $*$-pure of weight zero, and $*$-parity with parity $l(\s)$.
+\end{cor}
+
+
+\subsection{The Kazhdan--Lusztig polynomials and $W$-graph}
+\begin{lemma}\label{bar on I diamond FJ}
+   For $0\leq i\leq n$, we have 
+    \[
+    \overline{\one_{\s_i}} =v^{-2i} \one_{\s_i}+\sum_{j<i} \left(v^{-2i}-v^{-2i+2}\right)\one_{\s_j}.
+    \]
+\end{lemma}
+\begin{proof}
+    Note that $\dim \cO_{\s_i}=i$. By \Cref{Cs I diamond} and \Cref{bar on I diamond FJ}, we have 
+    \[
+    C'_{\s_i}= v^{-i} \sum_{j\leq i} \one_{\s_j}. 
+    \] 
+    Therefore, 
+    \[
+\one_{\s_i}= v^i C'_{\s_i}- v^{i-1}C'_{\s_{i-1}}, 
+    \]
+ and 
+    \[
+     \overline{\one_{\s_i}}=v^{-i} C'_{\s_i}- v^{-i+1}C'_{\s_{i-1}}
+     =  v^{-2i} \one_{\s_i}+ \sum_{j<i} (v^{-2i}-v^{-2i+2})\one_{\s_{j}}.
+    \]
+\end{proof}
+
+\begin{example}
+    Consider the case $n=2$ and let $W=\{1,s\}$. The orbits are parametrized by  
+    \[
+    \DRB(2)=\{
+    (1,\emptyset),  (1,\{1\}), (1,\{2\}), (1,\{1,2\}),(s,\emptyset),(s,1), (s,2)
+    \}
+    \]
+ {\bf Bruhat order.}
+The Hasse diagram for the Bruhat order can be computed using \Cref{Bruhat order one step property}, \Cref{Lem. I0 for PM type II} and \Cref{Lem. type G or U FJ}. 
+\begin{center}
+\begin{tikzpicture}[node distance=18mm]
+\WNode[below]{btop}{(0,1)}
+  {$(s,\{1,2\})$}{$d_\s=3$}
+
+\WNode[below left]{bL}{(-3,-1.8)}{$(s,\{1\})$}{$d_\s=2$}
+\WNode[below]{bm}{(0,-1.8)}{$(s,\{2\})$}{$d_\s=2$}
+\WNode[below right]{bR}{( 3,-1.8)}
+  {$(1,\{2\})$}{$d_\s=2$}
+
+\WNode[below left]{bLL}{(-2,-4.5)}{$(s,\emptyset)$}{$d_\s=1$}
+\WNode[below right]{bRR}{( 2,-4.5)}{$(1,\{1\})$}{$d_\s=1$}
+
+\WNode[below left]{bmid}{(0,-6.5)}{$(1,\emptyset)$}{$d_\s=0$}
+
+\WEdge{btop}{bL}{0}
+\WEdge{btop}{bR}{0}
+\WEdge{btop}{bm}{0}
+\WEdge{bL}{bLL}{0}
+\WEdge{bm}{bLL}{0}
+\WEdge{bL}{bRR}{0}
+\WEdge{bR}{bRR}{0}
+\WEdge{bm}{bRR}{0}
+\WEdge{bLL}{bmid}{0}
+\WEdge{bRR}{bmid}{0}
+\end{tikzpicture}
+\end{center}
+
+
+{\bf IC sheaves and Kazhdan–Lusztig polynomials.}
+The orbit closure of each orbit is smooth. Hence $P_{\sigma',\sigma}(t)=1$ for all $\sigma'<\sigma$. We fix a line $X=\langle e \rangle$ in $V$ and let $B$ be the corresponding Borel subgroup.The orbits corresponds to $B$-orbits in $\FL(V)\times V\cong \mathbb P_1\times \mathbb A_2$. 
+We list them explicitly. 
+\begin{enumerate}
+    \item $(1,\emptyset)$ corresponds to $(X, 0)$, a point;
+    \item $(1,\{1\})$ corresponds to $(X, v)$ with $v\in X\backslash 0$, the closure is $\mathbb A_1$;
+    \item $(1,\{2\})$ corresponds to $(X, v)$ with $v\notin X$, the closure is $\mathbb A_2$;
+     \item $(s,\emptyset)$ corresponds to $(L, 0)$ with $L\neq X$, the closure is $\mathbb P_1$;
+    \item $(s,\{1\})$ corresponds to $(L, v)$ with $L\neq X$ and $v\in X\backslash 0$, the closure is a $\mathbb P_1\times \mathbb A_1$;
+    \item $(s,\{2\})$ corresponds to $(L, v)$ with $L\neq X$ and  $v\in L\backslash 0$, the closure is a $\mathbb A_1$ bundle on $\mathbb P_1$;
+    \item $(s,\{1,2\})$ corresponds to $(L, v)$ with $L\neq X$ and  $v\notin L\cup X$, the closure is $\mathbb P_1\times \mathbb A_2$. 
+\end{enumerate}
+Note that all the orbit closure is smooth. 
+
+We list all $RB'_2$--orbits together with their types with respect to the two simple reflections
+\[
+s_1\in S_1, \qquad s'_1\in S_2.
+\]
+\begin{center}
+\begin{tabular}{c|c|c}
+$\sigma=(w,\alpha)$ 
+& type for $s_1$ 
+& type for $s'_1$ \\ \hline
+$(1,\varnothing)$ 
+& $U^-$ 
+& $U^-$ \\
+
+$(1,\{1\})$ 
+& $U^-$ 
+& $U^-$ \\
+
+$(1,\{2\})$ 
+& $\mathbf{T^-}$ 
+& $\mathbf{T^-}$ \\
+
+
+$(s,\varnothing)$ 
+& $U^+$ 
+& $U^+$ \\
+
+$(s,\{1\})$ 
+& $U^+$ 
+& $\mathbf{T^-}$ \\
+
+$(s,\{2\})$ 
+& $\mathbf{T^-}$ 
+& $U^+$ \\
+
+$(s,\{1,2\})$ 
+& $\mathbf{T^+}$ 
+& $\mathbf{T^+}$ \\
+\end{tabular}
+\end{center}
+
+\medskip
+
+Here the type is determined by Lemma~3.7(c).  
+In particular, the two orbits
+\[
+(1,\{2\}), \qquad (s,\{2\})
+\]
+are precisely those of type $\mathbf{T^-}$ with respect to the simple
+reflection $s_1\in S_1$.
+
+{\bf The $W$-graph.}  Combining the Bruhat graph, the above Kazhdan–Lusztig polynomials, and \Cref{Lem. type G or U FJ}, we obtain the $W$-graph. All edge labels $\mu(e)$ are equal to $1$ and are omitted.
+\begin{center}
+\begin{tikzpicture}[node distance=18mm]
+\WNode[below left]{btop}{(0,0)}
+  {$(1,\emptyset)$}{$\{\emptyset\}$}
+
+\WNode[below]{bR}{(0,-3)}
+  {$(s,\emptyset)$}{$\{s_1,s'_1\}$}
+  
+\WNode[below left]{bLL}{(-3,-6)}{$(s,\{2\})$}{$\{s'_1\}$}
+\WNode[below right]{bL}{(3,-6)}{$(s,\{1\})$}{$\{s_1\}$}
+\WNode[below]{bRR}{(0,-6)}{$(1,\{1\})$}{$\{\emptyset\}$}
+
+\WNode[below left]{bmid}{(0,-9)}{$(s,\{1, 2\})$}{$\{s_1,s'_1\}$}
+
+\WNode[below]{bbot}{(0,-12.0)}{$(1,\{2\})$}{$\{\emptyset\}$}
+
+%\WEdge{btop}{bL}{0}
+\WEdge{btop}{bR}{0}
+
+%\WEdge{bL}{bLL}{0}
+\WEdge{bLL}{bR}{0}
+\WEdge{bL}{bR}{0}
+
+\WEdge{bRR}{bLL}{0}
+\WEdge{bRR}{bL}{0}
+
+\WEdge{bLL}{bmid}{0}
+\WEdge{bL}{bmid}{0}
+
+\WEdge{bbot}{bmid}{0}
+\end{tikzpicture}
+\end{center}
+In this case, each vertex is a cell and there are seven cells.
+
+The map $\Pi=\Pi_1\times \Pi_2$ is given by (ignore the arrow)
+\begin{center}
+\begin{tikzpicture}[node distance=18mm]
+\WNode[below left]{btop}{(0,0)}
+  {$(0,0)$}{}
+
+\WNode[below]{bR}{(0,-3)}
+  {$(0,0)$}{}
+\WNode[below left]{bLL}{(-3,-6)}{$(1,2)$}{}
+\WNode[below right]{bL}{(3,-6)}{$(2,1)$}{}
+\WNode[below]{bRR}{(0,-6)}{$(1,1)$}{}
+
+\WNode[below left]{bmid}{(0,-9)}{$(2,2)$}{}
+
+\WNode[below]{bbot}{(0,-12.0)}{$(2,2)$}{}
+
+%\WEdge{btop}{bL}{0}
+\WEdge{bR}{btop}{0}
+
+%\WEdge{bL}{bLL}{0}
+\WEdge{bR}{bLL}{0}
+\WEdge{bR}{bL}{0}
+
+\WEdge{bLL}{bRR}{0}
+\WEdge{bL}{bRR}{0}
+
+\WEdge{bmid}{bLL}{0}
+\WEdge{bmid}{bL}{0}
+
+\WEdge{bmid}{bbot}{0}
+\end{tikzpicture}
+\end{center}
+We have 
+\[
+\Pi_1(s,\{2\})=1, \Pi_1(s,\{1,2\})=2, \Pi_1(1,\{2\})=2
+\]
+with respect to the $\sfH_1$-action. The three type $T$-orbits collapse to two type $U$-orbits. \zjl{see what happend on the theta side}
+\end{example}
+\subsection{Equivariant Soergel functor for FJ GGP}
+Let ${\DRB(n)}^\heartsuit \subseteq \DRB(n)$ be the subset defined in 
+\Cref{def. I heartsuit}, namely the set of all $\s \in \DRB(n)$ such that for every
+simple reflection $s \in \sfS_1 \cup \sfS_2$, the pair $(s,\cO_\s)$ is of type 
+(G), (U$+$), or (T$+$). We define
+\[
+\sigma^\heartsuit_1 = (w_0,\emptyset)
+\quad \text{and} \quad
+\sigma^\heartsuit_2 = (w_0,\{1,\dots,n\}),
+\]
+where $w_0$ denotes the longest element in $S_n$. Equivalently, $\sigma^\heartsuit_1$ is the colored permutation $(n,\dots,1)$ (one line notation) with all entries colored blue, while $\sigma^\heartsuit_2$ is the colored
+permutation $(n,\dots,1)$ with all entries colored red.
+ 
+\begin{lemma}\label{Lem. lower heart for FJ GGP-dup2}
+We have 
+\[
+\DRB(n)^{\heartsuit} = \{\sigma^\heartsuit_1, \sigma^\heartsuit_2\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $1 \le i \le n-1$, by \Cref{Lem. type G or U FJ left}, a necessary condition for 
+$\s = (w,\alpha) \in \DRB(n)$ to be of type $U^+$ or $T^+$ with respect to $s_i$ is that 
+\[
+w^{-1}(i) > w^{-1}(i+1).
+\]
+Hence we must have 
+\[
+w^{-1}(i) > w^{-1}(i+1)
+\quad \text{for all } 1 \le i \le n-1.
+\]
+This forces $w = w_0$, the longest element of $S_n$. We now analyze the possible subsets $\alpha$.
+
+\medskip
+\noindent
+\textbf{Case 1:} $1 \in \alpha$.
+
+Then $w(1)=n$ is colored red. If $2 \notin \alpha$, then by 
+\Cref{Lem. type G or U FJ right}, the element 
+$\s = (w_0,\alpha)$ is of type $T^-$ with respect to $s'_1$, 
+contradicting the defining condition of $\DRB(n)^{\heartsuit}$. 
+Therefore $2 \in \alpha$. Repeating the same argument inductively, we conclude that 
+\[
+\alpha = \{1,\dots,n\}.
+\]
+
+\medskip
+\noindent
+\textbf{Case 2:} $1 \notin \alpha$.
+
+Then $w(1)=n$ is colored blue. Using the condition that 
+$\s = (w_0,\alpha)$ must be of type $T^-$ or $U^-$ with respect to $s_1$, 
+we deduce that $2 \notin \alpha$.
+Applying the same argument inductively yields
+\[
+\alpha = \emptyset.
+\]
+Thus the only possibilities are $\alpha=\{1,\dots,n\}$ or $\alpha=\emptyset$,
+which correspond to $\sigma_1^\heartsuit$ and $\sigma_2^\heartsuit$. This completes the proof.
+\end{proof}
+
+
+
+\subsection{Monodromic Soergel functor for FJ GGP}
+Let ${\DRB(n)}_\heartsuit \subseteq \DRB(n)$ be the subset defined in 
+\Cref{def. I heartsuit}, namely the set of all $\s \in \DRB(n)$ such that for every
+simple reflection $s \in \sfS_1 \cup \sfS_2$, the pair $(s,\cO_\s)$ is of type (U$-$) or (T$-$). For each $0 \le i \le n$, we define 
+\[
+\s^i_\heartsuit = \s^i_\diamond
+\]
+as in \eqref{define si FJ}.
+
+\begin{lemma}\label{Lem. lower heart for FJ GGP}
+We have $\DRB(n)_{\heartsuit} = \{\s^i_\heartsuit \mid 0 \le i \le n\}$.
+\end{lemma}
+\begin{proof}
+    The argument is identical to that of \Cref{Lem. lower heart for FJ GGP}, 
+since in the present case there are no roots of type $G$.
+\end{proof}
+
+\subsection{The degeneration of the Hecke action for FJ GGP}
+\label{another desc type II-dup1}
+
+In this subsection we describe the specialization $v \mapsto 1$ of 
+$\sfM_{\FJ}$ as a $W_1\times W_2$-representation.
+
+Note that $\dim T=\dim T_1+\dim T_2=2n$. For $0\le k\le 2n$, define
+\[
+\DRB(n)^k
+=
+\{(w,\alpha)\in \DRB(n) \mid \rank(\alpha)=k\},
+\qquad
+\DRB(n)^{\ge k}
+=
+\bigsqcup_{i=k}^n \DRB(n)^i,
+\]
+as in \eqref{define I k}.
+
+\begin{lemma}\label{FJ case torus rank}
+We have
+\[
+\DRB(n)^k
+=
+\{(w,\alpha)\in \DRB(n) \mid \#\alpha=k\}.
+\]
+Therefore, $\DRB(n)^k=\emptyset$ if $k\geq n+1$. 
+\end{lemma}
+
+\begin{proof}
+Let $(w,\alpha)\in \DRB(n)$. Choose the representative
+\[
+y_{w,\alpha}
+=
+(\cF, w\cdot \cF, v_\alpha)
+\in
+\FL(V)(\bF_q)\times \FL(V)(\bF_q)\times V(\bF_q)
+\]
+as in \eqref{representative elements}. 
+Write $B=TU$ in matrix form with respect to the basis $(e_1,\dots,e_n)$.
+
+One checks that
+\[
+B_{y_{w,\alpha}}
+=
+\Stab_B(y_{w,\alpha})
+\cong
+\Stab_{H_w}(v_\alpha),
+\]
+where $H_w\cong B\cap wBw^{-1}=T\rtimes U_w$ (see \eqref{equation Hw}). 
+Let $T_{w,\alpha}$ be the image of $B_{y_{w,\alpha}}$ in $T=B/U$. 
+A direct computation shows
+\[
+T_{w,\alpha}
+\cong
+\prod_{i\notin \alpha} E_{w(i)}^\times,
+\]
+where $E_i^\times$ denotes the one-dimensional torus
+\[
+\diag(1,\dots,1,t,1,\dots,1),\quad t\in\bF_q^\times,
+\]
+with $t$ in the $i$-th position. Hence
+\[
+\rank(w,\alpha)
+=
+\dim T-\dim T_{w,\alpha}
+=
+\#\alpha.
+\]
+\end{proof}
+
+By \Cref{lemma filtration by torus rank}, we obtain a filtration
+\[
+\bZ[\DRB(n)^{\ge k}]
+=
+\bigoplus_{(w,\alpha)\in \DRB(n)^{\ge k}}
+\bZ \cdot \one_{(w,\alpha)}.
+\]
+Define
+\[
+\Gr\bZ[\DRB(n)^k]
+=
+\bZ[\DRB(n)^{\ge k}]
+/
+\bZ[\DRB(n)^{\ge k+1}],
+\qquad
+\Gr\bZ[\DRB(n)]
+=
+\bigoplus_{k=0}^n
+\Gr\bZ[\DRB(n)^k].
+\]
+These are $\bZ[W_1\times W_2]$-modules.
+
+The induced action of $W_1\times W_2$ on 
+$\Gr\bZ[\DRB(n)^k]$ is given by the Knop action, up to an explicit sign twist.
+
+\begin{lemma}\label{knop action FJ}
+Let $(w,\alpha)\in \DRB(n)$ and $s\in \Delta_1\sqcup \Delta_2$.
+The Knop action of $W_1\times W_2$ on $\DRB(n)$ is given by
+\[
+s_i * (w,\alpha)
+=
+\begin{cases}
+(w,\alpha),
+& \text{if }\{i,i+1\}\subseteq w(\alpha), \\[4pt]
+(s_i w,\alpha),
+& \text{otherwise,}
+\end{cases}
+\]
+and
+\[
+s'_i * (w,\alpha)
+=
+\begin{cases}
+(w,\alpha),
+& \text{if }\{i,i+1\}\subseteq \alpha, \\[4pt]
+(ws'_i, s'_i(\alpha)),
+& \text{otherwise.}
+\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+This follows from \Cref{eq knop action} and 
+\Cref{Lem. type G or U FJ}.
+\end{proof}
+
+For each $0\le k\le n$, the set $\DRB(n)^k$ is a single $W_1\times W_2$-orbit under the Knop action. 
+Define $\sigma_k\in \DRB(n)^k$ by
+\begin{equation}\label{def sigmai-dup1}
+\sigma_k
+=
+(w,\alpha)
+=
+\big(
+(n-k,\dots,1,n-k+1,\dots,n),
+[1,\dots,n-k]
+\big).
+\end{equation}
+This corresponds to the colored permutation
+\[
+(\rnum{n-k},\dots,\rnum{1},
+\bnum{n-k+1},\dots,\bnum{n}).
+\]
+
+One checks that the stabilizer of $\sigma_k$ under 
+$W_1\times W_2\cong S_n\times S_n$ is
+\begin{equation}\label{eq stablizer}
+    S_{n-k}
+\times
+\Delta(S_k)
+\times
+S_{n-k}
+\subset
+(S_{n-k}\times S_k)\times(S_{n-k}\times S_k),
+\end{equation}
+
+where $\Delta(S_k)$ denotes the diagonally embedded copy of $S_k$.
+
+\begin{thm}\label{Thm degenerate hecke module FJ}
+There is an isomorphism of $W_1\times W_2
+=
+S_n\times S_n$-modules
+\begin{equation}\label{degen Hecke type II-dup1}
+\sfM_{\FJ,\nu\mapsto 1}\otimes_{\bZ}\bC
+\cong
+\bC[\DRB(n)]
+\cong
+\bigoplus_{k=0}^n
+\Ind_{S_{n-k}\times \Delta(S_k)\times S_{n-k}}^{S_n\times S_n}
+(\sgn_{n-k}\otimes 1_k\otimes \sgn_{n-k}),
+\end{equation}
+where $\sgn$ denotes the sign representation.
+\end{thm}
+
+\begin{proof}
+By construction,
+\[
+\sfM_{\FJ,\nu\mapsto 1}\otimes_{\bZ}\bC
+\cong
+\Gr\bZ[\DRB(n)]\otimes_{\bZ}\bC.
+\]
+For each $k$, the module 
+$\Gr\bZ[\DRB(n)^k]\otimes_{\bZ}\bC$ 
+is isomorphic to the permutation representation on 
+$\bC[\DRB(n)^k]$ induced by the Knop action, up to an explicit sign twist determined by \Cref{Lem. type G or U FJ}. 
+Since $\DRB(n)^k$ is a single $W_1\times W_2$-orbit with stabilizer in \Cref{eq stablizer}, the induced representation formula follows.
+\end{proof}
+
+\subsection{A projection map}
+
+Consider the action of $\GL(V)$ on $V$. This is also a spherical variety. The $B(\bF_q)$-orbits in $V(\bF_q)$ is in bijection with the $\GL(V)(\bF_q)$-orbits in $\FL(V)(\bF_q)\times V(\bF_q)$. We denote the set 
+\[
+[n]^\diamond=\{0,1,\cdots, n\}. 
+\]
+There is a natural action of $W=S_n$ on $[n]^\diamond$ which fix $0\in [n]^\diamond$ and permute $[n]\subseteq [n]^\diamond$ and we denote this action by $*$. 
+\begin{lemma}\label{orbits for V}
+ There is a natural bijection between $\GL(V)(\bF_q)$-orbits in $\FL(V)(\bF_q)\times V(\bF_q)$ and $[n]^\diamond$. 
+\end{lemma}
+\begin{proof}
+Let $(\cF, v)\in \FL(V)(\bF_q)\times V(\bF_q)$ with 
+\[
+\cF= V_0=0\subseteq V_1\subseteq \cdots \subseteq V_n=V.
+\]
+Let $i$ be the minimal number in $[n]^\diamond$ such that $v\in V_i$. This is $\GL(V)$-invariant and defines a map 
+\[
+\Pi: \underline{\GL(V)(\bF_q)\backslash \FL(V)(\bF_q)\times V(\bF_q)}\longrightarrow [n]^\diamond
+\]
+and one easily check that this map is a bijection.
+\end{proof}
+
+For each $k\in [n]^\diamond$, we denote by $\cO_{k}$ the corresponding geometric $\GL(V)$-orbits in $\FL(V)\times V$. The following lemma is easy to verify.
+\begin{lemma}\label{Bruhat order [n]dagger}
+    We have
+    \[
+ \dim \cO_{k}=k\quad \mbox{and} \quad   \overline{\cO_{k}}=\bigcup_{j\leq k}\cO_{j}. 
+    \]
+\end{lemma}
+Next we compute the type of $(s,\cO_k)$ for each simple reflection $s\in \sfS$  and $k\in [n]^\diamond $.
+\begin{lemma}\label{Lem. type V}
+Let $s=s_i\in \sfS$ and $k\in [n]^\diamond$. The orbit $(s_i, \cO_k)$ is of type $G$ or $U$. More precisely, $(s_i, \cO_k)$ is of
+    \[
+    \begin{cases}
+        \mbox{type $G$}\quad &\mbox{if $k\notin \{i,i+1\}$}\\
+         \mbox{type $U^-$}\quad &\mbox{if $k=i$}\\
+        \mbox{type $U^+$}\quad &\mbox{if $k=i+1$}.
+    \end{cases}
+    \] 
+In case $U$, the $s$-companion of $\cO_k$ is $\cO_{s * k}$. 
+\end{lemma}
+Let $\sfN$ be the corresponding generic Hecke-algebra module with respect to the action of $\GL(V)$ on $\FL(V)\times V$. 
+
+The projections 
+\begin{equation}\label{Projection}
+    \begin{split}
+\Pi_1: \GL(V)\backslash \FL(V)\times \FL(V)\times V\longrightarrow \GL(V)\backslash \FL(V)\times V ,\qquad (\cF_1,\cF_2,v)\mapsto (\cF_1,v)\\
+ \Pi_2: \GL(V)\backslash  \FL(V)\times \FL(V)\times V\longrightarrow \GL(V)\backslash \FL(V)\times V, \qquad (\cF_1,\cF_2,v)\mapsto (\cF_2,v)
+\end{split}
+\end{equation}
+induce  $\sfH_1$-equivariant and $\sfH_2$-equivariant morphisms 
+\[
+\Pi_1^*: \sfM \longrightarrow \sfN \qquad \Pi_2^*: \sfM \longrightarrow \sfN.
+\]
+We can also consider the map 
+\begin{equation}\label{Projections}
+    \Pi^*=\Pi_1^*\times \Pi_2^*: \sfM \longrightarrow \sfN\times \sfN. 
+\end{equation}
+\zjl{There exists similar map in theta side. We have 
+\[
+\Pi_1: \PM(n,n)\longrightarrow [n]^\diamond
+\]
+given by rank. Define $\Pi_2$ using the Fourier transform. BZSV duality with respect to this fibration. 
+}
+For each $(w,\s)\in \DRB'_n$, we define $\s^\diamond=\s\cup \{0\}\subseteq [n]^\diamond$. We define two maps 
+\begin{equation}\label{projection combi}
+ \begin{split}
+   \Pi_1^\dagger: \DRB(n)&\longrightarrow [n]^\diamond,\quad (w,\s)\mapsto \max\{ w(\sigma^\diamond)\}\\
+\Pi_2^\dagger: \DRB(n)& \longrightarrow [n]^\diamond,\quad (w,\s)\mapsto \max \{\sigma^\diamond\}.\\
+\end{split}
+\end{equation}
+
+\begin{lemma}\label{Pi12 combitorics}
+    Under the bijections in \Cref{RB vs orbits} and \Cref{orbits for V}, the projection maps in \eqref{Projection} agrees with the projection maps in \eqref{projection combi},i.e., 
+    \[
+    \Pi_i \left(\cO_{(w,\s)}\right)= \cO_{\Pi_i^\dagger(w,\s)},\qquad i=1,2.
+    \]
+\end{lemma}
+
+
+\section{Hecke bimodules from Bessel GGP}\label{sec: Hecke Bessel}
+\subsection{Bessel GGP for general linear group  over finite fields}\label{sec Bessel GGP}
+We retain the notation in \Cref{sec type II theta finite}. Let $V$ be finite-dimensional vector spaces over $\bF_q$ of dimensions $n$ with a decomposition 
+\begin{equation}\label{decomsposition V W}
+V=W\oplus L \quad V=\langle e_n\rangle. 
+\end{equation}
+Let $G_1=\GL(W)$ and $G_2=\GL(V)$ and we view $G_1$ as a subgroup of $G_2$ via the above decomposition. 
+
+Let $G= G_1\times G_2=\GL(W)\times \GL(V)$ and $X=\GL(V)$. $X$ is a $G$-spherical variety via the action
+\[
+(g_1,g_2)\cdot (g)= (g_1 g g_2^{-1}, g_2), \quad (g_1,g_2)\in  G_1\times G_2, g \in \GL(V). 
+\]
+This induce an action of $G(\bF_q)$ on the function space $\bC[X(\bF_q)]$. Let $\pi_i\in G_i(\bF_q)), i=1,2$, the  Bessel GGP for general linear group studies when 
+\[
+\Hom_{G(\bF_q)} (\bC[X(\bF_q)], \pi_1\boxtimes \pi_2) \neq 0.
+\]
+
+Fix a Borel subgroups $B_i \subset G_i, i=1,2$, and let $H_i=\bC[ B_i(\bF_q)\bs G_i(\bF_q)/B_i(\bF_q)]$ be the Hecke algebra of $G_i, i=1,2$.
+Let
+\begin{equation*}
+     M \coloneqq \bC[X(\bF_q)]^{ B_1(\bF_q) \times  B_2(\bF_q)} = \bC\left[\underline{ B_1(\bF_q) \times B_2(\bF_q) \backslash X(\bF_q)}\right],
+\end{equation*}
+as modules over $H_1 \otimes H_2$. 
+
+
+\subsection{Geometrization of the bimodule for the Bessel GGP}
+
+Let $\cH_i^\Tate$, $\cH_i^\mix$, and $\cH_i^k$ denote various versions of Hecke categories for $G_i$. 
+We also let $\cH^\Tate_{\Be}=\cH_1^\Tate\times \cH_2^\Tate$, $\cH^\mix_{\Be}=\cH_1^\mix\times \cH_2^\mix$, $\cH^k_{\Be}=\cH_1^k\times \cH_2^k$ and the generic Hecke algebra $\sfH_{\Be}=\sfH_1\otimes \sfH_2$.
+
+ Let
+\begin{equation*}
+\cM_{\Be}^{\Tate}=D^{\Tate}_{B_1\times B_2}(X)\hookrightarrow \cM^{\mix}_{\Be}=D^{\mix}_{B_1\times B_2}(X)\hookrightarrow
+\cM=D^{b}_{B_1\times B_2}(X)\to\cM^k_{\Be}=D^{b}_{B_{1,k}\times B_{2,k}}(X_k).
+\end{equation*}
+be the various category, which carries a momoid action of the various Hecke category $\cH_{\Be}^\Tate$, $\cH_{\Be}^\mix$, and $\cH_{\Be}^k$.
+
+
+\begin{defn}\label{def partial matching-dup2}
+\begin{enumerate}
+  \item We define 
+  \[
+  \RB(n-1,n)=\{ (w,\beta)\in \RB(n)| n\in w(\beta)\}.
+  \]
+\item We define 
+  \[
+  \DRB(n-1,n)=\{ (w,\s)\in \DRB(n)| n\in w(\s)\}.
+  \] 
+\end{enumerate}
+\end{defn}
+
+Let $\FL(W)=\GL(W)/B_1$ and $\FL(V)=\GL(V)/B_2$ be the flag varieties of $\GL(W)$ and $\GL(V)$. We identify $\FL(W)$ as a subset of $\FL(V)$ via the decomposition \eqref{decomsposition V W}. More precisely, let 
+\[
+F\in \FL(W): W_0=0\subseteq W_1 \subseteq \cdots \subseteq W_{n-1}=W
+\]
+we view it in $\FL(V)$ as the flag 
+\[
+W_0=0\subseteq W_1 \subseteq \cdots \subseteq W_{n-1}\subseteq V.
+\]
+
+
+Define an injection 
+\begin{equation}\label{iota-dup1}
+\begin{split}
+\tau: \FL(W)\times \FL(W) &\longrightarrow \FL(V)\times \FL(V)\\
+ (F_1, F_2) & \mapsto (F_1, F_2).
+\end{split}
+\end{equation}
+\begin{lemma}\label{Hecke embedding Be to FJ}
+\begin{enumerate}
+    \item We have 
+\[
+\Stab_{\GL(W)}(F_1,F_2) =\Stab_{\GL(V)}(F_1,F_2)\cap \GL(W).  
+\]
+\item For each $\GL(W)$-orbit $\cO$ in $\FL(W)\times \FL(W)$, we define $\widetilde \tau(\cO)$ be the $\GL(V)$-saturation of $\tau(\cO)$. Then $\widetilde \iota$ gives an injection:
+\begin{equation}\label{embedding hecke category}
+    \widetilde \tau: \GL(W)\backslash \FL(W)\times \FL(W) \longrightarrow \GL(V)\backslash \FL(V)\times \FL(V).
+\end{equation}
+This embeds the various Hecke category  $\cH_W^\Tate, \cH_W^\mix$ as sub-category of  $\cH_V^\Tate,\cH_V^\mix$. Hence  embedds $\cH^\Tate_{\Be}, \cH^\mix_{\Be}, \cH^k_{\Be}$ as subcategory of $\cH^\Tate_{\FJ}, \cH^\mix_{\FJ}, \cH^k_{\FJ}$. Also embedds the generic Hecke algebra  $\sfH_W$ as a subalgebra of $\sfH_V$ and $\sfH_{\Be}$ as a subalgebra of $\sfH_{\FJ}$. 
+\end{enumerate}
+\end{lemma} 
+More precisely, (wrote down the embedding generic Hecke algebra  $\sfH_W$ as a subalgebra of $\sfH_V$ expliicitly). 
+
+The $B_1(\bF_q)\times B_2(\bF_q)$-orbits in $X(\bF_q)$ is in natural bijection with the $\GL(W)(\bF_q)$-orbits in $\FL(W)(\bF_q)\times \FL(V)(\bF_q)$. We parametrize this orbit using the embedding to the FJ case studied in \Cref{sec: Hecke FJ}. 
+
+Define an injection 
+\begin{equation}\label{iota}
+\begin{split}
+\iota: \FL(W)\times \FL(V) &\longrightarrow \FL(V)\times \FL(V)\times V \\
+ (F_1, F_2) & \mapsto (F_1, F_2, e_n).
+\end{split}
+\end{equation}
+\begin{lemma}\label{iota lemma}
+\begin{enumerate}
+    \item We have 
+\[
+\Stab_{\GL(W)}(F_1, F_2) =\Stab_{\GL(V)}(F_1,F_2,e_n)\cap \GL(W).  
+\]
+\item For each $\GL(W)$-orbit $\cO$ in $\FL(W)\times \FL(V)$, we define $\widetilde \iota(\cO)$ be the $\GL(V)$-saturation of $\iota(\cO)$. Then $\widetilde \iota$ gives an injection:
+\begin{equation}\label{iota embedding}
+    \widetilde \iota: \GL(W)\backslash \FL(W)\times \FL(V) \longrightarrow \GL(V)\backslash \FL(V)\times \FL(V)\times V.
+\end{equation}
+\zjl{open embedding in stack level}
+This embeds the various Hecke category  $\cM_{\Be}^\Tate, \cM_{\Be}^\mix, \cM_{\Be}^k$ as sub-category of  $\cM_{\FJ}^\Tate,\cM_{\FJ}^\mix,\cM_{\FJ}^k $. Moreover, this embedding is compatible with the monoid category action of 
+ $\cH^\Tate_{\Be}, \cH^\mix_{\Be}, \cH^k_{\Be}$  via the embedding \Cref{embedding hecke category}. 
+\item 
+By using the paramterizations in \Cref{RB vs orbits}, $\widetilde \iota$
+ identifies $\GL(W)\backslash \FL(W)\times \FL(V) $ with $\DRB(n-1,n)$ or $\RB(n-1,n)$. 
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We first prove $(1)$. Let $B_{W,F_1}=\Stab_{\GL(W)}(F_1)$ and $B_{V,F_2}=\Stab_{\GL(V)}(F_1)$ be the Borel subgroups of $\GL(W)$ and $\GL(V)$. It is easy to check that 
+    \[
+    B_{W,F_1}= \Stab_{B_{V,F_1}}(e_n). 
+    \]
+Then 
+\[
+\Stab_{\GL(W)}(F_1, F_2) =\Stab_{B_{W,F_1}}(F_2)= \Stab_{\GL(V)}(F_1,F_2,e_n)\cap \GL(W). 
+\]
+$(2)$ follows from $(1)$. Next we prove $(3)$. The image of $\widetilde \iota$ has a represetative element of the form $(F_1,F_2,e_n)$ with $F_1\in \FL(W)$. There exists a basis $(f_1,\cdots, f_n)$ of $V$ such that 
+\[
+\begin{split}
+    F_1= &\langle f_1\rangle \subseteq \langle f_1, f_2\rangle\subseteq \cdots \langle f_1,f_2,\cdots, f_{n-1}\rangle \subseteq \langle f_1,f_2 \cdots, f_{n}\rangle \\
+    F_2= &\langle f_{w(1)}\rangle \subseteq \langle f_{w(1)}, f_{w(2)}\rangle\subseteq \cdots \langle f_{w(1)},f_{w(2)},\cdots, f_{w(n-1)}\rangle \subseteq \langle f_{w(1)},f_{w(2)} \cdots, f_{w(n)}\rangle 
+\end{split}
+\]
+for some $w\in W_2$. Since $F_1\in \FL(W)$, we know that 
+\begin{equation}\label{en in f basis}
+    e_n=\lambda_1 f_1+\cdots \lambda_n f_n
+\end{equation}
+with $\lambda_n\neq 0$. Let $(w,\s)\in \RB'_n$ (resp. $(w,\b)\in \RB(n)$) corresponds to $(F_1,F_2,e_n)$. Then \eqref{en in f basis} implies that $n\in w(\s)$ (resp. $n\in w(\b)$). Conversely, let $(w,\s)\in \RB'_n$ (resp. $(w,\b)\in \RB(n)$) with representative element choosen as in \eqref{representative elements}. We can using the element $g\in \GL(V)$ with 
+\[
+g^{-1}(e_i)=
+\begin{cases}
+    e_i \quad \mbox{if $i=1,\cdots, n-1$}\\
+    e_\s \quad \mbox{if $i=n$}.
+\end{cases}
+\]
+One checks that $g(\cF, w\cF, v_\s)$ lies in the image of $\widetilde \iota$. 
+\end{proof}
+
+
+\begin{lemma}\label{Lem. type G or U Be}
+\begin{enumerate}
+    \item Let $s=\{s_1,\cdots, s_{n-2}\}$ be a simple reflection in Weyl group of $G_1$ and $\sigma=(w,\a) \in  \DRB(n-1,n)$. Then the type and companions of the left action of $T_s$ for $(s, \cO_\sigma)$ is determined by the restriction of \Cref{Lem. type G or U FJ left}.
+     \item Let $s=\{s_1,\cdots, s_{n-1}\}$ be a simple reflection in Weyl group of $G_2$ and $\sigma=(w,\a) \in  \DRB(n-1,n)$. Then the type and companions of the left action of $T_s$ for $(s, \cO_\sigma)$ is determined by the restriction of \Cref{Lem. type G or U FJ right}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+    This follws from \Cref{iota lemma} and \Cref{Hecke embedding Be to FJ}. 
+\end{proof}
+
+
+Let ${\DRB(n-1,n)}_\diamond\subseteq \DRB(n-1,n)$ defined using \Cref{def. I0},  i.e., $\DRB(n-1,n)$ consisting of $\s\in  \DRB(n-1,n)$ such that for any simple reflection $s \in \sfS_1 \cup \sfS_2 $, the pair $(s, \cO_\s)$ is either of type (G) (U$-$) or (T$-$). For each $1\leq i\leq n$, we define $\s_i\in \DRB(n-1,n)$ by 
+\begin{equation}\label{define si Bessel}.
+    \s^i_\diamond=(w_i,\{i\}),\qquad 
+w_i=(\underbrace{1,\ldots,i-1},n,\underbrace{i,\ldots,n-1}).
+\end{equation}
+
+
+\begin{remark}
+    $\sigma_i$ corresponds to the $B_W$-orbits $\cO_{\sigma_i}$ of $\FL(V)$ represents by 
+    \[
+    e_1)\cdots )e_{i-1})e_n)\cdots)e_i )\cdots )e_n. 
+    \]
+    One check that the stablizer of this is $B_W$ and we have $l(\sigma_i)=0.$
+\end{remark}
+\begin{example}
+We list the case when $n=5$. 
+\[
+\begin{aligned}
+\sigma^1_\diamond &= ((5,1,2,3,4),\{1\}),\\
+\sigma^2_\diamond &= ((1,5,2,3,4),\{2\}),\\
+\sigma^3_\diamond &= ((1,2,5,3,4),\{3\}),\\
+\sigma^4_\diamond &= ((1,2,3,5,4),\{4\}),\\
+\sigma^5_\diamond &= ((1,2,3,4,5),\{5\}).
+\end{aligned}
+\]
+\end{example}
+
+\begin{lemma}\label{Lem. I diamond for Bessel}\label{Lem. I0 for Bessel}
+We have ${\DRB(n-1,n)}^{\diamond} = \{\s^i_\diamond \mid 1 \le i \le n\}$.
+\end{lemma}
+\begin{proof}
+    To be wroten.
+\end{proof}
+
+\textbf{The Bruhat order}
+one can compute the Bruhat order using \Cref{Bruhat order one step property} and \Cref{Lem. I0 for Bessel}. Note that for $\s_i\in {\DRB(n-1,n)}^{\diamond}$. There is no-closure relation between them since they are all $0$-dimesional. 
+
+\textbf{The dimension formular}
+We compute the dimension in VS code. But a closed formula  like \Cref{dimension for FJ} will be good. 
+\begin{lemma}\label{dimension for Bessle}
+    For each $(w,\a)\in \DRB'_{n-1,n}$, we have 
+    \[
+  d_{(w,\a)}=l(w)+ |\b|-n.
+    \]
+\end{lemma}
+\begin{proof}
+    \zjl{to wrote}
+\end{proof}
+
+
+
+\subsection{The Kazhdan--Lusztig polynomials and $W$-graph}
+\begin{lemma}\label{bar on I diamond Bessel}
+   For $1\leq i\leq n$, we have 
+    \[
+    \overline{\one_{\s_i}} = \one_{\s_i}
+    \]
+\end{lemma}
+\begin{proof}
+    Note that $\dim \cO_{\s_i}=0$. By \Cref{Cs I diamond}, we have 
+    \[
+    C'_{\s_i}= \one_{\s_i}. 
+    \] 
+ and the rest follows.
+\end{proof}
+
+\subsection{Equivariant Soergel functor for Bessel GGP}
+Let ${\DRB(n-1,n)}^\heartsuit \subseteq \DRB(n-1,n)$ be the subset defined in
+\Cref{def. I heartsuit}, namely the set of all $\s\in \DRB(n-1,n)$ such that for every
+simple reflection $s \in \sfS_1 \cup \sfS_2$, the pair $(s,\cO_\s)$ is of type
+(G), (U$+$), or (T$+$). We define
+\[
+\sigma^\heartsuit_2=(w_0,\{1,\dots,n\}),
+\]
+where $w_0$ is the longest element in $S_n$. Equivalently, $\sigma^\heartsuit_2$
+is the colored permutation $(n,\dots,1)$ in which every entry is colored red.
+
+\begin{lemma}\label{Lem. lower heart for Bessel GGP-dup1}
+We have $\DRB(n)^{\heartsuit} =\{\sigma^\heartsuit\}$.
+\end{lemma}
+\begin{proof}
+The proof is similar to that of \Cref{Lem. lower heart for FJ GGP}, 
+and we omit the details.
+\end{proof}
+
+
+\subsection{Monodromic Soergel functor for Bessel GGP}
+Let ${\DRB(n-1,n)}_\heartsuit \subseteq \DRB(n-1,n)$ be the subset defined in
+\Cref{def. I heartsuit}, namely the set of all $\s\in \DRB(n-1,n)$ such that for every simple reflection $s \in \sfS_1 \cup \sfS_2 $, the pair $(s, \cO_\s)$ is of type (U$-$) or (T$-$). For each $1\leq i\leq n$, we define $\s^i_\heartsuit=\s^i_\diamond$ in \eqref{define si Bessel}.
+\begin{lemma}\label{Lem. lower heart for Bessel GGP-dup2}
+We have ${\DRB(n-1,n)}_{\heartsuit} = \{\s^i_\heartsuit \mid 1 \le i \le n\}$.
+\end{lemma}
+\begin{proof}
+    The proof is the same as \Cref{Lem. I diamond for Bessel} since there is no-type $G$-root in this case. 
+\end{proof}
+
+\subsection{The degeneration of the Hecke action for the Bessel case}\label{another desc type II}
+\zjl{need revise}
+
+In this subsection we describe the specialization $q \mapsto 1$ of $\sfM_{\Be}$ as a $W_1\times W_2$-representation.
+
+Note that $\dim T_1=n-1$ and $\dim T_2=n$. For $0\le k\le n-1$, define
+\[
+{\DRB(n-1,n)}^k
+=
+\{(w,\a)\in \DRB(n-1,n) \mid \rank(\a)=k\},
+\qquad
+{\DRB(n-1,n)}^{\ge k}
+=
+\bigsqcup_{i=k}^{n-1} {\DRB(n-1,n)}^i,
+\]
+as in \eqref{define I k}.
+
+\begin{lemma}\label{Bessel torus rank filration}
+We have
+\[
+{\DRB(n-1,n)}^k
+=
+\{(w,\a)\in \DRB(n-1,n) \mid \#\a=k+1\}.
+\]
+Therefore, ${\DRB(n-1,n)}^k=\emptyset$ if $k\geq n$. 
+\end{lemma}
+
+\begin{proof}
+The proof is similar to that of \Cref{FJ case torus rank} and we omit the details.
+
+\end{proof}
+
+By \Cref{Bessel torus rank filration}, we obtain a filtration
+\[
+\bZ[\DRB(n-1,n)^{\ge k}]
+=
+\bigoplus_{(w,\a)\in \DRB(n-1,n)^{\ge k}}
+\bZ \cdot \one_{(w,\a)}.
+\]
+Define
+\[
+\Gr\bZ[\DRB(n-1,n)^k]
+=
+\bZ[\DRB(n-1,n)^{\ge k}]
+/
+\bZ[\DRB(n-1,n)^{\ge k+1}],
+\qquad
+\Gr\bZ[\DRB(n-1,n)]
+=
+\bigoplus_{k=0}^{n-1}
+\Gr\bZ[\DRB(n-1,n)^k].
+\]
+These are $\bZ[W_1\times W_2]$-modules.
+
+The induced action of $W_1\times W_2$ on $\Gr\bZ[\DRB(n-1,n)^k]$ is given by the Knop action, up to an explicit sign twist.
+
+\begin{lemma}\label{knop action Bessel}
+Let $(w,\a)\in \DRB(n-1,n)$ and $s\in \Delta_1\sqcup \Delta_2$.
+The Knop action of $W_1\times W_2$ on $\DRB(n-1,n)$ is given by
+\[
+s_i * (w,\a)
+=
+\begin{cases}
+(w,\a),
+& \text{if }\{i,i+1\}\subseteq w(\a), \\[4pt]
+(s_i w,\a),
+& \text{otherwise,}
+\end{cases}
+\]
+for $s_i\in \Delta_1$ (with $i\le n-2$), and
+\[
+s'_j * (w,\a)
+=
+\begin{cases}
+(w,\a),
+& \text{if }\{j,j+1\}\subseteq \a, \\[4pt]
+(ws'_j, s'_j(\a)),
+& \text{otherwise,}
+\end{cases}
+\]
+for $s'_j\in \Delta_2$ (with $j\le n-1$).
+\end{lemma}
+
+\begin{proof}
+This follows from \Cref{eq knop action} and the restriction of \Cref{Lem. type G or U Be}.
+\end{proof}
+
+For each $0\le k\le n-1$, the set $\DRB(n-1,n)^k$ is a single $W_1\times W_2$-orbit under the Knop action. 
+Define $\tau_k\in \DRB(n-1,n)^k$ by
+\begin{equation}\label{def taui Bessel}
+\tau_k
+=
+(w,\a)
+=
+\big(
+(n-k,\dots,1,n-k+1,\dots,n-1),
+[1,\dots,n-k]
+\big).
+\end{equation}
+This corresponds to the colored permutation
+\[
+(\rnum{n-k},\dots,\rnum{1},
+\bnum{n-k+1},\dots,\bnum{n-1}).
+\]
+
+One checks that the stabilizer of $\tau_k$ under 
+$W_1\times W_2\cong S_{n-1}\times S_n$ is
+\begin{equation}\label{eq stabilizer Bessel}
+    S_{n-1-k}
+\times
+\Delta(S_k)
+\times
+S_{n-k}
+\subset
+(S_{n-1-k}\times S_k)\times(S_{n-k}\times S_k),
+\end{equation}
+
+where $\Delta(S_k)$ denotes the diagonally embedded copy of $S_k$ in $S_k\times S_k$.
+
+\begin{thm}\label{Thm degenerate hecke module Bessel}
+There is an isomorphism of $W_1\times W_2
+=
+S_{n-1}\times S_n$-modules
+\begin{equation}\label{degen Hecke type II}
+\sfM_{\Be,q\mapsto 1}\otimes_{\bZ}\bC
+\cong
+\bC[\DRB(n-1,n)]
+\cong
+\bigoplus_{k=0}^{n-1}
+\Ind_{S_{n-1-k}\times \Delta(S_k)\times S_{n-k}}^{S_{n-1}\times S_n}
+(\sgn_{n-1-k}\otimes 1_k\otimes \sgn_{n-k}),
+\end{equation}
+where $\sgn$ denotes the sign representation.
+\end{thm}
+
+\begin{proof}
+The proof is similar to that of \Cref{Thm degenerate hecke module FJ}, and we omit the details.
+\end{proof}
+
+\section{Whittaker case GGP}
+
+
+\begin{defn}\label{def partial matching-dup3}
+ For each $m<n$, 
+\begin{enumerate}
+  \item We define 
+  \[
+  \RB^m_{n}=\{ (w,\beta)\in \RB(n)| w(\beta)\cap \{m+1,\cdots,n\}=\{m+1\}\}.
+  \]
+\item We define 
+  \[
+  \DRB^m_{n}=\{ (w,\a)\in \DRB(n)|   w(\a)\cap \{m+1,\cdots,n\}=\{m+1\}\}.
+  \] 
+\end{enumerate}
+\end{defn}
+This is stable under the smaller Hecke algebra (left using $s_1,\cdots,s_{m-1}$, right using $s'_1,\cdots,s'_{n-1}$). \zjl{wrong}
+
+\begin{defn}\label{def partial matching}
+ For each $m<n$, 
+\begin{enumerate}
+  \item We define 
+  \[
+  \RB(m,n)=\{ (w,\beta)\in  \RB^m_{n}| w^{-1}(m+1)>w^{-1}(m+2)>\cdots> w^{-1}(n)\}.
+  \]
+\item We define 
+  \[
+  \DRB(m,n)=\{ (w,\a)\in \DRB^m_{n}|  w^{-1}(m+1)>w^{-1}(m+2)>\cdots> w^{-1}(n)\}.
+  \] 
+\end{enumerate}
+\end{defn}
+
+Another definition
+\begin{defn}\label{def partial matching-dup3}
+ For each $m<n$, 
+\begin{enumerate}
+  \item We define 
+  \[
+  \RB^m_{n}=\{ (w,\beta)\in \RB(n)| w(\beta)\cap \{m+1,\cdots,n\}=\{n\}\}.
+  \]
+\item We define 
+  \[
+  \DRB^m_{n}=\{ (w,\a)\in \DRB(n)|   w(\a)\cap \{m+1,\cdots,n\}=\{n\}\}.
+  \] 
+\end{enumerate}
+\end{defn}
+and 
+\begin{defn}\label{def partial matching}
+ For each $m<n$, 
+\begin{enumerate}
+  \item We define 
+  \[
+  \RB(m,n)=\{ (w,\beta)\in  \RB^m_{n}| w^{-1}(m+1)<w^{-1}(m+2)<\cdots< w^{-1}(n)\}.
+  \]
+\item We define 
+  \[
+  \DRB(m,n)=\{ (w,\a)\in \DRB^m_{n}|  w^{-1}(m+1)<w^{-1}(m+2)<\cdots< w^{-1}(n)\}.
+  \] 
+\end{enumerate}
+\end{defn}
+
+
+
+\begin{defn}\label{def partial matching another}
+ For each $m\leq n$, 
+\begin{enumerate}
+  \item We define 
+  \[
+  \RB^\diamond_{m,n}=
+  \]
+\item We define 
+  \[
+  \DRB^\diamond_{m,n}=
+  \] 
+\end{enumerate}
+\end{defn}
+
+\begin{lemma}\label{Lem. type G or U FJ right}
+Let $s_i$ be a simple reflection acting on the \emph{right}.
+Let $\sigma=(w,\alpha)\in RB'_{m,n}$. 
+\begin{enumerate}
+\item If $w(i)\geq m+2$ and $w(i+1)=w(i)-1$. Then 
+$(s_i,\cO_\sigma)$ is of type $G$. Otherwise, we use the following 
+\item
+If $\ell(w s_i)>\ell(w)\Leftrightarrow w(i)<w(i+1)$ and
+$\a\cap\{i,i+1\}=\{i\}$ or $\varnothing$, then
+$(s_i,\cO_\sigma)$ is of type $U^-$ and the companion is
+\[
+\sigma'=(w s_i,s_i(\alpha)).
+\]
+
+\item
+If $\ell(w s_i)<\ell(w)$ and
+$\a\cap\{i,i+1\}=\{i+1\}$ or $\varnothing$, then
+$(s_i,\cO_\sigma)$ is of type $U^+$ and the companion is
+\[
+\sigma'=(w s_i,s_i(\alpha)).
+\]
+
+\item
+If $\ell(w s_i)>\ell(w)$, $\a\cap\{i,i+1\}=\{i+1\}$,
+and there exists $j>i+1$ such that
+\[
+j\in\alpha,\qquad w(i)<w(j)<w(i+1),
+\]
+then $(s_i,\cO_\sigma)$ is of type $U^-$ and the companion is
+\[
+\sigma'=(w s_i,s_i(\alpha)).
+\]
+
+\item
+If $\ell(w s_i)<\ell(w)$, $\a\cap\{i,i+1\}=\{i\}$,
+and there exists $j>i+1$ such that
+\[
+j\in \a,\qquad w(i+1)<w(j)<w(i),
+\]
+then $(s_i,\cO_\sigma)$ is of type $U^+$ and the companion is
+\[
+\sigma'=(w s_i,s_i(\alpha)).
+\]
+
+\item
+If $\ell(w s_i)>\ell(w)$, $\a\cap\{i,i+1\}=\{i+1\}$,
+and \emph{no} $j>i+1$ satisfies
+\[
+j\in \a,\qquad w(i)<w(j)<w(i+1),
+\]
+then $(s_i,\cO_\sigma)$ is of type $T^-$ and the companions are
+\[
+\sigma'=(w s_i,s_i(\alpha)),\qquad
+\sigma''=(w s_i,s_i(\alpha)\cup\{\,i+1\,\}).
+\]
+
+\item
+If $\ell(w s_i)<\ell(w)$, $\a\cap\{i,i+1\}=\{i\}$,
+and \emph{no} $j>i+1$ satisfies
+\[
+j\in \a,\qquad w(i+1)<w(j)<w(i),
+\]
+then $(s_i,\cO_\sigma)$ is of type $T^-$ and the companions are
+\[
+\sigma'=(w s_i,s_i(\alpha)),\qquad
+\sigma''=(w,\alpha\cup\{\,i+1\,\}).
+\]
+
+\item
+If $\ell(w s_i)<\ell(w)$ and $\a\cap\{i,i+1\}=\{i,i+1\}$,
+then $(s_i,\cO_\sigma)$ is of type $T^+$ and the companions are
+\[
+\sigma'=\bigl(w,\alpha\setminus\{\,i+1\,\}\bigr),\qquad
+\sigma''=\bigl(w s_i,s_i(\alpha)\setminus\{\,i\,\}\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+\section{Type II theta correspondence for general linear group  over finite fields}\label{sec type II theta finite}
+
+
+\subsection{Geometrization of the bimodule for type II theta correspondence}\label{Geometrization of the oscillator bimodule type II}
+
+\subsection{The KL and Bruhat order}
+Let $\PM(m,n)_\diamond\subseteq \PM(m,n)$ defined using \Cref{def. I0},  i.e., $\PM(m,n)_\diamond$ consisting of $\s\in  \PM(m,n)_\diamond$ such that for any simple reflection $s \in \sfS_1 \cup \sfS_2 $, the pair $(s, \cO_\s)$ is either of type (G) (U$-$) or (T$-$).
+
+For each $0\leq i\leq \min(m,n)$, we define a special partial matching $ \s_\diamond^i \in \PM(m,n)$ by
+\begin{equation}\label{def sigmai}
+   \s_\diamond^i= \left( I = \{m - i + 1, \ldots, m\} \xrightarrow{\mu_i} \{1, 2, \ldots, i\} = J \right),
+\end{equation}
+where $\mu_i$ is the unique order-preserving bijection between $I$ and $J$. 
+\begin{lemma}\label{Lem. I0 for PM type II}
+We have $\PM(m,n)_\diamond = \{ \s_\diamond^i \mid 0 \le i \le \min(m,n)\}$.
+\end{lemma}
+\begin{proof}
+   See \cite[Lemma 4.11]{ma2025theta}.  
+\end{proof}
+
+Next we compute ${\s_\diamond^i}_\leq =\{ \a |\a\leq \s_\diamond^i\}$ for $0\leq i\leq \min(m,n)$. 
+
+\def\PP#1#2{\mathrm{PP}(#1,#2)}
+%partial pair
+\begin{defn}
+Let $\PP{m}{n} := \Set{(I,J) | I \subset \{ 1,\cdots, m\}, J\subset \{ 1,\cdots, n\} \text{ and } |I|=|J|}$ denote the pairs of subsets of $\{ 1,\cdots, m\}$ and $\{ 1,\cdots, n\}$ with same size.  
+ %\Yun{give a rigorous def. of $\PM(m,n)^\bullet$. Having linear orbit closure should be a property but not convenient as a definition.}
+\end{defn}
+%There is a subset of $\PM(m,n)$ for which $\Psi$ is easy to compute. \Yun{How to compute $\Psi$ in general?}
+
+% \begin{defn}
+%     Let $\PM(m,n)^\bullet\subset \PM(m,n)$ be those $(I,J,\mu)$ such that $\mu$ is order-preserving.
+% \end{defn} 
+%The set $\PP{m}{n}$ parameterizes certain linear subspaces of 
+%$\ov \bL_1=\Hom(L_1,L_2)$ as follows. %Using the basis $\set{e_i|i\in \{ 1,\cdots, m\}}$ of $L_1$ and $\set{f_j|j\in \{ 1,\cdots, n\}}$ of $L_2$, we identify $\Hom(L_1,L_2)$ with a matrix space. 
+For any $\mu = (I,J)\in \PP{m}{n}$ with $I = \{i_1\leq  i_2\leq  \ldots\leq i_k\}$ and $J = \{j_1\leq j_2\leq \ldots\leq j_k\}$, we define 
+ $\ov \bL_1^\mu\subset \ov \bL_1$ be the linear subspace consisting of maps $T: L_1 \to L_2$ satisfying the following condition for all $1 \leq \lambda \leq m$:
+ \begin{itemize}
+     \item $T(e_{\lambda})=0$ if $\lambda< i_1$;
+     \item $T(e_{\lambda})\in \langle f_1,f_2,\cdots, f_{j_l}\rangle\,\, \mbox{with} \,\,,  i_l\leq \lambda < i_{l+1}$
+ \end{itemize}
+%\mjj{
+%\[
+%V_{\mu} := \braket{e^*_i\otimes f_j \mid \exists l\in [k] \text{ such that } i\geq i_l \text{ and } j \leq j_l} \subseteq \Hom(L_1,L_2). 
+%\] 
+%Here, $\set{e_i^*}\subset L_1^*$ denotes the dual basis. }
+Under the identification $\bL_1 = \Hom(L_1, L_2) \cong \Mat_{n \times m}$ via the fixed bases, the subspace $\ov \bL_1^\mu$ corresponds to a block matrix configuration. See \Cref{fig:pp} for an example, where the shaded region indicates the allowed matrix entries, with its corners marked by filled circles.
+\begin{figure}[h]
+\[\left(\raisebox{-6em}{
+\begin{tikzpicture}
+
+% Define coordinates for the stair points
+\coordinate (p1) at (0,5);
+\coordinate (p2) at (2,5);
+\coordinate (p3) at (2,3);
+\coordinate (p4) at (4,3);
+\coordinate (p5) at (4,2);
+\coordinate (p6) at (6,2);
+\coordinate (p7) at (6,0);
+\coordinate (p8) at (8,0);
+
+% Left parenthesis
+%\draw[thick] (-0.5,0) .. controls (-1,2.5) .. (-0.5,5);
+
+% Right parenthesis
+%\draw[thick] (8.5,0) .. controls (9,2.5) .. (8.5,5);
+
+% Draw the stair path
+\draw[thick] (p1) -- (p2) -- (p3) -- (p4) -- (p5) -- (p6) -- (p7) -- (p8);
+
+% it should be (p2)-(0.02,0.02)
+\draw[thick] ($(p2)-(0.2,0.2)$) circle (0.1);
+\draw[thick,fill=black] ($(p3)+(0.2,0.2)$) circle (0.1);
+\draw[thick] ($(p4)-(0.2,0.2)$) circle (0.1);
+\draw[thick,fill=black] ($(p5)+(0.2,0.2)$) circle (0.1);
+\draw[thick] ($(p6)-(0.2,0.2)$) circle (0.1);
+\draw[thick,fill=black] ($(p7)+(0.2,0.2)$) circle (0.1);
+
+
+% Add the labels
+\node at (1.1,4.7) {$(q_1,p_1)$};
+\node at (2.9,3.3) {$(j_1,i_1)$};
+\node at (3.1,2.7) {$(q_2,p_2)$};
+\node at (4.9,2.3) {$(j_2,i_2)$};
+\node at (5.1,1.7) {$(q_3,p_3)$};
+\node at (6.9,.3) {$(j_3,i_3)$};
+
+% Add the square root labels
+\node at (1.5,2) {$\ov \bL_2^{\nu}$};
+\node at (6.5,3.5) {$\ov \bL_1^{\mu}$};
+
+% Add shadow to upper part (above y=2.5)
+\begin{scope}
+\clip (p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(8,5);
+\fill[gray,opacity=0.2] (0,5) rectangle (8,0);
+\end{scope}
+
+\begin{scope}
+\clip (p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(0,0);
+\fill[pattern={Lines[angle=-25,distance={20pt/sqrt(2)}]}, opacity=0.5] (0,5) rectangle (8,0);
+\end{scope}
+\end{tikzpicture}
+}
+\right)
+\]
+\caption{The space $\ov \bL_1^{\mu}$ and $\ov \bL_2^{\nu}$}    
+\label{fig:pp}
+\end{figure}
+Since $\ov \bL_1^\mu$ is an irreducible subvariety, there exists a unique $\sigma \in \PM(m,n)$ such that
+\[
+\ov \bL_1^\mu = \overline{\cO_\sigma},
+\]
+where $\cO_\sigma$ denotes the $\ov B_1 \times \ov B_2$-orbit corresponding to the partial matching $\sigma$ (see \Cref{PM vs orbits}). The following lemma gives an algorithm of the correspondence $\mu \mapsto \sigma$. In what follows, we identify a partial matching $\sigma$ with its graph, viewed as a subset of $\{1,\dots,m\} \times \{1,\dots,n\}$.
+
+
+\[
+\mu=(I,J)\in \PP{m}{n},\qquad
+I=\{i_1<\cdots<i_k\},\ J=\{j_1<\cdots<j_k\}.
+\]
+For each \(1\le \lambda\le m\), define
+\[
+c_\lambda=
+\begin{cases}
+0,& \lambda<i_1,\\[2pt]
+j_\ell,& i_\ell\le \lambda<i_{\ell+1}\ \ (1\le \ell<k),\\[2pt]
+j_k,& \lambda\ge i_k.
+\end{cases}
+\]
+Then the block-configuration index set is
+\[
+A(\mu)
+=\{(\lambda,j)\in [m]\times[n]\mid 1\le j\le c_\lambda\}.
+\]
+Equivalently,
+\[
+A(\mu)
+=\bigsqcup_{\ell=1}^{k}
+\bigl([\,i_\ell,\ i_{\ell+1}-1\,]\times[\,1,\ j_\ell\,]\bigr),
+\qquad i_{k+1}:=m+1.
+\]
+ 
+We define the partial order on $\PP{m}{n}$ by saying $\mu_1=(I_1,J_1)<\mu_2=(I_2,J_2)$ if the block shape configuration of $A(\mu_1)\subseteq A(\mu_2)$. 
+It is easy to check that this is the Bruhat order on $\PP{m}{n}$ after identifying this as a subset of $\PM(m,n)$. \\
+
+\begin{lemma}\label{Bruhat order on basis set}
+    We have \zjl{give Bruhat order on $\PM(m,n)_\diamond$}
+\end{lemma}
+
+
+\zjl{Is this subset closed under Bruhat order ?}
+
+Let
+\[
+(\sigma, I,J) \in \PM(m,n),\quad
+I=\{i_1<\cdots<i_k\},\quad
+J=\{j_1<\cdots<j_k\}.
+\]
+Define \(\pi_\sigma\in S_k\) by
+\[
+\sigma(i_a)=j_{\pi_\sigma(a)}\qquad (1\le a\le k).
+\]
+\begin{lemma}
+    We have $\dim (X_\sigma)=\ell(\pi_\sigma)+\Bigl(
+km+\sum_{a=1}^k j_a-\sum_{a=1}^k i_a-\binom{k}{2}
+\Bigr).$
+\end{lemma}
+
+
+\subsection{Equivariant Soergel functor for Theta}
+Let $\PM(m,n)^\heartsuit \subseteq \PM(m,n)$ defined using \Cref{def. I heartsuit}, i.e., consisting of $\s\in \PM(m,n)$ such that for any simple reflection $s \in \sfS_1 \cup \sfS_2 $, the pair $(s, \cO_\s)$ is either of type  (G) (U$+$) or (T$+$). We define 
+\[
+\sigma^\heartsuit_2=(w_0,\{1,\cdots, n\}). 
+\]
+where $w_0$ is the longest element in $S_n$. Visualize, $\sigma^\heartsuit$ is the colored permutation $(n,\cdots, 1)$ where all worlds are colored by red. 
+\begin{lemma}\label{Lem. lower heart for Bessel GGP-dup3}
+We have $\PM(m,n)^\heartsuit =\{\sigma^\heartsuit\}$.
+\end{lemma}
+\begin{proof}
+The proof is goes the same as \Cref{Lem. lower heart for FJ GGP} and we leave it as an exercise for the reader. 
+\end{proof}
+
+
+\subsection{Monodromic Soergel functor for Theta}
+Let $\PM(m,n)_\heartsuit \subseteq \PM(m,n)$ defined using \Cref{def. I heartsuit}, i.e., consisting of $\s\in  \PM(m,n)$ such that for any simple reflection $s \in \sfS_1 \cup \sfS_2 $, the pair $(s, \cO_\s)$ is either of type (U$-$) or (T$-$). For each $0\leq i\leq \min(m,n)$, we define $\s^i_\heartsuit=\s^i_\diamond$ in \eqref{define si Bessel}.
+\begin{lemma}\label{Lem. lower heart for Bessel GGP}
+We have 
+\[
+\PM(m,n)_{\heartsuit} = 
+\begin{cases}
+    \{ \s^{\min(m,n)}_\heartsuit\}\quad &\mbox{if $m\neq n$}\\
+     \{\s^{\min(m,n)}_\heartsuit, \s^{\min(m,n)-1}_\heartsuit\}\quad & \mbox{if $m=n$}
+\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Note that $\PM(m,n)_{\heartsuit}\subseteq \PM(m,n)_{\diamond}$. Assume that $m<n$. For each  $i<\min(m,n)-1$, one check that $\s^{i}_\heartsuit$ is of type $G$ for $s'_{j}$ with $i\leq j\leq n-1$. The other cases follows the same argument. 
+\end{proof}
+
+\subsection{Same data}
+\[
+\begin{aligned}
+C_x
+={}&
+v^{-6}H_{\emptyset}\\
+-&;v^{-5}H_{{(3,1)}}\\
++&;v^{-4}H_{{(2,1)}}
++;v^{-4}H_{{(3,2)}}\\
+&-;v^{-3}H_{{(1,1)}}
+-;v^{-3}H_{{(3,3)}}
+-;v^{-3}H_{{(2,1),(3,2)}}\\
+&+;v^{-2}H_{{(1,1),(3,2)}}
++;v^{-2}H_{{(2,1),(3,3)}}
++;v^{-2}H_{{(2,2),(3,1)}}\\
+&-;v^{-1}H_{{(1,1),(2,2)}}
+-;v^{-1}H_{{(1,1),(3,3)}}
+-;v^{-1}H_{{(2,2),(3,3)}}\\
+&+;H_{{(1,1),(2,2),(3,3)}}.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+C_x
+={}& v^{-6}H_{\emptyset}+
+v^{-5}H_{{(3,1)}}+
+v^{-4}H_{{(2,1)}}+
+v^{-4}H_{{(3,2)}} \\
+&- v^{-3}H_{{(1,1)}}-
+v^{-3}H_{{(3,3)}}-
+v^{-3}H_{{(2,1),(3,2)}} \\
+&+ v^{-2}H_{{(1,1),(3,2)}}+
+v^{-2}H_{{(2,1),(3,3)}}+
+v^{-2}H_{{(2,2),(3,1)}}+ \\
+&- v^{-1}H_{{(1,1),(2,2)}}-
+v^{-1}H_{{(1,1),(3,3)}}-
+v^{-1}H_{{(2,2),(3,3)}} \\
+&+ H_{{(1,1),(2,2),(3,3)}}.
+\end{aligned}
+\]
+
+\[
+C_{{(2,2)}}
+= H_{{(2,2)}}
+-\frac{1}{v}H_{{(2,1)}}
+-\frac{1}{v}H_{{(3,2)}}
++\frac{1}{v^2}H_{{(3,1)}}
+-\left(\frac{1}{v}+\frac{1}{v^3}\right)H_{\varnothing}.
+\]
+\newpage
+\section{Some table}
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth}}
+\toprule
+Case & $I_{\heartsuit}$ & $I^{\heartsuit}$ \\
+\midrule
+
+$\DRB(3)$ &
+\begin{tabular}[t]{@{}l@{}}
+$(\bnum{1},\bnum{2},\bnum{3})$\\
+$(\rnum{1},\bnum{2},\bnum{3})$\\
+$(\bnum{1},\rnum{2},\bnum{3})$\\
+$(\bnum{1},\bnum{2},\rnum{3})$
+\end{tabular}
+&
+\begin{tabular}[t]{@{}l@{}}
+$(\bnum{3},\bnum{2},\bnum{1})$\\
+$(\rnum{3},\rnum{2},\rnum{1})$
+\end{tabular}
+\\
+
+\midrule
+$\PM(3,3)$ &
+\begin{tabular}[t]{@{}l@{}}
+$\{(2,1),(3,2)\}$\\
+$\{(1,1),(2,2),(3,3)\}$
+\end{tabular}
+&
+\begin{tabular}[t]{@{}l@{}}
+$\emptyset$\\
+$\{ (1,3)\}$\\
+$\{(1,3),(2,2)\}$\\
+$\{(1,3),(2,2),(3,1)\}$
+\end{tabular}
+\\
+
+\midrule
+$\DRB(2,3)$ &
+\begin{tabular}[t]{@{}l@{}}
+$(\bnum{1},\bnum{2},\rnum{3})$\\
+$(\bnum{1},\rnum{3},\bnum{2})$\\
+$(\rnum{3},\bnum{1},\bnum{2})$
+\end{tabular}
+&
+$(\rnum{3},\rnum{2},\rnum{1})$
+\\
+
+\midrule
+$\PM(2,3)$ &
+$\{(1,1),(2,2)\}$
+&
+\begin{tabular}[t]{@{}l@{}}
+$\emptyset$\\
+$\{ (1,3)\}$\\
+$\{(1,3),(2,2)\}$\\
+\end{tabular}
+\\
+\midrule
+$\DRB(1,3)$ &
+\begin{tabular}[t]{@{}l@{}}
+$(\bnum{1},\bnum{2},\rnum{3})$\\
+$(\bnum{2},\rnum{3},\bnum{1})$\\
+\end{tabular}
+&
+$\emptyset $
+\\
+\midrule
+$\PM(1,3)$ &
+$\emptyset $
+&
+\begin{tabular}[t]{@{}l@{}}
+$\{\emptyset\}$\\
+$\{ (1,3)\}$\\
+\end{tabular}
+\\
+\bottomrule
+\end{tabular}
+\caption{$n=3$, element table (from \texttt{print\_heart\_tables.py}).}
+\end{table}
+\zjl{I have not complete computing the type for $\DRB_{m,n}$ with $m<n-1$. The formula is by using the duality to theta }
+
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.06\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.50\textwidth}}
+\toprule
+id & $\RB(3)$ & $\PM(3,3)$ \\
+\midrule
+\endfirsthead
+\toprule
+id & $\RB(3)$& $\PM(3,3)$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & $(\bnum{1},\bnum{2},\bnum{3})$ & $[]$ \\
+2 & $(\rnum{1},\bnum{2},\bnum{3})$ & $[(1,3)]$ \\
+3 & $(\bnum{1},\rnum{2},\bnum{3})$ & $[(1,3),(2,2)]$ \\
+4 & $(\bnum{1},\bnum{2},\rnum{3})$ & $[(1,3),(2,2),(3,1)]$ \\
+5 & $(\bnum{1},\bnum{3},\bnum{2})$ & $[(3,1)]$ \\
+6 & $(\rnum{1},\bnum{3},\bnum{2})$ & $[(1,3),(3,1)]$ \\
+7 & $(\bnum{1},\rnum{3},\bnum{2})$ & $[(1,3),(2,1)]$ \\
+8 & $(\bnum{1},\bnum{3},\rnum{2})$ & $[(1,3),(3,2)]$ \\
+9 & $(\bnum{1},\rnum{3},\rnum{2})$ & $[(1,3),(2,1),(3,2)]$ \\
+10 & $(\bnum{2},\bnum{1},\bnum{3})$ & $[(2,2)]$ \\
+11 & $(\rnum{2},\bnum{1},\bnum{3})$ & $[(1,2)]$ \\
+12 & $(\bnum{2},\rnum{1},\bnum{3})$ & $[(2,3)]$ \\
+13 & $(\bnum{2},\bnum{1},\rnum{3})$ & $[(1,2),(2,3),(3,1)]$ \\
+14 & $(\rnum{2},\rnum{1},\bnum{3})$ & $[(1,2),(2,3)]$ \\
+15 & $(\bnum{2},\bnum{3},\bnum{1})$ & $[(3,2)]$ \\
+16 & $(\rnum{2},\bnum{3},\bnum{1})$ & $[(1,2),(3,1)]$ \\
+17 & $(\bnum{2},\rnum{3},\bnum{1})$ & $[(1,2),(2,1)]$ \\
+18 & $(\bnum{2},\bnum{3},\rnum{1})$ & $[(3,3)]$ \\
+19 & $(\rnum{2},\bnum{3},\rnum{1})$ & $[(1,2),(3,3)]$ \\
+20 & $(\bnum{2},\rnum{3},\rnum{1})$ & $[(1,2),(2,1),(3,3)]$ \\
+21 & $(\bnum{3},\bnum{1},\bnum{2})$ & $[(2,1)]$ \\
+22 & $(\rnum{3},\bnum{1},\bnum{2})$ & $[(1,1)]$ \\
+23 & $(\bnum{3},\rnum{1},\bnum{2})$ & $[(2,3),(3,1)]$ \\
+24 & $(\bnum{3},\bnum{1},\rnum{2})$ & $[(2,3),(3,2)]$ \\
+25 & $(\rnum{3},\rnum{1},\bnum{2})$ & $[(1,1),(2,3)]$ \\
+26 & $(\rnum{3},\bnum{1},\rnum{2})$ & $[(1,1),(2,3),(3,2)]$ \\
+27 & $(\bnum{3},\bnum{2},\bnum{1})$ & $[(2,1),(3,2)]$ \\
+28 & $(\rnum{3},\bnum{2},\bnum{1})$ & $[(1,1),(3,2)]$ \\
+29 & $(\bnum{3},\rnum{2},\bnum{1})$ & $[(2,2),(3,1)]$ \\
+30 & $(\bnum{3},\bnum{2},\rnum{1})$ & $[(2,1),(3,3)]$ \\
+31 & $(\rnum{3},\rnum{2},\bnum{1})$ & $[(1,1),(2,2)]$ \\
+32 & $(\rnum{3},\bnum{2},\rnum{1})$ & $[(1,1),(3,3)]$ \\
+33 & $(\bnum{3},\rnum{2},\rnum{1})$ & $[(2,2),(3,3)]$ \\
+34 & $(\rnum{3},\rnum{2},\rnum{1})$ & $[(1,1),(2,2),(3,3)]$ \\
+\end{longtable}
+
+
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.06\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.50\textwidth}}
+\toprule
+id & $\DRB(2,3)$  & $\PM(2,3)$ \\
+\midrule
+\endfirsthead
+\toprule
+idx & $\DRB(2,3)$ & $\PM(2,3)$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & $(\bnum{1},\bnum{2},\rnum{3})$ & $[]$ \\
+2 & $(\bnum{1},\rnum{3},\bnum{2})$ & $[(1,3)]$ \\
+3 & $(\bnum{1},\rnum{3},\rnum{2})$ & $[(1,2)]$ \\
+4 & $(\bnum{2},\bnum{1},\rnum{3})$ & $[(2,1)]$ \\
+5 & $(\bnum{2},\rnum{3},\bnum{1})$ & $[(2,3)]$ \\
+6 & $(\bnum{2},\rnum{3},\rnum{1})$ & $[(2,2)]$ \\
+7 & $(\rnum{3},\bnum{1},\bnum{2})$ & $[(1,3),(2,2)]$ \\
+8 & $(\rnum{3},\rnum{1},\bnum{2})$ & $[(1,3),(2,1)]$ \\
+9 & $(\rnum{3},\bnum{1},\rnum{2})$ & $[(1,1)]$ \\
+10 & $(\rnum{3},\bnum{2},\bnum{1})$ & $[(1,2),(2,3)]$ \\
+11 & $(\rnum{3},\rnum{2},\bnum{1})$ & $[(1,1),(2,3)]$ \\
+12 & $(\rnum{3},\bnum{2},\rnum{1})$ & $[(1,2),(2,1)]$ \\
+13 & $(\rnum{3},\rnum{2},\rnum{1})$ & $[(1,1),(2,2)]$ \\
+\end{longtable}
+
+\newpage 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{Bijection arraged by T-rank.png}
+    \caption{n=3}
+    \label{fig:placeholder-dup1}
+\end{figure}
+\newpage
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{Bijection arrange by Tr-rank 4.png}
+    \caption{n=4}
+    \label{fig:placeholder-dup2}
+\end{figure}
+\newpage
+\section{Some data}
+This section contains the data for the $W$-graph. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Bessel 12.png}
+    \caption{Bessel 1 2}
+    \label{fig:placeholder-dup3}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{W graph theta 12.png}
+    \caption{Theta 1 2}
+    \label{fig:placeholder-dup4}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{RB12 to Theta12.png}
+    \caption{RB12 to Theta12.png}
+    \label{fig:placeholder-dup5}
+\end{figure}
+
+\newpage 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{RB22.png}
+    \caption{FJ22}
+    \label{fig:placeholder-dup6}
+\end{figure}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Theta 2 2.png}
+    \caption{Theta22}
+    \label{fig:placeholder-dup7}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{RB22 to Theta22.png}
+    \caption{RB22 to Theta22}
+    \label{fig:placeholder-dup8}
+\end{figure}
+
+\newpage 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Bessel 23.png}
+    \caption{Bessel 23}
+    \label{fig:placeholder-dup9}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Theta 23.png}
+    \caption{Theta 23}
+    \label{fig:placeholder-dup10}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{RB23 to Theta 23.png}
+    \caption{RB23 to Theta 23}
+    \label{fig:placeholder-dup11}
+\end{figure}
+
+
+\newpage
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{WGraph FJ33.png}
+    \caption{FJ33}
+    \label{fig:placeholder-dup12}
+\end{figure}
+\newpage
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{RB33 to Theta33.png}
+    \caption{RB33 to Theta  33}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+
+ \bibliographystyle{alpha}
+\bibliography{Thetacell}
+%\bibliography{bibfile}
+
+%\printbibliography
+
+\clearpage
+\ 
+\end{document}

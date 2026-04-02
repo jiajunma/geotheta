@@ -1,0 +1,2660 @@
+%\def\showtrivial{}
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=2.5cm]{geometry}
+%\usepackage[margin=2.5cm,marginpar=2cm]{geometry}
+%\usepackage{varioref}
+\usepackage{mathtools}
+\usepackage{graphicx}
+%\usepackage{showkeys}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+%\usepackage{cleveref}
+
+% Showkey work with cleveref:
+%\usepackage{Xy-pic}
+%\usepackage{xymatrix}
+
+%% Prevent overflow of line
+\setlength\emergencystretch{\hsize}
+
+%\usepackage{verbatim}
+%\usepackage{enumerate}
+\usepackage{multirow}
+\usepackage[normalem]{ulem}
+
+%\newcommand\hmmax{0}
+
+\usepackage[abbrev]{amsrefs}
+%\usepackage{amsrefs}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{braket}
+%\usepackage[pointedenum]{paralist}
+%\usepackage{paralist}
+\usepackage{enumitem}
+\usepackage[all,cmtip]{xy}
+\usepackage{rotating}
+
+\usepackage[dvipdfx,cmyk,table]{xcolor}
+%\usepackage{mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{matrix,arrows,decorations.pathreplacing,decorations.pathmorphing,cd,calc}
+\usepackage{comment}
+
+
+%% FONTS
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathrsfs}
+% \usepackage{mathbbol}
+
+% \DeclareSymbolFontAlphabet{\amsmathbb}{AMSb}%
+\usepackage{bbm}
+
+%% STIX Font seems not work with arxiv
+%\usepackage{stix}
+
+\usepackage[abbrev]{amsrefs}
+
+\definecolor{refkey}{gray}{.3}
+\definecolor{labelkey}{gray}{.3}
+
+
+% \def\cone{\ding{172}}/Users/lokehungyean/Desktop/Google Chrome.app
+% \def\ctwo{\ding{173}}
+% \def\cthree{\ding{174}}
+% \def\cfour{\ding{175}}
+% \def\cfive{\ding{176}}
+
+\def\mand{\quad \text{and}\quad}
+
+
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\cqq}{\mathscr{D}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\rSp}{\mathrm{Sp}}
+\newcommand{\rO}{\mathrm{O}}
+\newcommand{\rsym}{\mathrm{sym}}
+\newcommand{\rskew}{\mathrm{skew}}
+\newcommand{\fraksp}{\mathfrak{sp}}
+\newcommand{\frakso}{\mathfrak{so}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\rhopst}{\rho'^*}
+\newcommand{\Rad}{\mathrm{Rad}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\Hol}{\mathrm{Hol}}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\AV}{\mathrm{AV}}
+\newcommand{\VC}{\mathrm{V}_\bC}
+\newcommand{\bfv}{\mathbf{v}}
+\newcommand{\depth}{\mathrm{depth}}
+\newcommand{\wtH}{\widetilde{H}}
+\newcommand{\wtM}{\widetilde{M}}
+\newcommand{\wtMone}{{\widetilde{M}^{(1,1)}}}
+\newcommand{\nullpp}{N(\fpp'^*)}
+\newcommand{\nullp}{N(\fpp^*)}
+\newcommand{\Aut}{\mathrm{Aut}}
+
+
+
+\def\bfone{\mathbf{1}}
+\def\bbone{\mathbbm{1}}
+\newcommand{\piSigma}{\pi_\Sigma}
+\newcommand{\piSigmap}{\pi'_\Sigma}
+
+
+\newcommand{\sfVprime}{\mathsf{V}^\prime}
+\newcommand{\sfVdprime}{\mathsf{V}^{\prime \prime}}
+\newcommand{\gminusone}{\mathfrak{g}_{-\frac{1}{m}}}
+
+\newcommand{\eva}{\mathrm{eva}}
+
+% \newcommand\iso{\xrightarrow{
+%    \,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+\def\Ueven{{U_{\rm{even}}}}
+\def\Uodd{{U_{\rm{odd}}}}
+\def\ttau{\tilde{\tau}}
+\def\Wcp{W}
+\def\Kur{{K^{\mathrm{u}}}}
+
+
+\providecommand{\bcN}{{\overline{\cN}}}
+\providecommand{\bcO}{{\overline{\cO}}}
+
+\def\olC{\overline{C}}
+\def\olcCp{\overline{\cC'}}
+
+\def\Mpii{M'^{(1,1)}}
+\def\Mptz{M'^{(2,0)}}
+\def\Mpzt{M'^{(0,2)}}
+\def\mpii{\fmm'^{(1,1)}}
+\def\mptz{\fmm'^{(2,0)}}
+\def\mpzt{\fmm'^{(0,2)}}
+\def\bcOp{\overline{\cO'}}
+\newcommand{\lb}{\left(} \newcommand{\rb}{\right)}
+
+\def\frakN{\mathfrak{N}}
+\def\topform{\mbox{$\bigwedge^{\! \mathrm{top} \, }$}}
+
+\def\barxi{{\overline{\xi}}}
+\def\Stab{{\rm Stab}}
+\def\ad{{\rm ad}}
+\def\id{{\rm id}}
+\def\idCx{\id_{\bC^\times}}
+\def\tv{\bfone}
+\def\sgn{{\rm sgn}}
+\def\gcd{{\rm gcd}}
+
+\def\psiS{\psi^S}
+
+\makeatletter
+\def\inn#1#2{\left\langle 
+\def\ta{#1}\def\tb{#2}
+\ifx\ta\@empty{\;} \else {\ta}\fi ,
+\ifx\tb\@empty{\;} \else {\tb}\fi
+\right\rangle} 
+\makeatother
+
+% \makeatletter
+% \def\binn#1#2{\left\lAngle 
+%       \def\ta{#1}\def\tb{#2}
+%       \ifx\ta\@empty{\;} \else {\ta}\fi ,
+%       \ifx\tb\@empty{\;} \else {\tb}\fi
+%       \right\rAngle} 
+% \makeatother
+
+\makeatletter
+\def\binn#1#2{\overline{\inn{#1}{#2}}} 
+\makeatother
+
+
+\def\si#1{{}^i \! #1} 
+\def\sj#1{{}^j \! #1}
+
+\def\innuga#1#2{\inn{#1}{#2}_{V_\Gamma}}
+\def\innw#1#2{\inn{#1}{#2}_{W}}
+\def\innv#1#2{\inn{#1}{#2}_{V}}
+\def\innvl#1#2{\inn{#1}{#2}_{V_l}}
+\def\innvz#1#2{\inn{#1}{#2}_{V_0}}
+\def\innvp#1#2{\inn{#1}{#2}_{V'}}
+\def\innvpl#1#2{\inn{#1}{#2}_{V'_{l'}}}
+\def\innGa#1#2{\inn{#1}{#2}_{\Gamma}}
+\def\innGap#1#2{\inn{#1}{#2}_{-\Gamma'}}
+\def\binnGa#1#2{\binn{#1}{#2}_{\Gamma}}
+\def\binnGap#1#2{\binn{#1}{#2}_{-\Gamma'}}
+
+% choose one of then 
+\def\simrightarrow{\iso}
+\def\surj{\xrightarrow{\hspace*{1.5em}}\!\!\!\!\!\to}
+%\def\simrightarrow{\xrightarrow{\sim}}
+
+\newcommand\iso{\xrightarrow{
+\,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+\newcommand\riso{\xleftarrow{
+\,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+
+
+
+
+\def\abs#1{\left|{#1}\right|}
+\def\norm#1{{\left\|{#1}\right\|}}
+\def\Sp{{\rm Sp}}
+\def\Rep{{\rm Rep}}
+\def\rSp{{\rm Sp}}
+\def\SL{{\rm SL}}
+\def\O{{\rm O}}
+\def\rmT{{\rm T}}
+\def\rmS{{\rm S}}
+\def\rmSK{{\rm S}_K}
+\def\SO{{\rm SO}}
+\def\det{{\rm det}}
+
+
+
+%% Define symboles 
+\usepackage{xparse}
+\def\usecsname#1{\csname #1\endcsname}
+\def\useLetter#1{#1}
+\def\usedbletter#1{#1#1}
+
+% \def\useCSf#1{\csname f#1\endcsname}
+
+\ExplSyntaxOn 
+
+\def\mydefbar#1#2#3{\expandafter\def\csname bar#3{#1}\endcsname{\bar{#2{#1}}}}
+\def\mydefhat#1#2#3{\expandafter\def\csname hat#3{#1}\endcsname{\hat{#2{#1}}}}
+\def\mydefwh#1#2#3{\expandafter\def\csname wh#3{#1}\endcsname{\widehat{#2{#1}}}}
+\def\mydeft#1#2#3{\expandafter\def\csname t#3{#1}\endcsname{\tilde{#2{#1}}}}
+\def\mydefu#1#2#3{\expandafter\def\csname u#3{#1}\endcsname{\underline{#2{#1}}}}
+\def\mydefr#1#2#3{\expandafter\def\csname r#3{#1}\endcsname{\mathrm{#2{#1}}}}
+\def\mydefb#1#2#3{\expandafter\def\csname b#3{#1}\endcsname{\mathbb{#2{#1}}}}
+\def\mydefwt#1#2#3{\expandafter\def\csname wt#3{#1}\endcsname{\widetilde{#2{#1}}}}
+\def\mydeff#1#2#3{\expandafter\def\csname f#3{#1}\endcsname{\mathfrak{#2{#1}}}}
+\def\mydefbf#1#2#3{\expandafter\def\csname bf#3{#1}\endcsname{\mathbf{#2{#1}}}}
+\def\mydefc#1#2#3{\expandafter\def\csname c#3{#1}\endcsname{\mathcal{#2{#1}}}}
+\def\mydefsf#1#2#3{\expandafter\def\csname sf#3{#1}\endcsname{\mathsf{#2{#1}}}}
+\def\mydefs#1#2#3{\expandafter\def\csname s#3{#1}\endcsname{\mathscr{#2{#1}}}}
+\def\mydefcks#1#2#3{\expandafter\def\csname cks#3{#1}\endcsname{{\check{
+\csname s#2{#1}\endcsname}}}}
+\def\mydefckc#1#2#3{\expandafter\def\csname ckc#3{#1}\endcsname{{\check{
+\csname c#2{#1}\endcsname}}}}
+\def\mydefck#1#2#3{\expandafter\def\csname ck#3{#1}\endcsname{{\check{#2{#1}}}}}
+
+
+\NewDocumentCommand{\doGreek}{m}
+{
+\clist_map_inline:nn {alpha,beta,gamma,Gamma,delta,Delta,epsilon,varepsilon,zeta,eta,theta,vartheta,Theta,iota,kappa,lambda,Lambda,mu,nu,xi,Xi,pi,Pi,rho,sigma,varsigma,Sigma,tau,upsilon,Upsilon,phi,varphi,Phi,chi,psi,Psi,omega,Omega,tG} {#1{##1}{\usecsname}{\useLetter}} 
+}
+
+\NewDocumentCommand{\doAtZ}{m}
+{
+\clist_map_inline:nn {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {#1{##1}{\useLetter}{\useLetter}} 
+}
+\NewDocumentCommand{\doatz}{m}
+{
+\clist_map_inline:nn {a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z} {#1{##1}{\useLetter}{\usedbletter}} 
+}
+
+\NewDocumentCommand{\doallAtZ}{}
+{
+\clist_map_inline:nn {mydefsf,mydeft,mydefu,mydefwh,mydefhat,mydefr,mydefwt,mydeff,mydefb,mydefbf,mydefc,mydefs,mydefck,mydefcks,mydefckc,mydefbar} {\doAtZ{\csname ##1\endcsname}}
+}
+\NewDocumentCommand{\doallatz}{}
+{
+\clist_map_inline:nn {mydefsf,mydeft,mydefu,mydefwh,mydefhat,mydefr,mydefwt,mydeff,mydefb,mydefbf,mydefc,mydefs,mydefck,mydefbar} {\doatz{\csname ##1\endcsname}}
+}
+
+\NewDocumentCommand{\doallGreek}{}
+{
+\clist_map_inline:nn {mydefck,mydefwt,mydeft,mydefwh,mydefbar,mydefu} {\doGreek{\csname ##1\endcsname}}
+}
+
+\NewDocumentCommand{\doGroups}{m}
+{
+\clist_map_inline:nn {GL,Sp,rO,rU,fgl,fsp,foo,fuu,fkk,fuu,ufkk,uK} {#1{##1}{\usecsname}{\useLetter}} 
+}
+\NewDocumentCommand{\doallGroups}{}
+{
+\clist_map_inline:nn {mydeft,mydefu,mydefwh,mydefhat,mydefwt,mydefck,mydefbar} {\doGroups{\csname ##1\endcsname}}
+}
+
+
+\doallAtZ
+\doallatz
+\doallGreek
+\doallGroups
+\ExplSyntaxOff
+
+
+\def\wtGL{\widetilde{\GL}}
+\def\wtSp{\widetilde{\rSp}}
+\def\tSp{\tilde{\rSp}}
+
+\def\td{{\tilde{d}}}
+
+
+\def\teta{{\widetilde{\eta}}}
+\def\tSigma{{\widetilde{\Sigma}}}
+\def\tSigmap{{\widetilde{\Sigma}'}}
+\def\trho{{\tilde{\rho}}}
+\def\tiota{{\widetilde{\iota}}}
+\def\biota{{\,\bar{\iota}\,}}
+
+
+\def\sfGL{\mathsf{GL}}
+\def\GL{\mathrm{GL}}
+\def\wtSp{\widetilde{\mathrm{Sp}}}
+\def\fsp{{\mathfrak{sp}}}
+\def\fgl{{\mathfrak{gl}}}
+
+\def\Id{\mathrm{Id}}
+\def\Ann{{\mathrm{Ann}\,}}
+\def\Isom{{\rm Isom}}
+\def\Ker{{\rm Ker}\,}
+\def\Lie{{\rm Lie}}
+\def\Im{{\rm Im\,}}
+\def\Mat{{\rm Mat}}
+\def\Ind{{\rm Ind}}
+\def\ind{{\rm ind}}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\triv}{triv}
+\DeclareMathOperator{\IC}{IC}
+
+\def\Supp{\mathrm{Supp}}
+\def\Sym{\mathrm{Sym}}
+\def\Alt{\mathrm{Alt}}
+\def\Gr{\mathrm{Gr\,}}
+\def\codim{\mathrm{codim}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Norm}{Norm}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\an}{an}
+
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\val}{val}
+
+\def\lD{\cD}
+\def\nD{\mathring{\lD}}
+\def\nrho{\mathring{\rho}}
+\def\nnrho{{\ddot{\rho}}}
+\def\tD{\widetilde{\lD}}
+\def\tnD{\widetilde{\nD}}
+\def\tpiD{\tpi_{\tD}}
+\def\tpiDp{\tpi'_{\tD'}}
+\def\etaSigma{\eta_{\Sigma}}
+\def\tetaSigma{\teta_{\tSigma}}
+\def\etaSigmap{\eta'_{\Sigma'}}
+\def\tetaSigmap{\teta'_{\tSigma'}}
+\def\etaD{\eta_{\lD}}
+\def\tetaD{\teta_{\tD}}
+\def\etanD{\eta_{\nD}}
+\def\etaaanD{\eta_{\aanD}}
+\def\etabbnD{\eta_{\bbnD}}
+\def\tetanD{\teta_{\tnD}}
+
+\def\nosizesub#1#2{{{#1}_{\makebox[0pt][l]{$\scriptstyle {#2}$}}}}
+
+% editing macros. 
+\long\def\okay#1{\ifcsname highlightokay\endcsname 
+{\color{red} #1}
+\else
+{#1}
+\fi
+}
+\long\def\mjj#1{{{\color{purple}MJJ: #1}}}
+\long\def\qcl#1{{{\color{green}QCL: #1}}}
+\long\def\zjl#1{{{\color{blue}ZJL: #1}}}
+
+
+%\long\def\zjl#1{\relax}
+%\long\def\qcl#1{\relax}
+%\long\def\zjl#1{\relax}
+
+\long\def\mjjd#1#2{{\color{purple} #1 \sout{#2}}}
+\long\def\loke#1{{{\color{blue}#1}}}
+\long\def\loked#1#2{{\color{green}#1  \sout{#2}}}
+\long\def\mv#1{{{\color{red} {\bf move to a proper place:} #1}}}
+\long\def\delete#1{}
+
+%\reversemarginpar
+\newcommand{\mjjc}[1]{\marginpar{\color{green}MJJ: \tiny #1 \mbox{--ma}}}
+\newcommand{\zjlc}[1]{\marginpar{\color{purple}ZJL: \tiny #1 \mbox{--zou}}}
+\newcommand{\qclc}[1]{\marginpar{\color{blue}QCL: \tiny #1 \mbox{--zou}}}
+
+\newcommand{\trivial}[2][]{\if\relax\detokenize{#1}\relax
+{\color{red} \vspace{0em} {[} #2 {]}}
+\else 
+\ifx#1h
+\ifcsname showtrivial\endcsname 
+{\color{orange} \vspace{0em} {[}  #2 {]}}
+\fi
+\else {\red Wrong argument!} \fi
+\fi
+}
+
+\def\floor#1{{\lfloor #1 \rfloor}}
+\def\ceil#1{{\lceil #1 \rceil}}
+\def\foo{{\mathfrak{o}}}
+\def\sV{{\mathscr{V}}}
+\def\tjj{{\tilde{j}}}
+\def\wtA{{\widetilde{A}}}
+\def\iinn#1#2{\ll#1,#2\gg}
+\def\fF{{\mathfrak{F}}}
+\def\fM{{\mathfrak{M}}}
+\def\Hom{{\mathrm{Hom}}}
+
+\def\tww{{\tilde{w}}}
+\def\tgg{{\tilde{g}}}
+\def\hG{{\hat{G}}}
+\def\LG{{{}^LG}}
+\def\LN{{{}^LN}}
+\def\hn{{\hat{n}}}
+\def\hns{{\hat{n}_s}}
+\def\hnt{{\hat{n}_t}}
+
+
+\def\sW{{\mathscr{W}}}
+\def\Stab{{\mathrm{Stab}}}
+\def\Sp{{\mathrm{Sp}}}
+\def\cX{{\mathcal{X}}}
+\def\cW{{\mathcal{W}}}
+\def\rG{{\mathrm{G}}}
+
+\def\Xllp{{{\mathsf{X}}_{\lambda,\lambda'}}}
+\def\Pil{{\pi_{\lambda,\check{\rho}}}}
+\def\Pilp{{\pi'_{\lambda',\rho'}}}
+
+\def\tpiSigma{\tpi_{\tSigma}}
+\def\tpiSigmap{\tpi'_{\tSigma'}}
+\def\tpiSigmapp{\tpi'_{\tSigma''}}
+
+
+\def\wteta{{\widetilde{\eta}}}
+\def\wtdoteta{{\widetilde{\dot{\eta}}}}
+\def\wtpi{{\widetilde{\pi}}}
+\def\tpidotSigma{\tpi_{\dot{\tSigma}}}
+\def\tpiSigmap{{\tpi'_{\tSigma'}}}
+\def\tpiSigmapp{{\tpi'_{\tSigma''}}}
+
+\def\Latto{{\mathrm{Latt^1}}}
+
+
+\def\half{{\frac{1}{2}}}
+\def\quarter{{\frac{1}{4}}}
+\def\third{{\frac{1}{3}}}
+\def\halfm{{\frac{m}{2}}}
+\def\halfmm{{\frac{m-1}{2}}}
+\def\fracmm{{\frac{1}{m}}}
+\def\fracdmm{{\frac{1}{2m}}}
+
+\def\cdt{{c}}
+\def\bPsi{{\overline{\Psi}}}
+\def\bpsi{{\overline{\psi}}}
+
+\def\vG{{\overrightarrow{G}}}
+\def\vrr{{\overrightarrow{r}}}
+\def\vphi{{\overrightarrow{\phi}}}
+
+\def\Cent#1#2{{\mathrm{Z}_{#1}({#2})}}
+\NewDocumentCommand\cent{m o}{ 
+\IfValueTF{#2}{\mathrm{Z}_{#1}({#2})
+}{\mathrm{Z}({#1})}
+}
+\def\omegaGa{\omega_\Gamma}
+
+\def\bomega{{\overline{\omega}}}
+\def\bomegab{\overline{\omega}_{\bfbb}}
+\def\bomegabz{\overline{\omega}_{\bfbbz}}
+\def\bomegaS{{\bomega_S}}
+\def\bomegaww{{\bomega_w}}
+\def\bomegaSK{{\bomega_{\SK}}}
+\def\bomegadgS{{\bomega_{\dgS}}}
+\def\bomegaiiS{{\bomega_{\iiS}}}
+\def\bomegaaaS{{\bomega_{\aaS}}}
+\def\bomegabbS{{\bomega_{\bbS}}}
+\def\bomegadgSK{{\bomega_{\dgSK}}}
+\def\bomegaiiSK{{\bomega_{\iiSK}}}
+\def\bomegaaaSK{{\bomega_{\aaSK}}}
+\def\bomegabbSK{{\bomega_{\bbSK}}}
+
+\DeclareMathOperator{\cInd}{c-Ind}
+
+% Using some symbols in MnSymbol
+\DeclareFontFamily{U} {MnSymbolC}{}
+\DeclareFontShape{U}{MnSymbolC}{m}{n}{
+<-6> MnSymbolC5
+<6-7> MnSymbolC6
+<7-8> MnSymbolC7
+<8-9> MnSymbolC8
+<9-10> MnSymbolC9
+<10-12> MnSymbolC10
+<12-> MnSymbolC12}{}
+\DeclareFontShape{U}{MnSymbolC}{b}{n}{
+<-6> MnSymbolC-Bold5
+<6-7> MnSymbolC-Bold6
+<7-8> MnSymbolC-Bold7
+<8-9> MnSymbolC-Bold8
+<9-10> MnSymbolC-Bold9
+<10-12> MnSymbolC-Bold10
+<12-> MnSymbolC-Bold12}{}
+
+\DeclareFontFamily{U} {MnSymbolD}{}
+\DeclareFontShape{U}{MnSymbolD}{m}{n}{
+<-6> MnSymbolD5
+<6-7> MnSymbolD6
+<7-8> MnSymbolD7
+<8-9> MnSymbolD8
+<9-10> MnSymbolD9
+<10-12> MnSymbolD10
+<12-> MnSymbolD12}{}
+\DeclareFontShape{U}{MnSymbolD}{b}{n}{
+<-6> MnSymbolD-Bold5
+<6-7> MnSymbolD-Bold6
+<7-8> MnSymbolD-Bold7
+<8-9> MnSymbolD-Bold8
+<9-10> MnSymbolD-Bold9
+<10-12> MnSymbolD-Bold10
+<12-> MnSymbolD-Bold12}{}
+
+\DeclareSymbolFont{MnSyC} {U} {MnSymbolC}{m}{n}
+\DeclareSymbolFont{MnSyD} {U} {MnSymbolD}{m}{n}
+
+\DeclareMathSymbol{\medstar}{\mathord}{MnSyC}{130}
+\DeclareMathSymbol{\boxslash}{\mathord}{MnSyC}{114}
+\DeclareMathSymbol{\boxbackslash}{\mathord}{MnSyC}{115}
+\DeclareMathSymbol{\smblksquare}{\mathord}{MnSyC}{105}
+\DeclareMathSymbol{\nequiv}{\mathord}{MnSyD}{121}
+
+% Smaller otimes and boxtimes
+\DeclareMathSymbol{\otimes}{\mathrel}{MnSyC}{97}
+\DeclareMathSymbol{\boxtimes}{\mathrel}{MnSyC}{117}
+
+%% Redefine triangle to \vartriangle
+%\DeclareMathSymbol{\triangle}{\mathord}{MnSyC}{'125}
+\def\triangle{{\mathrm{\Delta}}}
+
+%\usepackage{MnSymbol}
+%\def\boxslash{\boxdiag}
+%\def\boxbackslash{\boxbslash}
+
+\def\mstar{{\medstar}}
+%\def\dstar{{\medstarofdavid}}
+%\def\nequiv{\not{\equiv}}
+
+
+\def\skewinu{{\mathrm{skew-inu}}}
+\def\btt{{\mathbbm{t}}}
+
+\def\diagJ{{J^\triangle}}
+
+\def\dd{{\mathrm{d}}}
+\def\dalpha{{\dd\alpha}}
+\def\dalphap{{\dalpha^\perp}}
+\def\odalpha{\overline{\dalpha}}
+\def\odalphaprime{\overline{\dalpha'}}
+\def\odalphap{\overline{\dalpha}^\perp}
+
+\def\vol{{\mathrm{vol}}}
+
+\def\Jump{{\mathrm{Jump}}}
+
+
+\def\ckfgg{{\check{\fgg}}}
+\def\ckfgl{{\check{\fgl}}}
+\def\ckGamma{{\check{\Gamma}}}
+\def\ckww{{\check{w}}}
+\def\ckD{{\check{D}}}
+
+\def\sspan{{\mathrm{Span}}}
+
+
+
+\def\dbbfW{{\breve{\bfW}}}
+\def\dbKp{{\dbK_+}}
+\def\dbKzp{{\dbK_{0^+}}}
+\def\dbbomega{{\breve{\bomega}}}
+\def\dbsfGz{{\breve{\sfG}^0}}
+
+\def\mydefdb#1#2#3{\expandafter\def\csname db#3{#1}\endcsname{\breve{#2{#1}}}}
+\doGreek{\mydefdb}
+\doAtZ{\mydefdb}
+\doatz{\mydefdb}
+
+\def\SK{S_K}
+
+
+\def\TTidx#1#2{\,{}^{#1}\hspace{-0.1em}#2} %the hspace need to be adjust later. 
+\def\dg{\boxbackslash}
+
+\def\any{\smblksquare}
+\def\mydefTT#1#2#3{
+\expandafter\def\csname ii#3{#1}\endcsname{\TTidx{i}{#2{#1}}}
+\expandafter\def\csname jj#3{#1}\endcsname{\TTidx{j}{#2{#1}}}
+\expandafter\def\csname zz#3{#1}\endcsname{\TTidx{0}{#2{#1}}}
+\expandafter\def\csname ll#3{#1}\endcsname{\TTidx{l}{#2{#1}}}
+\expandafter\def\csname aa#3{#1}\endcsname{\TTidx{a}{#2{#1}}}
+\expandafter\def\csname bb#3{#1}\endcsname{\TTidx{b}{#2{#1}}}
+\expandafter\def\csname oo#3{#1}\endcsname{\TTidx{1}{#2{#1}}}
+\expandafter\def\csname ss#3{#1}\endcsname{\TTidx{\boxslash}{#2{#1}}}
+\expandafter\def\csname dg#3{#1}\endcsname{\TTidx{\boxbackslash}{#2{#1}}}
+\expandafter\def\csname any#3{#1}\endcsname{\TTidx{\any}{#2{#1}}}
+}
+\def\usecsname#1{\csname #1\endcsname}
+\def\useLetter#1{#1}
+\def\usedbletter#1{#1#1}
+
+\def\cTp{\cT'}
+\def\VGa{V_\Gamma}
+\def\Vp{V'}
+\def\sLp{\sL'}
+\def\Sigmap{\Sigma'}
+\def\Gammap{\Gamma'}
+\def\fggp{\fgg'}
+\def\OmegaK{\Omega_K}
+
+
+\doGreek{\mydefTT}
+\doAtZ{\mydefTT}
+\doatz{\mydefTT}
+
+\mydefTT{cTp}{\usecsname}{\useLetter}
+\mydefTT{sB}{\usecsname}{\useLetter}
+\mydefTT{sL}{\usecsname}{\useLetter}
+\mydefTT{tD}{\usecsname}{\useLetter}
+\mydefTT{tSigma}{\usecsname}{\useLetter}
+\mydefTT{Sigmap}{\usecsname}{\useLetter}
+\mydefTT{ckGamma}{\usecsname}{\useLetter}
+\mydefTT{Gammap}{\usecsname}{\useLetter}
+\mydefTT{OmegaK}{\usecsname}{\useLetter}
+\mydefTT{etanD}{\usecsname}{\useLetter}
+\mydefTT{teta}{\usecsname}{\useLetter}
+\mydefTT{dbkappa}{\usecsname}{\useLetter}
+\mydefTT{bomega}{\usecsname}{\useLetter}
+\mydefTT{biota}{\usecsname}{\useLetter}
+\mydefTT{nrho}{\usecsname}{\useLetter}
+\mydefTT{nnrho}{\usecsname}{\useLetter}
+\mydefTT{dbrho}{\usecsname}{\useLetter}
+\mydefTT{bfbb}{\usecsname}{\useLetter}
+\mydefTT{sL}{\usecsname}{\useLetter}
+\mydefTT{sLp}{\usecsname}{\useLetter}
+\mydefTT{lD}{\usecsname}{\useLetter}
+\mydefTT{nD}{\usecsname}{\useLetter}
+\mydefTT{tnD}{\usecsname}{\useLetter}
+\mydefTT{Vp}{\usecsname}{\useLetter}
+\mydefTT{bfW}{\usecsname}{\useLetter}
+\mydefTT{dbK}{\usecsname}{\useLetter}
+\mydefTT{dbeta}{\usecsname}{\useLetter}
+\mydefTT{dbG}{\usecsname}{\useLetter}
+\mydefTT{dbJ}{\usecsname}{\useLetter}
+\mydefTT{SK}{\usecsname}{\useLetter}
+\mydefTT{ckG}{\usecsname}{\useLetter}
+\mydefTT{End}{\usecsname}{\useLetter}
+\mydefTT{fgg}{\usecsname}{\useLetter}
+\mydefTT{fggp}{\usecsname}{\useLetter}
+\mydefTT{sH}{\usecsname}{\useLetter}
+
+\def\zzll{\ell}
+
+\def\dgsSB{\sS(\dgsB_0)}
+\def\bbsSB{\sS(\bbsB_0)}
+\def\aasSB{\sS(\aasB_0)}
+\def\iisSB{\sS(\iisB_0)}
+\def\ssdbkappa{\TTidx{\boxslash}{\dbkappa}}
+
+\def\basB{{}^{ba}\sB}
+\def\absB{{}^{ab}\sB}
+\def\ssiota{\TTidx{\boxslash}{\iota}}
+
+\def\babfbb{\bfbb^{ba}}
+\def\abbfbb{\bfbb^{ab}}
+
+
+\def\baW{{}^{ba}W}
+\def\abW{{}^{ab}W}
+
+\def\ggs{\fgg_{x,s}}
+\def\ggsp{\fgg'_{x',s}}
+\def\ggss{\fgg_{x,s:s^+}}
+\def\ggssp{\fgg'_{x',s:s^+}}
+
+
+\def\nuD{{\nu_D}}
+\def\nuE{{\nu_E}}
+\def\nuF{{\nu_F}}
+\def\fooD{{\foo_D}}
+\def\fppD{{\fpp_D}}
+\def\fffD{{\fff_D}}
+
+\def\tkappa{{\widetilde{\kappa}}}
+\def\tpsi{{\widetilde{\psi}}}
+
+\def\sfGz{\sfG^0_x}
+\def\sfGzp{\sfG'^0_{x'}}
+
+\def\II{\mathcal{I}}
+
+\def\TT{\mathfrak{T}}
+
+\def\fglDV{{\fgl(V)}}
+\def\fglDVp{{\fgl(V')}}
+
+\def\EndDV{{\End_D(V)}}
+\def\EndDVp{{\End_D(V')}}
+
+
+\def\ufN{\underline{\fN}}
+
+\def\Sec#1{\S~#1}
+
+\def\sfSp{\mathsf{Sp}}
+\def\dotsfV{\dot{\sfV}}
+\def\momega{{\bomega^\flat\!}}
+\def\bsfP{\overline{\sfP}}
+\def\bcCp{\overline{\cC'}}
+\def\bcC{\overline{\cC}}
+\def\mM{{\rM^\flat\!}}
+\def\mTheta{{\sfTheta^\flat\!}}
+\def\srank{\text{rk}}
+\def\bigboxtimes{{\scalebox{2}{$\boxtimes$}}}
+
+\def\cf{{\it cf.\ }}
+\def\mand{\quad \text{and} \quad}
+
+% Bruhat-Tits Building 
+\newcommand{\BTB}[2][]{\if\relax\detokenize{#1}\relax
+\cB(#2)
+\else 
+\cB(#2,#1)
+\fi
+}
+\newcommand{\rBTB}[2][]{\if\relax\detokenize{#1}\relax
+\cB_{\rm red}(#2)
+\else 
+\cB_{\rm red}(#2,#1)
+\fi
+}
+%\def\BTB#1{\cB(#1,F)}
+
+
+
+\newcommand{\remove}[1]{\relax}
+
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\red}{\color{red}}
+\newcommand{\blue}{\color{blue}}
+\newcommand{\green}{\color{green}}
+
+
+\newcommand{\Gtheta}{{{\mathsf{H}}^\theta}}
+\newcommand{\Gprimetheta}{{{\mathsf{H}}^{\prime \theta'}}}
+%\newcommand{\sfGL}{{{\mathsf{G}}_L}}
+\newcommand{\sfGprimeL}{{{\mathsf{G}}_{L'}'}}
+
+%\newtheorem{thmA}{Theorem}
+
+\crefformat{equation}{(#2#1#3)}
+
+\crefformat{enumi}{(#2#1#3)}
+\crefformat{enumi}{(#2#1#3)}
+\Crefformat{enumi}{part (#2#1#3)}
+\crefmultiformat{enumi}{(#2#1#3)}{ and~(#2#1#3)}{, (#2#1#3)}{ and~(#2#1#3)}
+\Crefmultiformat{enumi}{part~(#2#1#3)}{ and~(#2#1#3)}{, (#2#1#3)}{ and~(#2#1#3)}
+\crefrangeformat{enumi}{(#3#1#4) to~(#5#2#6)}
+\Crefrangeformat{enumi}{part~(#3#1#4) to~(#5#2#6)}
+\crefformat{rmk}{remark~#2#1#3}
+
+%\renewcommand*{\thethmA}{\Alph{thmA}}
+%\newtheorem{lemA}[thmA]{Lemma}
+%\newtheorem{propA}[thmA]{Proposition}
+%\newtheorem{corA}[thmA]{Corollary}
+\newtheorem*{thmM}{Main Theorem}
+\crefformat{thmM}{main theorem}
+\Crefformat{thmM}{Main Theorem}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{example}[thm]{Example}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{lemdef}[thm]{Definition/Lemma}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{fact}[thm]{Fact}
+%\newtheorem*{prop*}{Proposition}
+\newtheorem{claim}{Claim}
+\newtheorem*{claim*}{Claim}
+\newtheorem*{problema}{Problem A}
+\newtheorem*{problemb}{Problem B}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem*{IndH}{Induction Hypothesis}
+%\theoremstyle{remark}
+%\newtheorem*{remark}{Remark}
+%\newtheorem*{remarks}{Remarks}
+
+
+\crefformat{del}{{\mbox{\red Deleted reference!}}}
+\Crefformat{del}{{\mbox{\red Deleted reference!}}}
+
+\def\utrianglez{\overline{\triangle^0}}
+
+
+
+
+
+\def\pidotSigma{\pi_{\dot{\Sigma}}}
+\def\doteta{\dot{\eta}}
+
+\def\dotGamma{{\dot{\Gamma}}}
+\def\dotxi{{\dot{\xi}}}
+\def\tdotxi{{\tilde{\dotxi}}}
+\def\dotphi{{\dot{\phi}}}
+\def\dotrho{{\dot{\rho}}}
+\def\dotSigma{{\dot{\Sigma}}}
+\def\dottSigma{{\dot{\tSigma}}}
+
+\def\varpiD{\varpi_{D}}
+\def\varpiFp{\varpi_{F'}}
+\def\varpiF{\varpi_{F}}
+
+\def\SH{\zeta}
+
+%\def\remark{\noindent {\bf Remark. }}
+%\def\remark{\subsection*{Remark}}
+
+
+
+%% Enumitem 
+\newlist{enumR}{enumerate}{1} % Remarks
+\setlist[enumR]{wide,label=\arabic*.}
+
+\newlist{enumC}{enumerate}{3} % Conditions in Lemma/Theorem/Prop
+\setlist[enumC]{label=(\alph*)}
+\newlist{enumP}{enumerate}{3} % "Proposition"=conclusions in Lemma/Theorem/Prop
+\setlist[enumP]{label=(\roman*)}
+\setlist[enumP,1]{label=(\roman*)}
+\setlist[enumP,2]{label=(\alph*)}
+\setlist[enumP,3]{label=(\arabic*)}
+\newlist{enumPF}{enumerate}{3}
+\setlist[enumPF]{label=(\roman*),wide}
+\setlist[enumPF,1]{label=(\roman*),wide}
+\setlist[enumPF,2]{label=(\alph*)}
+\setlist[enumPF,3]{label=\arabic*).}
+\newlist{enumS}{enumerate}{3} % Statement outside Lemma/Theorem/Prop
+\setlist[enumS]{label=\roman*)}
+\setlist[enumS,1]{label=\roman*)}
+\setlist[enumS,2]{label=\alph*)}
+\setlist[enumS,3]{label=\arabic*.}
+\newlist{enumIL}{enumerate*}{1} % inline enum
+\setlist*[enumIL]{label=\roman*)}
+\newlist{enumI}{itemize}{1} % item enum
+\setlist*[enumI]{label=\textbullet}
+
+\newlist{enumST}{enumerate}{2} % item enum
+\setlist*[enumST,1]{wide,font=\bfseries,label=Step~\arabic*,leftmargin=2em}
+\setlist*[enumST,2]{wide,font=\bfseries, label*=.\arabic*,leftmargin=2em}
+
+
+
+\def\IGamma{{\fI_\Gamma}}
+\def\CC{\sfC}
+\def\AA{\sfA}
+
+
+% Zhiwei's addition
+
+
+
+\newcommand{\VV}{\mathbb{V}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\frb}{\mathfrak{b}}
+\newcommand{\frg}{\mathfrak{g}}
+\newcommand{\frh}{\mathfrak{h}}
+\newcommand{\frn}{\mathfrak{n}}
+\newcommand{\frp}{\mathfrak{p}}
+\newcommand{\frM}{\mathfrak{M}}
+
+
+
+\newcommand{\ov}{\overline}
+\newcommand{\ot}{\otimes}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bt}{\boxtimes}
+\newcommand{\Qlbar}{\overline{\mathbb{Q}}_{\ell}}
+\newcommand{\bij}{\longleftrightarrow}
+\newcommand{\Gm}{\mathbb{G}_{m}}
+\newcommand{\reg}{\textup{reg}}
+
+
+
+\newtheorem{ques}[thm]{Question}
+\newtheorem{exam}[thm]{Example}
+\newtheorem{cons}[thm]{Construction}
+
+
+%%%%% Greek %%%%%
+
+\renewcommand\a\alpha
+\renewcommand\b\beta
+\newcommand\G\Gamma
+\newcommand\g\gamma
+\renewcommand\d\delta
+\newcommand\D\Delta
+\newcommand{\e}{\epsilon}
+\newcommand{\io}{\iota}
+\renewcommand{\k}{\kappa}
+\renewcommand{\th}{\theta}
+\newcommand{\Th}{\Theta}
+\newcommand{\ph}{\varphi}
+\renewcommand{\r}{\rho}
+\newcommand{\s}{\sigma}
+\renewcommand{\t}{\tau}
+\newcommand{\x}{\chi}
+\newcommand{\y}{\eta}
+\newcommand{\z}{\zeta}
+\newcommand{\ep}{\epsilon}
+\newcommand{\vp}{\varpi}
+\renewcommand{\l}{\lambda}
+\renewcommand{\L}{\Lambda}
+\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sig}{\Sigma}
+
+
+
+
+%\author{Jia-jun Ma}
+%%\address{
+%School of Mathematical Sciences, Xiamen University,
+%Xiamen China
+%}
+
+%\email{hoxide@xmu.edu.cn}
+
+%\author{Congling Qiu}
+%\address{
+%Department of Mathematics, Yale University, New Haven, USA 
+%}
+%\email{congling.qiu@yale.com}
+
+%\author{Jia-liang Zou}
+%\address{
+%Department of Mathematical Sciences, National University of Singapore, Singapore 
+%}
+%\email{zoujialiang@u.nus.edu}
+
+
+
+\subjclass{22E46, 22E47}
+
+
+\numberwithin{equation}{section}
+
+%\keywords{Generic Hecke algebra, Hecke module, Tits's deformation, Theta correspondence, Finite fields, }
+
+
+\title[]{Cell filtration on oscillator bimodule-example}
+
+
+% Begin Release mode 
+\def\highlightokay{} 
+% \long\def\editc#1{}
+% \long\def\mjj#1{#1}
+% \long\def\loke#1{#1}
+% \long\def\mv#1{}
+% \long\def\delete#1{}
+% \long\def\mjjd#1#2{#1}
+% End Release mode
+
+\def\HW{\rH(W)}
+
+\def\sSB{{\sS(\sB_0)}}
+\def\Sww{{S_{w}}}
+\def\bSb{{\bS(\bfbb)}}
+\def\bSbz{{\bS(\bfbbz)}}
+\def\dgbSb{{\bS(\dgbfbb)}}
+\def\ssbSb{{\bS(\ssbfbb)}}
+
+\def\bfSp{\mathbf{Sp}}
+\def\bfSH{\mathbf{SH}}
+
+
+\def\KSp{{\Sp_{\sB}}}
+\def\KSpp{{\Sp_{\sB,0^+}}}
+\def\wtKSp{{\wtSp_{\sB}}}
+\def\wtKSpp{{\wtSp_{\sB,0^+}}}
+\def\CSPT{\Xi}
+
+\def\wteep{\widetilde{e'}}
+\def\op{{\mathrm{op}}}
+\def\sfTheta{\mathsf{\Theta}}
+\def\sftheta{\mathsf{\theta}}
+\def\dbsfN{\breve{\sfN}}
+\def\dotcF{\dot{\cF}}
+\def\dotxx{\dot{x}}
+\def\Cusp#1{\mathrm{Cusp}({#1})}
+
+\def\No{N_1}
+
+\def\IInd#1#2{I_{#1,#2}}
+
+\def\AND{\quad\text{and}\quad}
+\providecommand{\Span}{\mathrm{Span}}
+\providecommand{\qtoone}{\xrightarrow{\ \ q\to 1\ \ }}
+
+\def\barcA{\overline{\cA}}
+\def\barcAkk{\overline{\cA}_{k}}
+\def\dcA{{\partial\cA}}
+\def\hatcA{\widehat{\cA}}
+
+\def\daa{\dot{a}}
+\def\dww{\dot{w}}
+
+\def\BWp{B_{W^+}}
+\def\BVp{B_{V^+}}
+\def\SSS{\subsection{}}
+
+\def\tcV{\widetilde{\cV}}
+
+%\def\sfss{s}
+%\def\sftt{t}
+
+
+\def\Akk{A_{k}}
+\def\cAkk{\cA_{k}}
+\def\Ak'{A'_{k-1}}
+\def\cAk'{\cA'_{k-1}}
+
+\begin{document}
+
+\def\sfPp{\sfP_{V'^+}}
+\def\xiVpp{\xi_{V'^+}}
+\def\sfbb{\bW}
+\def\disc{\mathrm{disc}}
+
+\def\lVp{l'}
+\def\lWp{l}
+\def\ZV{Z'}
+\def\ZW{Z}
+\def\PV{P'}
+\def\PW{P}
+\def\LV{L'}
+\def\LW{L}
+\def\UV{U'}
+\def\UW{U}
+%\def\lVp{l_{V^+}}
+%\def\lWp{l_{W^+}}
+%
+%\def\ZV{Z_{V^+}}
+%\def\ZW{Z_{W^+}}
+%\def\PV{P_{V^+}}
+%\def\PW{P_{W^+}}
+%\def\LV{L_{V^+}}
+%\def\LW{L_{W^+}}
+%\def\UV{U_{V^+}}
+%\def\UW{U_{W^+}}
+
+\def\cksigmaP{\cksigma_{P}}
+\def\cksigmaPp{\cksigma'_{P'}}
+\def\sigmaP{\sigma_{l}}
+\def\sigmaL{\sigma_{L}}
+\def\tsigmaL{\widetilde{\sigma}_{L}}
+\def\sigmaPp{\sigma'_{l'}}
+
+\def\tsgn{\widetilde{\sgn}}
+\def\sigmaPW{\sigma_{\PW}}
+\def\sigmaPV{\sigma'_{\PV}}
+\def\eV{\varepsilon_V}
+
+\def\Mp{\mathrm{Mp}}
+
+\def\Iso{\mathrm{Iso}}
+
+%\def\deltaan{\delta_{\rm an}}
+\def\deltaan{\delta}
+
+\def\Weil#1{{{\omega}_{\ensuremath{#1}}}}
+
+\maketitle
+\setcounter{tocdepth}{1}
+%\tableofcontents 
+\section{The Borel case}
+\subsection{The Hecke algebra}
+\begin{itemize}
+    \item Let $G_1=\Sp(W)$ with $\dim W=2m$. Let $W=Y\oplus Y^\vee$ be a complete polarization of $W$ and write 
+\[
+Y=\Span \{w_1,\cdots, w_m\},\quad  Y^\vee=\Span\{w_{-1},\cdots,w_{-m} \}
+\]
+where $\langle w_i, w_{-j}\rangle_W =\delta_{i,j}$ for $1\leq i,j\leq m$. For each $1\leq k\leq m$, we define 
+\[
+\begin{split}
+Y_k=\Span \{ w_1,\cdots, w_k\},\quad & Y_{-k}=\Span \{ w_{-1},\cdots, w_{-k}\}\\
+\widehat{Y}_{m-k}= \Span \{ w_{k+1},\cdots, w_m\}, \quad &\widehat{Y}_{-(m-k)}= \Span \{ w_{-(k+1)},\cdots, w_{-m}\}.
+\end{split}
+\]
+Let $B_1=T_1U_1$ be the Borel subgroup of $G_1$ stabilizing the complete flag 
+\[
+Y_0=0\subset Y_1\subset \cdots \subset Y_{n}\subset Y_{n-1}^\perp \subset \cdots Y_{1}^\perp\subset W.
+\]
+The Weyl group $N_{G_1}(T_1)/T_1\cong \sfW_m=\langle \sfss_1,\cdots, \sfss_{m-1},\sftt_m\rangle$. $\sfW_m$ is the coxeter group of the following Dynkin diagram of type $BC_m$: 
+\[
+\tikzstyle{vertex}=[circle, draw, minimum size=0pt]
+\newcommand{\vertex}{\node[vertex]}
+\begin{tikzpicture}
+\vertex[label={$\sfss_1$}] (s1) at (-2,0) {};
+\vertex[label={$\sfss_2$}] (s2) at (-1,0) {};
+\vertex[label={$\sfss_{m-2}$}]  (s3) at (1,0) {};
+\vertex[label={$\sfss_{m-1}$}]  (sl) at (2,0) {};
+\vertex[label={$\sftt_{m}$}]  (tl) at (3,0) {};
+\draw[] (s1) -- (s2);
+\draw[dotted] (s2) -- (s3);
+\draw[] (s3) -- (sl);
+\draw[double] (sl) -- (tl);
+\end{tikzpicture}.
+\]
+For each $\sfww\in \sfW_m$, we denote by $w$ the Tits's lift of $\sfww$ in $G_1$. 
+The Hecke algebra $\mathcal H_m\coloneqq \mathbb C[B_1\backslash G_1/B_1]= \langle T_{\sfss_1}\cdots, T_{\sfss_{m-1}}, T_{\sftt_m}\rangle$. We normalize the Harr measure on $G_1$ such that $B_1$ has volume $1$. Here $T_{\sfww}$ is the characteristic function of $B_1wB_1$. The quadratic relation 
+\[
+\begin{split}
+    (T_{\sfss_i}+1)(T_{\sfss_i}-q)=&0\quad i=1,\cdots, n-1\\
+    (T_{\sftt_n}+1)(T_{\sftt_n}-1)=&0.
+\end{split}
+\]
+Let $P_Y=M_YN_Y$ be the Siegel parabolic subgroup of $G_1$ stabilizing $Y$ and $M_Y$ be the Levi subgroup stabilizing $Y^\vee$. We have $M_Y\cong \GL(Y)$.  
+We also define the Hecke algebra 
+\[\mathcal H_{Y}=\mathbb C[\overline{B}_1 \backslash \GL(Y)/ \overline{B}_1]= \langle T_{\sfss_1}\cdots, T_{\sfss_{m-1}}\rangle
+\]
+where $\overline{B}_1$ is the projection of $B_1$ along the map 
+\[
+P_Y \longrightarrow \GL(Y).
+\]
+\item Let $G_2=\mathrm O(V)$ with $\dim V=2n$. We assume that $V$ is split. Let $V=X\oplus X^\vee$ be a complete polarization of $V$ and write 
+\[
+X=\Span \{v_1,\cdots, v_n\},\quad  X^\vee=\Span\{v_{-1},\cdots,v_{-n} \}
+\]
+where $\langle v_i, v_{-j}\rangle_V =\delta_{i,j}$ for $1\leq i,j\leq n$. For each $1\leq k\leq n$, we define 
+\[
+\begin{split}
+X_k=\Span \{ v_1,\cdots, v_k\},\quad & X_{-k}=\Span \{ v_{-1},\cdots, v_{-k}\}\\
+\widehat{X}_{n-k}=\Span \{ v_{k+1},\cdots, v_{n}\},\quad & \widehat{X}_{-(n-k)}=\Span \{ v_{-(k+1)},\cdots, v_{-n}\}
+\end{split}
+\]
+Let $B_2=T_2U_2$ be the Borel subgroup of $G_2$ stabilizing the complete flag 
+\[
+X_0=0\subset X_1\subset \cdots \subset X_{n}\subset X_{n-1}^\perp \subset \cdots X_{1}^\perp\subset V. 
+\]
+The Weyl group $N_{G_2}(T_2)/T_2\cong \sfW_n=\langle \sfss'_1,\cdots, \sfss'_{n-1},\sftt'_n\rangle$. $\sfW_n$ is the coxeter group of type $BC_n$. For each $\sfww'\in \sfW_n$, we denote by $w'$ the Tits's lift of $\sfww'$ in $G_2$. 
+The Hecke algebra $\mathcal H'_n\coloneqq \mathbb C[B_2\backslash G_2/B_2]= \langle T_{\sfss'_1}\cdots, T_{\sfss'_{n-1}}, T_{\sftt'_n}\rangle$. Here $T_{\sfww'}$ is the characteristic function of $B_2w'B_2$. The quadratic relation 
+\[
+\begin{split}
+    (T_{\sfss'_i}+1)(T_{\sfss'_i}-q)=&0\quad i=1,\cdots, n-1\\
+    (T_{\sftt'_n}+1)(T_{\sftt'_n}-1)=&0.
+\end{split}
+\]
+\end{itemize}
+
+%We may also use the Kazhan Lustig basis $\mathcal H_1=\langle C_{\sftt}\rangle$ for $C_{\sftt}=q^{\frac{1}{2}}(1+T_{\sftt})$. Note that 
+%\[
+%C_{\sftt}(C_{\sftt}-(q+1))=0.
+%\]
+\subsection{The Hecke action}
+ For a representation $\pi$ of $G_1$ and $v \in \pi^{B_1}$, we have 
+\begin{equation}\label{actformula}
+T_{\sfww}\cdot v=\sum_{u\in U_{\sfww}} \pi(u w)v.
+\end{equation}
+Similarly, for a representation $\pi'$ of $G_2$ and $v' \in (\pi')^{B_2}$, we have 
+\begin{equation}\label{actformula}
+T_{\sfww'}\cdot v'=\sum_{u\in U_{\sfww'}} \pi'(u w)v'.
+\end{equation}
+\subsection{The standard basis for $\omega^{B_1\times B_2}$ and the Hecke action for}
+We use the Schrodinger model
+\[
+\omega=\mathbb C[\Hom(Y,V)]
+\]
+Define the nilcone 
+\[
+\mathcal N=\{T\in \Hom(Y,V)| T(V)\, \mbox{is isotropic}\}
+\]
+We have 
+\[
+\omega^{B_1\times B_2}= \mathbb C[\mathcal N]^{\overline{B}_1\times B_2}.
+\]
+For each $1\leq k\leq \min{m,n}$, define 
+\[
+\mathcal N_k=\{ T\in \mathcal N|\rank T=k\}
+\]
+and 
+\[
+\mathcal F_k= \mathbb C[\mathcal N_k]^{\overline{B}_1\times B_2}.
+\]
+Then $\mathcal F_k$ is stable under the Hecke algebra $\mathcal H_Y\otimes \mathcal H'_n$. Next we describe it's module structure. 
+
+Let
+\begin{equation}\label{Akkdef}
+\Akk:=\sum_{1\leq i \leq k} w_{-(m-k+i)}\otimes  v_{i}\in Y^\vee\otimes V \cong \Hom(Y,V)
+\end{equation}
+and $\mathcal A_k$ be the $\overline{B}_1\times B_2$-orbit of $A_k$. For each subset $\mathcal S$ of $\mathcal N$, we denote by $I_{\mathcal S}$ the characteristic function on $\mathcal S$.
+
+
+\begin{lemma}
+$\mathcal F_k$ is generated by $I_{\mathcal A_k}$ as $\mathcal H_Y\otimes \mathcal H'_n$-module, and it is isomorphic to
+\begin{equation}\label{induced}
+\left(\cH_{Y}\boxtimes \cH'_{n}\right)\otimes_{\left(\cH_{Y_{m-k}}\otimes \cH_{\widehat{Y}_{k}} \right)  \otimes \left( \cH_{X_{k}}\otimes \cH'_{n-k} \right)} \left( \mathbbm 1_{Y_{m-k}} \boxtimes \cH_{\GL_k} \boxtimes \mathbbm 1_{n-k} \right),
+\end{equation}
+where $\mathbbm 1_{Y_{m-k}}$ is the trivial character of $\cH_{V_{l-k}^+}$ and $\mathbbm 1_{n-k}$ is the trivial character of $\cH'_{n-k}$. 
+Here we identify 
+\[
+\cH_{\widehat{Y}_{k}}\cong \cH_{X_{k}}\cong \cH_{\GL_k}.
+\]
+\end{lemma}
+
+\def\indbasisgen{I_{\mathcal A^k}}
+\def\indbasis{I_{\cN^k_{\sfdd,\sfdd',\sfxx}}}
+
+Let $\sfD_{k}$ and $\sfD'_{k}$ be the set of distinguished representatives of the left cosets 
+$\sfS_m/(\sfS_{m-k}\times \sfS_k)$ and $\sfW'_{n}/(\sfS_{k} \times \sfW'_{n-k})$. 
+For $(\sfdd,\sfdd',\sfxx)\in \sfD_k \times \sfD'_k\times \sfS_k$, let $d,d'$ be the Tits lifts of $\sfdd, \sfdd'$ in $GL(Y)$ and $G_2$. We also let $x,x'$ be the Tits lifts of $x$ in $\GL(\widehat{Y}_{k})$ and $\GL(X_k)$. 
+
+We define 
+\[
+\cN^k_{\sfdd,\sfdd',\sfxx}:=
+B_2 \cdot  (d' x' \cdot A_k \cdot  d^{-1})\cdot \overline{B}_1\subset \Hom(Y, V).
+\]
+Note that $x'\cdot A_k=A_k \cdot x^{-1}$. 
+\begin{cor}
+\begin{enumerate}
+    \item For each $(\sfdd,\sfdd',\sfxx)\in \sfD_k \times \sfD'_k\times \sfS_k$, we have 
+\[
+\indbasis= T_{\sfdd} T_{\sfdd'} T_{\sfxx'}\cdot I_{\mathcal A_k}=   T_{\sfdd'} T_{\sfdd_1} T_{\sfxx^{-1}}\cdot I_{\mathcal A_k}.  
+\]
+\item The following set is a basis of $\cF_k$
+\begin{equation*}
+  \{\indbasis |(\sfdd,\sfdd',\sfxx)\in \sfD_k \times \sfD'_k\times \sfS_k \}.
+\end{equation*}
+In particular,  we get a basis $\fG$ of $\omega^{B_1\times B_2}$: 
+\begin{equation}\label{geometric basis}
+ %\begin{split}
+\fG :=   \bigcup_{k\leq \min\set{m,n}}\fG_k, \quad \text{where}\quad 
+\fG_k:=   \Set{ \indbasis| (\sfdd,\sfdd',\sfxx)\in \sfD_k \times \sfD'_k \times \sfS_k }.
+%\end{split}
+\end{equation}
+We call this basis the standard basis. 
+\end{enumerate}
+
+\end{cor}
+
+
+
+
+
+
+\begin{prop}\label{Hecke action half}
+The action of $\cH_{Y}\otimes \cH'_{n}$ on $\fG$ is given as follows: 
+\begin{enumerate}
+    \item For $i=1,\cdots, m-1$, we have
+\[
+T_{\sfss_i}\cdot \indbasis=\begin{cases}
+\II^k_{\sfss_i \sfdd,\sfdd',\sfxx} \quad & \mbox{if $\sfss_i \sfdd\in \sfD_k$ and $l(\sfss_i \sfdd)>l(\sfdd)$},\\
+q\II^k_{\sfss_i \sfdd,\sfdd',x}+(q-1)\II^k_{\sfdd,\sfdd',\sfxx}\quad &\mbox{if $\sfss_i \sfdd\in \sfD_k$ and $l(\sfss_i \sfdd)<l(\sfdd)$},\\
+q\II^k_{\sfdd,\sfdd',\sfxx}\quad & \mbox{otherwise.}%\mbox{if $\sfss_i \sfdd_1=\sfdd_1\sfss_j$ for some $1\leq j\leq l-1,j\neq l-k$}.
+\end{cases}.
+\]
+\item For $i=1,\cdots, n-1$,  we have 
+\[
+\cT_{\sfss'_i}\cdot \indbasis=
+\begin{cases}
+\II^k_{\sfdd,\sfss'_i\sfdd',\sfxx}\quad & \mbox{if $\sfss'_i \sfdd'\in \sfD'_k$ and $l(\sfss'_i \sfdd')>l(\sfdd')$},\\
+q\II^k_{\sfdd,\sfss'_i\sfdd',x}+(q-1)\II^k_{\sfdd,\sfdd',\sfxx} \quad &\mbox{if $\sfss_i \sfdd_2\in \sfD'_k$ and $l(\sfss'_i \sfdd')<l(\sfdd')$},\\
+q\II^k_{\sfdd,\sfdd',\sfxx}\quad & \mbox{otherwise.}%\mbox{if $\sfss'_i \sfdd_2=\sfdd_2\sfss'_j$ for some $1\leq j\leq l'-1,j\neq k$}.\\
+%-\II_{\cO^k_{\sfdd_1,\sfdd_2,x}}\quad & \mbox{if $\sfss'_i \sfdd_2=\sfdd_2\sftt'_{l'}$ }
+\end{cases}
+\]
+\item Finally
+\begin{equation*}
+\cT_{\sftt'_{n}}\cdot \indbasis=
+\begin{cases}
+\II^k_{\sfdd,\sftt'_n \sfdd',\sfxx}\quad & \mbox{if $\sftt'_{n} \sfdd'\in \sfD'_k$ and $l(\sftt'_{n} \sfdd')>l(\sfdd')$},\\
+\II^k_{\sfdd,\sftt'_{n}\sfdd',\sfxx} \quad &\mbox{if $\sftt'_{n} \sfdd'\in \sfD'_k$ and $l(\sftt'_{n} \sfdd')<l(\sfdd')$},\\
+q\II^k_{\sfdd,\sfdd,\sfxx}\quad & \mbox{otherwise.}%\mbox{if $\sftt'_{l'}\sfdd_2=\sfdd_2\sftt'_{l'}$}.
+\end{cases}
+\end{equation*}
+\end{enumerate}
+\end{prop}
+
+\subsection{The Hecke action for $\cT_{t_m}$}
+\begin{prop}\label{lem:TlAk}
+\begin{enumerate}
+    \item If $k=0$, we have 
+    \[
+     T_{\sftt_{m}}\cdot \II_{\cA^0} = q^{-n}\Big( \sum_{i=1}^{n} \II^1_{1,\sfss'_{1,i},1 }+\sum_{i=1}^{n} \II^1_{1,\sftt'_i\sfss'_{1,i},1}+\II_{\cA^0} \Big)\\
+    \]
+    \zjl{
+    Should be 
+\[
+     T_{\sftt_{m}}\cdot \II_{\cA^0} = q^{1-n}\Big( \sum_{i=1}^{n} \II^1_{1,\sfss'_{1,i},1 }+\sum_{i=1}^{n} \II^1_{1,\sftt'_i\sfss'_{1,i},1}+\II_{\cA^0} \Big)
+\]
+So this agree with the second equation below. 
+    }
+    \item If $k\geq 1$, then we have 
+\begin{equation*}
+\begin{split}
+ T_{\sftt_{m}}\cdot \indbasisgen 
+=&-q^{k-n} \II^k_{1,\sftt'_k,1} -q^{k-n}(q-1) \Big( \sum_{i=k}^{n} \II^k_{1,\sfss'_{k,i},1 }+\sum_{i=k+1}^{n} \II^k_{1,\sftt'_i\sfss'_{k,i},1} +\II^{k-1}_{\sfss_{m-k+1,m},1,1}\Big)\\
+ T_{\sftt_{m-k}} \cdot \indbasisgen  
+ =& q^{k+1-n}\left( q^k \indbasisgen  + (q-1)\sum_{i=1}^k  q^{k-i}\II^k_{\sfss_{l-k,l-k+i},1,\sfss'_{1,i}}+  \sum_{i=k+1}^{n}\II^{k+1}_{1,\sfss'_{k,i},\sfss'_{1,k}}+ \sum_{i=k+1}^{n}\II^{k+1}_{1,\sftt'_{i}\sfss'_{k,i},\sfss'_{1,k}} 
+  \right).
+\end{split}
+\end{equation*}
+    \zjl{Should be 
+\begin{equation*}
+\begin{split}
+ T_{\sftt_{m-k}} \cdot \indbasisgen  
+ =& q^{k+1-n}\left( q^k \indbasisgen  + (q-1)\sum_{i=1}^k  q^{k-i}\II^k_{\sfss_{l-k,l-k+i},1,\sfss'_{1,i}}+  \sum_{i=k+1}^{n}\II^{k+1}_{1,\sfss'_{k+1,i},\sfss'_{1,k}}+ \sum_{i=k+1}^{n}\II^{k+1}_{1,\sftt'_{i}\sfss'_{k+1,i},\sfss'_{1,k}} 
+  \right).
+\end{split}
+\end{equation*} 
+    }
+\end{enumerate}
+\end{prop}
+
+\def\barcA{\overline{\cA}}
+\def\barcAkk{\overline{\cA}_{k}}
+\def\dcA{{\partial\cA}}
+\def\hatcA{\widehat{\cA}}
+\def\pcA{\partial\cA}
+\def\pcAkk{\partial\cA_{k}}
+\zjl{
+For $k\geq 1$. Define
+\[
+\Ak' :=\sum_{1\leq i\leq k-1}w_{-(m-k+i)}\otimes v_{i} \in \Hom(Y, V).
+\]
+Let $\cAk'$ be the $\overline{B}_1\times B_2$-orbit of $\Ak'$. 
+Define 
+\[
+\begin{split}
+\barcAkk & := \cAk'  + \langle v_{-m}\rangle \otimes X_{k},\quad
+\quad\quad  \pcAkk   :=  \cAk'  + \langle v_{-m}\rangle \otimes X_{k-1},\\
+\barcAkk^\perp & :=  \cAk'  + \langle v_{-m}\rangle \otimes (X_{k})^\perp,\quad
+\pcAkk^\perp   := \cAk' +\langle  v_{-m}\rangle \otimes (X_{k-1})^\perp.
+\end{split}                     
+\]
+Then $\cAkk = \barcAkk - \pcAkk$ and $I_{\cAkk} = I_{\barcAkk}-I_{\pcAkk}$.  We have 
+\begin{equation*}\label{action of tl}
+\begin{split}
+\omega(t_{m}) I_{\cAkk}
+ &= q^{\dim X_{k}-\half \dim  V} I_{\barcAkk^\perp}- q^{\dim X_{k-1}-\half \dim  V} I_{\pcAkk^\perp} \\
+& =q^{k-n}\left( I_{\barcAkk^\perp}- q^{-1} I_{\pcAkk^\perp} \right).
+\end{split}
+\end{equation*}
+Recall that we have a partial flag  
+\[
+0=X_0\subseteq X_1\subseteq \cdots \subseteq X_{n} \subseteq (X_{(n-1)})^\perp \subseteq\cdots\subseteq (X_{1})^\perp \subseteq (X_{0})^\perp= V.
+\]
+For each $i=1,\cdots, n$, let 
+\begin{equation}\label{Nk and N-k}
+\cZ'_i:= (X_{i}\backslash X_{i-1})\subset \cZ' 
+\quad \mbox{and} \quad 
+\cZ'_{-i}:=\left((X_{i-1})^\perp\backslash (X_{i})^\perp\right)\cap \cZ'.
+\end{equation}
+Here $\cZ'$ is the set of isotropic vectors in $V$. 
+
+We compute the trucation of $u\in U_{\sftt_m}$
+\begin{equation}\label{action of c 1}
+\begin{split}
+ \sum_{u\in U_{\sftt_m}}\omega(u) I_{\barcAkk^\perp} = q\left(I_{\cAk'+\langle w_{-m} \rangle \otimes \left((X_{k})^\perp\cap \cZ' \right)} \right)\\
+ \sum_{u\in U_{\sftt_m}}\omega(u) I_{\pcAkk^\perp} = q\left(I_{\cAk'+\langle w_{-m} \rangle \otimes \left((X_{k-1})^\perp\cap \cZ' \right)} \right)
+\end{split}
+\end{equation}
+
+For each $i=k,\cdots, l'$, define 
+\[
+\cA_{k,i}\coloneqq  \cAk'+\langle w_{-n} \rangle \otimes \cZ'_i \quad \mbox{and}\quad
+\cA_{k,-i}\coloneqq  \cAk'+\langle w_{-n} \rangle \otimes \cZ'_{-i} .
+\]
+Note that $\cA_{k,k}=\cA_{k}$. For each $1\leq i\leq j\leq m$, we define $\sfss_{i,j}\in \sfW_m$ by 
+\begin{equation}\label{sij}
+ \sfss_{i,j}: =\sfss_{j-1}\cdots \sfss_{i}.  
+\end{equation}
+Here $\sfss_{i,i}=1$ by convention. The notation naturally extends to $\sfW'_{n}$. 
+
+\begin{lemma}\label{geometry of orbits 1}
+\begin{enumerate}[label=(\arabic*),wide=0em]
+    \item We have 
+ $\cAk'= \cN^{k-1}_{\sfss_{l-k+1,m},1, 1}.$ For $i=k,\cdots, n$,  
+ \[
+    \cA_{k,i}=\cN^k_{1,\sfss'_{k,i},1}\quad  \text{and} \quad \cA_{k,-i}=\cN^k_{1,\sftt'_i\sfss'_{k,i},1}.
+ \]
+    \item We have the following decompositions:
+\begin{equation}\label{orbit decoms 1}
+\cAk'+\langle w_{-m} \rangle \otimes \left(X_{k-1}^\perp\cap \cZ' \right)=\left( \bigsqcup_{i=k}^{n} \cA_{k,i}\right)\sqcup
+\left(\bigsqcup_{i=k}^{n} \cA_{k,-i} \right) \sqcup \cAk'; 
+\end{equation}
+\begin{equation}\label{orbit decoms 2}
+\cAk'+\langle w_{-m} \rangle \otimes \left((X_{k})^\perp\cap \cZ' \right)=\left( \bigsqcup_{i=k}^{n} \cA_{k,i}\right)\sqcup
+\left(\bigsqcup_{i=k+1}^{n} \cA_{k,-i} \right)\sqcup \cAk' .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+We have 
+\[
+ T_{\sftt_{m}}\cdot \indbasisgen 
+=-q^{k-n} \II^k_{1,\sftt'_k,1} -q^{k-n}(q-1) \Big( \sum_{i=k}^{n} \II^k_{1,\sfss'_{k,i},1 }+\sum_{i=k+1}^{n} \II^k_{1,\sftt'_i\sfss'_{k,i},1} +\II^{k-1}_{\sfss_{l-k+1,m},1,1}\Big).
+\]
+
+Next we compute the action of $T_{\sftt_{m-k}}$. Recall that 
+\[
+T_{\sftt_{m-k}} I_{\cA_k}= \sum_{u\in U_{\sftt_{m-k}}}\omega(u)\omega(t_{m-k})I_{\cA_k}.
+\]
+The Fourier transform 
+\[
+\omega(t_{m-k})I_{\cA_k}= q^{-n} I_{\cA_k+\langle w_{-(m-k)} \rangle\otimes V }.
+\]
+We can write 
+\[
+U_{\sftt_{m-k}}=\Set{u(b_1,b_2,c)|\begin{array}{l} b_1\in \Hom(\widehat{Y}_k,\langle w_{m-k}\rangle),\\
+b_2\in \Hom(\widehat{Y}_{-k},\langle w_{m-k}\rangle)\\
+c\in \Hom(\langle w_{-(m-k)}\rangle, \langle w_{m-k}\rangle)
+\end{array}}
+\]
+The truncation of $u(b_2,c)$: 
+\[
+\sum_{(b_2,c)}\omega(u(b_2,c))I_{\cA_k+\langle w_{-(m-k)} \rangle\otimes V }= q^{k+1} I_{\cA_k+\langle w_{-(m-k)} \rangle\otimes (X_{k}^\perp\cap \cZ') }
+\]
+The truncation of $u(b_1)$:  We have 
+\begin{equation}\label{trucation of Vk+}
+\begin{split}
+&\sum_{b_1}\omega(u(b_1)) \left( I_{ \cAkk + \langle w_{-(m-k)}\rangle \otimes \left( X_k)^\perp\cap \cZ'\right)}  \right)\\
+=&\sum_{b_1}\sum_{B\in \cAkk + \langle w_{-(m-k)}\rangle \otimes \left( X_k)^\perp\cap \cZ'\right)}I_{B \cdot u(b_1)^{-1}}.
+\end{split}
+\end{equation}
+
+we consider $\overline{B}_1\times B_2$-orbits in the image of 
+\begin{equation}\label{geometric action of b_1}
+\begin{split}
+\Hom(\widehat{Y}_{k},\langle w_{m-k}\rangle ) \times \Big(\cAkk + \langle w_{-(m-k)}\rangle \otimes \big( (X_k)^\perp\cap \cZ'\big)\Big)&\longrightarrow \cZ'\\
+(b_1, B) &\mapsto B\cdot u(b_1)^{-1}.
+\end{split}
+\end{equation}
+
+
+For each $i=1,\cdots, n$, define 
+\[
+\cB^\circ_{k,i} :=   \cAkk+\langle w_{-(m-k)} \rangle \otimes  \cZ'_i \quad \mbox{and} \quad  \cB^\circ_{k,-i} :=   \cAkk+\langle w_{-(m-k)} \rangle \otimes  \cZ'_{-i}, 
+\]
+where $\cZ'_i$ and $\cZ'_{-i}$ are defined in \Cref{Nk and N-k}. We also define $\cB^\circ_{k,0}:=\cAkk$. Then we have 
+\[
+\cAkk+\langle w_{-(m-k)} \rangle \otimes \left(X_{k}^\perp\cap \cZ' \right)=\left( \bigsqcup_{i=0}^{n} \cB^\circ_{k,i}\right)\sqcup
+\left(\bigsqcup_{i=k+1}^{l'} \cB^\circ_{k,-i} \right). 
+\]
+\begin{prop}\label{orbits Bki}
+The restriction of \Cref{geometric action of b_1} to $\Hom(\widehat{Y}_{k},\langle w_{m-k}\rangle)  \times \cB^\circ_{k,i}$ is
+\[
+\begin{cases}
+\mbox{a $q^{k-i}(q-1)$ to $1$ map}\quad & \mbox{if $i=1,\cdots,k$,}\\
+\mbox{a $q^{k}$ to $1$ map}\quad & \mbox{if $i=0$,}\\
+\mbox{an injection}\quad  & \mbox{if $i=\pm(k+1),\cdots,\pm n$}
+\end{cases}
+\]
+\end{prop}
+For each $i$ above, we define $\cB_{k,i}$ to be the image of $\Hom(\widehat{Y}_{k},\langle w_{m-k}\rangle)  \times \cB^\circ_{k,i}$. Then a standard calculation shows that 
+\[
+\cB_{k,i}= \begin{cases}
+\cN^k_{\sfss_{l-k,l-k+i},1,\sfss'_{1,i}}\quad &\mbox{if $i=1,\cdots,k$},\\
+\cN^{k+1}_{1,\sfss'_{k,i},\sfss'_{1,k}}\quad &\mbox{if $i=k+1,\cdots, n$,}\\
+\cN^{k+1}_{1,\sftt'_{i}\sfss'_{k,i},\sfss'_{1,k}}\quad &\mbox{if $i=-(k+1),\cdots, -n$}\\
+\cN^k_{1,1,1}\quad &\mbox{if $i=0$}.
+\end{cases}
+\]
+Combining all these computations, we have 
+\[
+ T_{\sftt_{m-k}} \cdot \indbasisgen  
+ = q^{k+1-n}\left( q^k \indbasisgen  + (q-1)\sum_{i=1}^k  q^{k-i}\II^k_{\sfss_{l-k,l-k+i},1,\sfss'_{1,i}}+  \sum_{i=k+1}^{n}\II^{k+1}_{1,\sfss'_{k,i},\sfss'_{1,k}}+ \sum_{i=k+1}^{n}\II^{k+1}_{1,\sftt'_{i}\sfss'_{k,i},\sfss'_{1,k}} 
+  \right).
+\]
+}
+
+\subsection{Another model}
+
+\subsection{Example for $\SL_2\times \mathrm O(V)$}
+Let $G_1=\Sp(W)$ with $\dim W=2$. Write $W=\Span\{ w_1, w_{-1}\}$ with 
+$\langle w_1, w_{-1}\rangle_W =1$. We denote by $Y$ the isotropic line generated by $w_1$ and $Y^\vee$ the isotropic line generated by $w_{-1}$. Let $B_1=T_1U_1$ be the Borel subgroup of $G_1$ stabilizing $Y$. The Weyl group $N_{G_1}(T)/T\cong \sfW_1=\langle \sfuu\rangle$. We denote by $u_1$ the Tits lift of $\sfuu$. We normalize the Harr measure on $G$ such that $B_1$ has volume $1$. The Hecke algebra $\mathcal H_1\coloneqq \mathbb C[B_1\backslash G_1 /B_1]$ is generated by $\langle T_{\sftt}\rangle$ where $T_{\sftt}$ is the 
+ characteristic function of $B_1uB_1$. 
+It satisfy the quadratic relation 
+\[
+(T_{\sftt}+1)(T_{\sftt}-q)=0.
+\]
+We may also use the Kazhan Lustig basis $\mathcal H_1=\langle C_{\sftt}\rangle$ for $C_{\sftt}=q^{\frac{1}{2}}(1+T_{\sftt})$. Note that 
+\[
+C_{\sftt}(C_{\sftt}-(q+1))=0.
+\]
+
+Let $G_2=\mathrm O(V)$ with $\dim V=2n$. We assume that $V$ is split. Let $V=X\oplus X^\vee$ be a complete polarization of $V$ and write 
+\[
+X=\Span \{v_1,\cdots, v_n\},\quad  X^\vee=\Span\{v_{-1},\cdots,v_{-n} \}
+\]
+where $\langle v_i, v_{-j}\rangle_V =\delta_{i,j}$ for $1\leq i,j\leq n$. For each $1\leq k\leq n$, we define 
+\[
+X_k=\Span \{ v_1,\cdots, v_k\},\quad \widehat{X}_{n-k}=\Span \{ v_{k+1},\cdots, v_{n}\}.
+\]
+Let $B_2=T_2U_2$ be the Borel subgroup of $G_2$ stabilizing the complete flag 
+\[
+X_0=0\subset X_1\subset \cdots \subset X_{n}\subset X_{n-1}^\perp \subset \cdots X_{1}^\perp\subset V. 
+\]
+The Weyl group $N_{G_2}(T_2)/T_2\cong \sfW_n=\langle \sfss_1,\cdots, \sfss_{n-1},\sftt_n\rangle$. $\sfW_n$ is the coxeter group of the following Dynkin diagram of type $BC_n$: 
+\[
+\tikzstyle{vertex}=[circle, draw, minimum size=0pt]
+\newcommand{\vertex}{\node[vertex]}
+\begin{tikzpicture}
+\vertex[label={$\sfss_1$}] (s1) at (-2,0) {};
+\vertex[label={$\sfss_2$}] (s2) at (-1,0) {};
+\vertex[label={$\sfss_{n-2}$}]  (s3) at (1,0) {};
+\vertex[label={$\sfss_{n-1}$}]  (sl) at (2,0) {};
+\vertex[label={$\sftt_{n}$}]  (tl) at (3,0) {};
+\draw[] (s1) -- (s2);
+\draw[dotted] (s2) -- (s3);
+\draw[] (s3) -- (sl);
+\draw[double] (sl) -- (tl);
+\end{tikzpicture}.
+\]
+For each $\sfww\in \sfW_n$, we denote by $w$ the Tits's lift of $\sfww$ in $G_2$. 
+The Hecke algebra $\mathcal H_2\coloneqq \mathbb C[B_2\backslash G_2/B_2]= \langle T_{\sfss_1}\cdots, T_{\sfss_{n-1}}, T_{\sftt_n}\rangle$. Here $T_{\sfww}$ is the characteristic function of $B_2wB_2$. The quadratic relation 
+\[
+\begin{split}
+    (T_{\sfss_i}+1)(T_{\sfss_i}-q)=&0\quad i=1,\cdots, n-1\\
+    (T_{\sftt_n}+1)(T_{\sftt_n}-1)=&0.
+\end{split}
+\]
+The Kazhan-lusztig basis $C_{\sfss_i}=q^{\frac{1}{2}}(1+T_{\sfss_i})$ and $C_{\sftt_n}=T_{\sftt_n}$. 
+
+
+We use the mixed model $\omega\cong \mathbb C[\Hom(Y,V)]\cong \mathbb C[V]$. The moment cone can be identified with 
+\[
+\cN=\{v\in V| v\, \mbox{is an isotropic vector in $V$} \}=\cN_0\cup \cN_1
+\]
+with $\cN_0=\{0\}$. We first study the $\overline{B_1}\times B_2$-orbits on $\cN_1$. Here $\overline{B_1}=T_1$. 
+\begin{enumerate}
+    \item For each $1\leq k\leq n$, let $\cN_1^k$ be the $\overline{B_1}\times B_2$-orbits of $v_k$. It is easy to check that $\cN_1^k=\cN\cap (X_k\backslash X_{k-1})$. The size of
+    \[
+    |\cN_1^k|=(q-1)q^{k-1}.
+    \]
+    \item  For each $1\leq k\leq n$, let $\cN_1^{-k}$ be the $\overline{B_1}\times B_2$-orbits of $v_{-k}$. It is easy to check that $\cN_1^{-k}=\cN\cap (X_{k-1}^\perp \backslash X_{k}^\perp)$.
+    The size of
+    \[
+    |\cN_1^{-k}|=(q-1)q^{2n-k-1}.
+    \]
+\end{enumerate}
+ 
+\begin{lemma}
+We have 
+    \[
+    \cN_1= \bigcup_{k=1}^{n}\left( \cN^k_{1} \cup \cN^{-k}_{1}\right).
+    \]
+\end{lemma}
+\begin{enumerate}
+\item The orbit closure: Define $\overline{\cN^k_{1}}$ be the closure of $\cN_{1,k}$. Then 
+\[
+\begin{split}
+\overline{\cN^k_{1}}=& \bigcup_{j=0}^k \cN^j_{1} \quad k=0,\cdots, n\\
+\overline{\cN^{-n}_{1}}=& \cN^{-n}_{1}\cup  \bigcup_{j=0}^{n-1} \cN^{j}_{1}  \\
+\overline{\cN^{-k}_{1}}=&  \bigcup_{j=k}^{n} \cN^{-j}_{1}  \cup \bigcup_{j=0}^{n} \cN_1^j \quad k=1,\cdots, n-1. 
+\end{split}
+\]
+Note that $\overline{\cN_{1,k}}=X_k$ for $k=1,\cdots, n$ is a vector space and $\overline{\cN^{-n}_{1}}=X_{n-1}\oplus \Span(v_{-n})$ is also a vector space. We denote $X_{n-1}\oplus \Span(v_{-n})=X_{-n}$.
+\item For each $S\subset \Hom(Y,V)$, we define $I_{S}$ be the characteristic function on $S$. We have a standard basis of $M$
+\[
+M= \{I_{\cN_0}, I_{\cN^1_{1}},\cdots, I_{\cN^n_{1}}, I_{\cN^{-n}_{1}}\cdots I_{\cN^{-1}_{1}}\}.
+\]
+
+The action 
+
+\[
+I_{\mathcal N_{1}^1} \xrightarrow[]{T_{s_1}}
+ I_{\mathcal N_{1}^2}\xrightarrow[]{T_{s_2}} \cdots  \xrightarrow[]{T_{s_{n-1}}} I_{\mathcal N_{n}^1}\xrightarrow[]{T_{t_n}} I_{\mathcal N_{1}^{-n}} \xrightarrow[]{T_{s_{n-1}}}I_{\mathcal N_{1}^{-{n-1}}}\xrightarrow[]{T_{s_{n-2}}}\cdots  \xrightarrow[]{T_{s_{1}}} I_{\mathcal N_{1}^{-1}} 
+\]
+\item The canonical basis of $M$
+\[
+M= \{\IC_{0},\IC_{1},\cdots, \IC_{n}, \IC_{-n}\cdots \IC_{-1}\}
+\]
+where 
+\begin{comment}
+\[
+\begin{split}
+ \IC_{0}&= I_{\cN_0}\\
+ \IC_{k}&=I_{\overline{\cN_1^{k}}}\quad k=1,\cdots, n,-n\\
+ \IC_{-k}&=I_{\overline{\cN_1^{-k}}}+q^{n-k}I_{\overline{\cN_1^{k-1}}}\quad k=1,\cdots, n-1.\\
+\end{split}
+\]
+\end{comment}
+\[
+\begin{split}
+ \IC_{0}&= I_{\cN_0}\\
+ \IC_{k}&=q^{-\frac{|k|}{2}}I_{\overline{\cN_1^{k}}}\quad k=1,\cdots, n,-n\\
+ \IC_{-k}&=q^{-\frac{2n-k}{2}}\left( I_{\overline{\cN_1^{-k}}}+q^{n-k}I_{\overline{\cN_1^{k-1}}}\right) \quad k=1,\cdots, n-1.\\
+\end{split}
+\]
+Here we denote $\cN_1^{0}=\cN_0$.
+\begin{remark}
+\begin{enumerate}
+    \item How to compute this from the trace of the IC sheaves. 
+    \item $\cN_1^{k-1}$ is the singular points of $\cN_1^{-k}$. 
+    \item Here we normalize the basis such that the $L^2$-norm of each basis is approximately the same. 
+    %The Haar measure on $V$ is choosen such that 
+ %   \[
+ %   \int_V dv =q^{\half{V}}.
+ %   \]
+\end{enumerate}
+
+\end{remark}
+
+%%%%%%%%%%%%%
+\begin{comment}
+\item The distinguished representative set $\sfD'_0$ and $\sfD'_1$:  \[
+\sfD'_0=\{1\}, \quad \sfD'_1=\{s_{(1,1)},\cdots, s_{(1,l')},s_{(1,-l')},\cdots, s_{(1,-1)} \},
+\]
+where $s_{(1,i)}$ is the elements shift $v'_1$ and $v'_{i}$ for $i=\pm 1,\cdots, \pm l'$. \zjl{check this for $i\leq 0$ cases}. We have 
+\[
+\cT_{s_{(1,i)}}I_{\cA_{1,1}}=I_{\cA_{1,i}}.
+\]
+\end{comment}
+%%%%%%%%%%%%%%%%%%
+\item The Hecke action formula, for $f\in M$
+\[
+T_{\sftt} f= \sum_{u\in u_{\sftt}} \omega(ut)f\quad \sftt\in \sfW_1
+\]
+Note that $\omega(t)$ acts by Frouier transform. 
+\[
+T_{\sfww} f= \sum_{u\in u_{\sfww}} \omega(uw)f \quad \sfww\in \sfW_n
+\]
+
+
+\item The action of $\cH_1$ on $M$. By computation, we have 
+\[
+\begin{split}
+T_{\sftt} \cdot \IC_0=&-C_0+ q^{\half} \IC_{-1},\quad T_{\sftt}\cdot  \IC_{-1}= q\IC_{-1}\\
+T_{\sftt}\cdot  \IC_1=&-C_1+  q^{\half} \IC_{-2},\quad  T_{\sftt}\cdot  \IC_{-2}= q \IC_{-2}\\
+\cdots \\
+T_{\sftt}\cdot \IC_{n-2}=&-C_0+ q^{\half} \IC_{-(n-1)}\quad  T_{\sftt}\cdot  \IC_{-(n-1)}= q \IC_{-(n-1)}.\\
+T_{\sftt}\cdot \IC_{n-1}=&-\IC_{n-1}+q^{\half}( \IC_n+ \IC_{-n})\quad \,\,\,\, T_{\sftt}\cdot \IC_{\pm n}= q\IC_{\pm n}
+\end{split}
+\]
+\item 
+The action of $\cH_2$ on $M$.
+\begin{enumerate}
+\item $T_{\sfss_k}\cdot \IC_0=q \IC_0$ for $k=1,\cdots, n-1$ and  $T_{\sftt_n}\cdot \IC_0=\IC_0$.
+    \item For $1\leq i\leq n-1$ and $1\leq j\leq n$, 
+We have 
+\[
+T_{\sfss_i}\cdot \IC_j= 
+\begin{cases}
+-\IC_i+ q^{\half} \left(\IC_{i+1}+\IC_{i-1}\right) \quad& \mbox{if $j=i$}\\
+%(q+1)C_{i+1}\quad &\mbox{if $j=i+1$}\\
+q \IC_j \quad &\mbox{otherwise}
+\end{cases}
+\]
+and 
+\[
+T_{\sfss_i}\cdot \IC_{-j}= 
+\begin{cases}
+-\IC_{-(i+1)}+ q^{\half}\left(\IC_{-i}+\IC_{-(i+2)}\right) \quad& \mbox{if $j=i+1$}\\
+%(q+1)C_{i+1}\quad &\mbox{if $j=i$}\\
+q \IC_{-j} \quad &\mbox{otherwise}
+\end{cases}
+\]
+Here we understand $\IC_{-(n+1)}$ is empty set. 
+\item The action of $T_{\sftt_n}$, For $j=1,\cdots, n$, we have 
+\[
+T_{\sftt_n}\cdot \IC_{i}=
+\begin{cases}
+\IC_i \quad &\mbox{if $i\neq n, -n$}\\
+\IC_{n}\quad & \mbox{if $i=\pm n$}\\
+%C_{-n}\quad & \mbox{if $i=-n$}.
+\end{cases}
+\]
+\end{enumerate}
+
+\item The $W$-graph: Draw it later  
+
+\begin{comment}
+\item Draw a picture of this action. (\zjl{change later}).
+\begin{equation}
+\begin{tikzpicture}[node distance=1, on grid, cir/.style={circle, minimum size=0.6cm, inner sep=0pt}]
+%\node[cir] (0) {0};
+\node[cir] (1) {1};
+\node[cir, right=of 1] (2) {2};
+\node[cir, right=of 2] (dt1) {$\cdots$};
+\node[cir, right=of dt1] (m) {m};
+\node[cir, right=of m] (m') {-m};
+\node[cir, right=of m'] (dt2) {$\cdots$};
+\node[cir, right=of dt2] (2') {-2};
+\node[cir, right=of 2'] (1') {-1};
+\draw [->] (1) to [out=290,in=250, looseness=1.3] (2);
+\draw [->] (2) to [out=290,in=250, looseness=1.3] (dt1);
+\draw [->] (dt1) to [out=290,in=250, looseness=1.3] (m);
+\draw [->] (m) to [out=110,in=70, looseness=0.8] (1);
+\draw [->] (1') to [out=250,in=290, looseness=1.3] (2');
+\draw [->] (2') to [out=250,in=290, looseness=1.3] (dt2);
+\draw [->] (dt2) to [out=250,in=290, looseness=1.3] (m');
+\draw [->] (m') to [out=70,in=110, looseness=0.8] (1');
+\end{tikzpicture}
+\end{equation}
+\end{comment} 
+
+\item The filtration we have: 
+\begin{itemize}
+    \item The bottom $\langle C_{-1}\rangle$, corresponds to $1\boxtimes 1$
+    \item The middle one $\langle C_{-1}, C_0\rangle$, quotient the bottom piece corresponds to $\mathrm{St} \boxtimes 1$;
+    \item The middle two $\langle C_{-1}, C_{-2},\cdots, C_{-n},C_n\rangle$, quotient the bottom piece corresponds to $1 \boxtimes D_n$
+    \item The top $\langle C_{-1}, C_{-2},\cdots, C_{-n},C_n, C_{n-1}, \cdots, C_1, C_0\rangle$.  Contains one more corresponds to $\mathrm{St} \boxtimes D_{n-1}$. 
+\end{itemize}
+
+\item Using the standard basis and deformation, we get 
+\[
+M_{q\mapsto 1}\cong \Ind_{W_1\times W_{n}}^{W_1\times W_{n}}(1\otimes 1)\oplus  \Ind_{\Delta(W_1)\times W_{n-1}}^{W_1\times W_{n}}(\epsilon_1\otimes 1)
+\]
+\begin{itemize}
+    \item The degree $0$ piece corresponds to $1\boxtimes 1$. 
+    \item The degree $1$ piece 
+    \[
+    \Ind_{\Delta(W_1)\times W_{n-1}}^{W_1\times W_{n}}(\epsilon_1\otimes 1)\cong \epsilon_1\boxtimes \Ind_{W_1\times W_{n-1}}^{W_n}(1\otimes 1)\oplus 1 \boxtimes \Ind_{W_1\times W_{n-1}}^{W_n}(\epsilon_1 \otimes 1).
+    \]
+It is easy to check that $\Ind_{W_1\times W_{n-1}}^{W_n}(\epsilon_1 \otimes 1)$ is irreducible. We denote it by $D_{n}$ (also for its deformation). We also have 
+\[
+ \Ind_{W_1\times W_{n-1}}^{W_n}(1\otimes 1)=1\oplus D_{n-1}. 
+\]
+\end{itemize}
+The degree $1$ piece corresponds to 
+\[
+\mathrm{St}\boxtimes 1 \oplus \mathrm{St}\boxtimes D_{n-1}+ 1\boxtimes D_{n}
+\]
+\begin{remark}
+Note that we take a different normalization than our paper. 
+\end{remark}
+
+\item The conormals of each $\overline{B_1}\times B_2$-orbit. We identify the cotangent bundle $T^*(\Hom(Y,V))$ with $\Hom(W,V)$ via the perfect paring
+\[
+\begin{split}
+\Hom(Y,V)\times \Hom(Y^\vee,V) &\longrightarrow F\\
+(T_1, T_2) & \mapsto \langle T_1(w_1), T_2(w_{-1})\rangle_V.
+\end{split}
+\]
+More explicitly, we write $T_1\in \Hom(Y,V)$ as $(x_1,\cdots,x_n, x_{-n},\cdots, x_{-1})\in F^n$ if $T_1(w_1)= \sum_{i} x_i v_{i}$. We write $T_2\in \Hom(X,V)$ as $(y_1,\cdots,y_n, y_{-n},\cdots, y_{-1})\in F^n$ if $T_2(w_{-1})= \sum_{i} y_i v_{i}$. Then 
+\begin{equation}\label{pairing}
+(T_1, T_2)= x_1y_{-1}+\cdots+ x_ny_{-n}+x_{-n}y_n+\cdots x_{-1}y_{1}.
+\end{equation}
+We compute the conormals of each orbit or it's closure 
+\begin{itemize}
+    \item The conormal of $\cN_0$ is $\Hom(Y^\vee, V)$, we denote by $\mathcal {CN}_0$;
+    \item For $i=1,\cdots,n$ and $-n$, the conormals of $\overline{\cN_1^i}=\Hom(Y,X_i)$ are $\Hom(Y,X_i)\oplus \Hom(Y^\vee, X_i^\perp)$, we denote by $\overline {\mathcal {CN}}_i$; 
+    \item The equation of $\cN_1^{-1}$ is given by 
+\[
+\begin{cases}
+x_1x_{-1}+\cdots x_nx_{-n}=0\\
+x_{-1}\neq 0.
+\end{cases}
+\]
+By computing the gradient of the equation $f(x_1,\cdots, x_n, x_{-n},\cdots, x_{-1})=x_1x_{-1}+\cdots x_nx_{-n}$ and use the pairing \ref{pairing}, we know that the conormal consists of elements of the form 
+\begin{equation}\label{n1-1}
+T= 
+\begin{pmatrix}
+x_{1} & \lambda x_{1}\\
+\vdots & \vdots\\
+x_{n} & \lambda x_{n}\\
+x_{-n} & \lambda x_{-n} \\
+\vdots & \vdots \\
+x_{-1} & \lambda x_{-1}
+\end{pmatrix}
+\quad \lambda \in F.
+\end{equation}
+for $(x_1,\cdots x_n, x_{-n},\cdots, x_{-1})\in \cN_1^{-1}$. We denote the cornormals by $\mathcal CN_{-1}$.
+
+\item For $i=2,\cdots, n-1$, the equation of $\cN_1^{-i}$ is given by 
+\[
+\begin{cases}
+x_1x_{-1}+\cdots x_nx_{-n}=0\\
+x_{-1}=0\\
+\vdots\\
+x_{-(i-1)}=0\\
+x_{-i}\neq 0.
+\end{cases}
+\]
+The conormal consists of elements of the form 
+\begin{equation}\label{-i}
+T= 
+\begin{pmatrix}
+x_{1} & \lambda_1 \\
+x_2 & \lambda_2 x_2\\
+\vdots & \vdots\\
+x_{n} & \lambda_2 x_{n}\\
+x_{-n} & \lambda_2 x_{-n} \\
+\vdots & \vdots \\
+x_{-i} & \lambda_2 x_{-i}\\
+0 & 0\\
+\vdots & \vdots \\
+0 & 0
+\end{pmatrix}
+\quad \lambda_1, \lambda_2 \in F,
+\end{equation}
+where $(x_1,\cdots, x_n, x_{-n},\cdots, x_{-(i+1)},x_{-i},0,\cdots,0)\in \cN_1^{-i}$. We denote the cornormals by $\mathcal CN_{-i}$.
+\end{itemize}
+
+ 
+
+\item The moment map:  
+For $T\in \Hom(W,V)$, we define the adjoint $T^*\in \Hom(V,W)$ such that
+\[
+\langle T w, v\rangle_V =\langle w, T^* v\rangle _W \quad \mbox{for all $w\in W, v\in V$}.
+\]
+More explicitly, under the basis $W=\langle w_1, w_{-1}\rangle$ and $V=\langle v_1,\cdots, v_{n},v_{-n},\cdots, v_{-1}\rangle$, we can write
+\begin{equation*}
+T= 
+\begin{pmatrix}
+x_{1} & y_{1}\\
+\vdots & \vdots\\
+x_{n} & y_{n}\\
+x_{-n} & y_{-n} \\
+\vdots & \vdots \\
+x_{-1} & y_{-1}.
+\end{pmatrix}
+\end{equation*}
+Then 
+\begin{equation*}
+T^*= 
+\begin{pmatrix}
+-y_{-1} &\cdots & -y_{-n}& -y_{n}&\cdots & -y_{1}\\
+x_{-1}&\cdots & x_{-n}& x_{n}&\cdots & x_{1}.
+\end{pmatrix}
+\end{equation*}
+The moment map 
+\[
+\begin{split}
+\mu_1: \Hom(W,V) &\longrightarrow \mathfrak g_1 \\
+   T &\mapsto  T^* T
+\end{split}
+\]
+and 
+\[
+\begin{split}
+\mu_1: \Hom(W,V) &\longrightarrow \mathfrak g_2 \\
+   T &\mapsto   TT^*.
+\end{split}
+\]
+
+\item The moment map of conormals: 
+\begin{itemize}
+    \item The moment map of $\mathcal {CN}_0$: $\mathcal {CN}_0$ consists of matrix of the form 
+    \[
+    T=
+\begin{pmatrix}
+0 & y_{1}\\
+\vdots & \vdots\\
+0 & y_{n}\\
+0 & y_{-n} \\
+\vdots & \vdots \\
+0 & y_{-1}.
+\end{pmatrix}
+\]
+We have 
+\[
+\mu_1(T)=
+T^*T= 
+\begin{pmatrix}
+0 & -2\sum_{i=1}^n y_i y_{-i}\\
+0 & 0
+\end{pmatrix},
+\mu_2(T)=TT^*=0.
+\]
+The $G_1\times G_2$-adjoint orbit of $(\mu_1, \mu_2)(\mathcal {CN}_0)$ equals to 
+\[
+(\overline{\mathcal O}_{reg}, 0), 
+\]
+\item The moment map of $\mathcal {CN}_i$ for $i=1,\cdots, n-1$. $\mathcal {CN}_i$ consists of matrix of the form 
+\[
+    T=
+\begin{pmatrix}
+x_1 & y_{1}\\
+\vdots & \vdots\\
+x_i& y_{i}\\
+0 & y_{i+1}\\
+\vdots & \vdots\\
+0 & y_{-(i+1)} \\
+0 &0\\
+\vdots & \vdots \\
+0 & 0.
+\end{pmatrix}
+\]
+Then 
+\[
+T^*= 
+\begin{pmatrix}
+0 &\cdots &0 & -y_{-(i+1)}& \cdots & -y_{i+1}& -y_i &\cdots & -y_{1}\\
+0 &\cdots &0 & 0          &\cdots  &  0    & x_i  & \cdots & x_1
+\end{pmatrix}
+\]
+We have 
+\[
+\mu_1(T)=
+T^*T= 
+\begin{pmatrix}
+0 & -2\sum_{i={i+1}}^n y_i y_{-i}\\
+0 & 0
+\end{pmatrix},
+\mu_2(T)=TT^*\neq 0.
+\]
+We omit the matrix of $TT^*$, just note that it lies in $\mathfrak n_2$ and it's rank is less or equal to two.The $G_1\times G_2$-adjoint orbit of $(\mu_1, \mu_2)(\mathcal {CN}_i)$ equals to 
+\[
+(\overline{\mathcal O}_{reg}, \overline{\mathcal O}_{min}).
+\]
+Here $\mathcal O_{min}$ is the mininal nilpotent orbit of $\mathfrak g_2$. 
+\item The moment map of $\mathcal {CN}_n$ and $\mathcal {CN}_{-n}$. They are similar and we consider $\mathcal {CN}_n$. It consists of matrix of the form
+\[
+    T=
+\begin{pmatrix}
+x_1 & y_{1}\\
+\vdots & \vdots\\
+x_n& y_{n}\\
+0 & 0\\
+\vdots & \vdots\\
+0 & 0.
+\end{pmatrix}
+\]
+Then 
+\[
+T^*= 
+\begin{pmatrix}
+0 &\cdots &0         & -y_{n}& \cdots & -y_{1}\\
+0 &\cdots &0         &x_n    & \cdots & x_1.
+\end{pmatrix}
+\]
+We have 
+\[
+T^*T= 0, T^*T=
+\begin{pmatrix}
+0  & A_{n\times n}\\
+0& 0
+\end{pmatrix}
+\]
+where $A_{n\times n}$ is a skew symmetric matrix (with respect to anti-diagonal) of rank less or equal to 2. The $G_1\times G_2$-adjoint orbit of $(\mu_1, \mu_2)(\mathcal {CN}_{\pm n})$ equals to 
+\[
+(0, \overline{\mathcal O}_{min}).
+\]
+\item The moment map of $\mathcal {CN}_{-i}$ for $i=1,\cdots, n-1$.  
+By \ref{-i}, we have 
+\[
+T^*T=0 , TT^*\neq  0 \quad \mbox{for all $T\in \mathcal {CN}_{-1}$}.
+\]
+We omit the matrix of $TT^*$, just note that it lies in $\mathfrak n_2$ and it's rank is less or equal to two. The $G_1\times G_2$-adjoint orbit of $(\mu_1, \mu_2)(\mathcal {CN}_{-i})$ equals to 
+\[
+(0, \overline{\mathcal O}_{min}).
+\]
+To summary 
+\[
+(\mu_1, \mu_2)(\mathcal {CN}_{-1}) =(0, 0).
+\]
+\item The moment map of $\mathcal {CN}_{-1}$. By \ref{n1-1}, we have 
+\[
+T^*T=0 , TT^*=0 \quad \mbox{for all $T\in \mathcal {CN}_{-1}$}.
+\]
+The $G_1\times G_2$-adjoint orbit of $(\mu_1, \mu_2)(\mathcal {CN}_{-1})$ equals to 
+\[
+(0, 0).
+\]
+\end{itemize}
+
+\item The picture 
+\begin{center}
+ \includegraphics[width=\textwidth]{Picture for correspondence.jpeg}
+\end{center}
+
+\end{enumerate}
+
+
+
+ 
+
+\subsection{Exampe for $\Sp_4\times O_4$}
+
+The standard basis 
+\begin{itemize}
+    \item $k=0, D_0=\{1\}, D_1=\{1\}, S_0=\{1\}$;
+    \item $k=1$, $D_1=\{1, s_1\}$, $D_1'=\{1, s'_1, t'_2s'_1, s'_1t'_2s'_1\}$, $S_1=\{1\}$.  
+    \item $k=2$, $D_2=\{ 1\}, D_2'=\{1,t_2',s_1't_2',t_2's_1't_2' \}, S_2=\{1,s_1\}$
+\end{itemize}
+
+The corresponding representative elements in each orbit
+\begin{enumerate}
+    \item $k=0$: 
+    \begin{itemize}
+        \item  $\mathcal N_{(1,1,1)}^0$: $f_1\mapsto 0, f_2\mapsto 0$;
+    \end{itemize}
+    \item $k=1$:
+    \begin{itemize}
+    \item $\mathcal N_{(1,1,1)}^1$: $f_1\mapsto 0, f_2\mapsto e_1$;
+    \item $\mathcal N_{(1,s_1',1)}^1$: $f_1\mapsto 0, f_2\mapsto e_2$;
+    \item $\mathcal N_{(1,t_2's_1',1)}^1$: $f_1\mapsto 0, f_2\mapsto e_{-2}$;
+    \item $\mathcal N_{(1,s_1't_2's_1',1)}^1$: $f_1\mapsto 0, f_2\mapsto e_{-1}$;
+    \item $\mathcal N_{(s_1,1,1)}^1$: $f_1\mapsto e_1, f_2\mapsto 0$;
+    \item $\mathcal N_{(s_1,s_1',1)}^1$: $f_1\mapsto e_2, f_2\mapsto 0$;
+    \item $\mathcal N_{(s_1,t_2's_1',1)}^1$: $f_1\mapsto e_{-2}, f_2\mapsto 0$;
+    \item $\mathcal N_{(s_1,s_1't_2's_1',1)}^1$: $f_1\mapsto e_{-1}, f_2\mapsto 0$;
+     \item $\mathcal N_{(s_1,s_1't_2's_1',1)}^1$: $f_1\mapsto e_{-1}, f_2\mapsto 0$.
+    \end{itemize}
+    \item $k=2$:
+    \begin{itemize}
+    \item $\mathcal N_{(1,1,1)}^2$: $f_1\mapsto e_1, f_2\mapsto e_2$;
+    \item $\mathcal N_{(1,t_2',1)}^1$: $f_1\mapsto e_1, f_2\mapsto e_{-2}$;
+    \item $\mathcal N_{(1,s_1't_2',1)}^1$: $f_1\mapsto e_2, f_2\mapsto e_{-1}$;
+    \item $\mathcal N_{(1,t_2's_1's_1',1)}^1$: $f_1\mapsto e_{-2}, f_2\mapsto e_{-1}$;
+    \item $\mathcal N_{(1,1,s_1)}^2$: $f_1\mapsto e_2, f_2\mapsto e_1$;
+    \item $\mathcal N_{(1,t_2',s_1)}^1$: $f_1\mapsto e_{-2}, f_2\mapsto e_1$;
+    \item $\mathcal N_{(1,s_1't_2',s_1)}^1$: $f_1\mapsto e_{-1}, f_2\mapsto e_2$;
+    \item $\mathcal N_{(1,t_2's_1't_2',s_1)}^1$: $f_1\mapsto e_{-1}, f_2\mapsto e_{-2}$;
+    \end{itemize}
+\end{enumerate}
+
+The orbit closure: to be write
+
+
+The standard basis $I_{\mathcal N^k_{d,d,x}}$. The action of $T_{s_1'},T_{t_2'}$ and $T_{s_1}$ under these basis.
+\begin{enumerate}
+    \item For $k=0$: $I_{\mathcal N_{(1,1,1)}^0} $ is the eigenfunction for $T_{s_1'},T_{t_2'}$ and $T_{s_1}$;
+    \item For $k=1$:
+\[
+\begin{tikzcd}
+I_{\mathcal N_{(1,1,1)}^1} \arrow{r}{T_{s'_1}} \arrow{d}{T_{s_1}}
+&I_{\mathcal N_{(1,s_1',1)}^1} \arrow{r}{T_{t'_2}} \arrow{d}{T_{s_1}} & I_{\mathcal N_{(1,t_2's_1',1)}^1} \arrow{r}{T_{s'_1}} \arrow{d}{T_{s_1}}& I_{\mathcal N_{(1,s_1't_2's_1',1)}^1} \arrow{d}{T_{s_1}}\\
+I_{\mathcal N_{(s_1,1,1)}^1} \arrow{r}{T_{s'_1}} &I_{\mathcal N_{(s_1,s_1',1)}^1} \arrow{r}{T_{t'_2}} & I_{\mathcal N_{(s_1,t_2's_1',1)}^1}\arrow{r}{T_{s_1'}}&I_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}
+\end{tikzcd}
+\]
+\item For $k=2$:
+\[
+\begin{tikzcd}
+I_{\mathcal N_{(1,1,1)}^2} \arrow{r}{T_{t'_2}} \arrow{d}{T_{s_1}}
+&I_{\mathcal N_{(1,t_2',1)}^2} \arrow{r}{T_{s'_1}} \arrow{d}{T_{s_1}} & I_{\mathcal N_{(1,s_1't_2',1)}^2} \arrow{r}{T_{t'_2}} \arrow{d}{T_{s_1}}& I_{\mathcal N_{(1,t_2's_1's_1',1)}^2} \arrow{d}{T_{s_1}}\\
+I_{\mathcal N_{(1,1,s_1)}^2} \arrow{r}{T_{t'_2}} &I_{\mathcal N_{(1,t_2',s_1)}^2} \arrow{r}{T_{s'_1}} & I_{\mathcal N_{(1,t_2's_1',s_1)}^2}\arrow{r}{T_{t_2'}}&I_{\mathcal N_{(1,s_1't_2's_1',s_1)}^2}
+\end{tikzcd}
+\]
+\end{enumerate}
+The action of $T_{t_2}$: Fourier transform. See formular before. 
+
+The IC basis (Compute using resolution of singularity)
+\begin{enumerate}
+    \item For $k=0$; $IC_{\mathcal N_{(1,1,1)}^0}= I_{\mathcal N_{(1,1,1)}^0}$;
+    \item For $k=1$; 
+   \begin{itemize}
+    \item $\IC_{\mathcal N_{(1,1,1)}^1}=q^{-\half}I_{\overline{\mathcal N_{(1,1,1)}^1}} $; 
+    \item $\IC_{\mathcal N_{(1,s_1',1)}^1}=q^{-1}I_{\overline{\mathcal N_{(1,s_1',1)}^1}} $;
+    \item $\IC_{\mathcal N_{(1,t_2's_1',1)}^1}=q^{-1}I_{\overline{N_{(1,t_2's_1',1)}^1}} $;
+    \item $\IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1}=q^{-\frac{3}{2}} 
+    \left(I_{\overline{N_{(1,s_1't_2's_1',1)}^1}} +q  I_{\mathcal N_{(1,1,1)}^0}\right) $;
+    \item $\IC_{\mathcal N_{(s_1,1,1)}^1}=q^{-1}I_{\overline{\mathcal N_{(s_1,1,1)}^1}} $; 
+    \item $\IC_{\mathcal N_{(s_1,s_1',1)}^1}=q^{-\frac{3}{2}}\left( I_{\overline{\mathcal N_{(1,s_1',1)}^1}} + q I_{\mathcal N_{(1,1,1)}^0}\right)$;
+    \item $\IC_{\mathcal N_{(s_1,t_2's_1',1)}^1}=q^{-\frac{3}{2}}\left( I_{\overline{N_{(1,t_2's_1',1)}^1}}+ q I_{\mathcal N_{(1,1,1)}^0}\right) $;
+    \item $\IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}=q^{-2} 
+    \left(I_{\overline{N_{(s_1,s_1't_2's_1',1)}^1}} +2q  I_{\mathcal N_{(1,1,1)}^0}\right) $;
+    \end{itemize}
+    \item For $k=2$;
+      \begin{itemize}
+    \item $\IC_{\mathcal N_{(1,1,1)}^2}=q^{-\frac{3}{2}}I_{\overline{\mathcal N_{(1,1,1)}^1}} $; 
+    \item $\IC_{\mathcal N_{(1,t_2',1)}^2}=q^{-\frac{3}{2}} I_{\overline{\mathcal N_{(1,t_2',1)}^2}} $;
+    \item $\IC_{\mathcal N_{(1,s_1't_2',1)}^2}=q^{-2}I_{\overline{N_{(1,s_1't_2',1)}^2}} $;
+    \item $\IC_{\mathcal N_{(1,t_2's_1't_2',1)}^1}=q^{-2} 
+   I_{\overline{N_{(1,t_2's_1't_2',1)}^1}}  $;
+    \item $\IC_{\mathcal N_{(1,1,s_1)}^2}=q^{-2}I_{\overline{\mathcal N_{(1,1,s_1)}^2}} $; 
+    \item $\IC_{\mathcal N_{(1,t_2',s_1)}^2}=q^{-2} I_{\overline{\mathcal N_{(1,t_2',s_1)}^2}}$;
+    \item $\IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}=q^{-\frac{5}{2}}\left( I_{\overline{N_{(1,s_1't_2',s_1)}^1}}+ q I_{\mathcal N_{(1,1,1)}^0}\right) $;
+    \item $\IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^2}=q^{-\frac{5}{2}} 
+    \left(I_{\overline{N_{(1,t_2's_1't_2',s_1)}^1}} +q  I_{\mathcal N_{(1,1,1)}^0}\right) $;
+    \end{itemize}
+\end{enumerate}
+
+
+The action of $T_{s_1'},T_{t_2'}$ and $T_{s_1}$ under these basis
+\begin{enumerate}
+    \item Action of $T_{s_1'}$: 
+\[
+\begin{cases}
+T_{s_1'} \IC_{\mathcal N_{(1,1,1)}^0}=& q  \IC_{\mathcal N_{(1,1,1)}^0}\\
+T_{s_1'} \IC_{\mathcal N_{(1,1,1)}^1}=&-\IC_{\mathcal N_{(1,1,1)}^1}+ q^{\half}\left(\IC_{\mathcal N_{(1,s_1',1)}^1}+  \IC_{\mathcal N_{(1,1,1)}^0} \right)\\
+T_{s_1'} \IC_{\mathcal N_{(1,s_1',1)}^1}=&q \IC_{\mathcal N_{(1,s_1',1)}^1}\\
+T_{s_1'} \IC_{\mathcal N_{(1,t_2's_1',1)}^1}=&-\IC_{\mathcal N_{(1,t_2's_1',1)}^1}+ q^{\half}\left(\IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1} \right)\\
+T_{s_1'} \IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1}=&q\IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1}\\
+T_{s_1'} \IC_{\mathcal N_{(s_1,1,1)}^1}=&-\IC_{\mathcal N_{(s_1,1,1)}^1}+ q^{\half}\left(\IC_{\mathcal N_{(s_1,s_1',1)}^1} \right)\\
+T_{s_1'} \IC_{\mathcal N_{(s_1,s_1',1)}^1}=&q\IC_{\mathcal N_{(s_1,s_1',1)}^1}\\
+T_{s_1'} \IC_{\mathcal N_{(s_1,t_2's_1',1)}^1}=&-\IC_{\mathcal N_{(s_1,t_2's_1',1)}^1}+ q^{\half}\left(\IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}+ \IC_{\mathcal N_{1,1,1}^0} \right)\\
+T_{s_1'} \IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}=&q\IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}\\
+T_{s_1'} \IC_{\mathcal N_{(1,1,1)}^2}=&-\IC_{\mathcal N_{(1,1,1)}^2}+ q^{\half}\left(\IC_{\mathcal N_{(1,1,s_1)}^2}+  \IC_{\mathcal N_{(1,s_1',1)}^1} \right)\\
+T_{s_1'} \IC_{\mathcal N_{(1,t_2',1)}^2}=&-\IC_{\mathcal N_{(1,t_2',1)}^2}+ q^{\half}\left(\IC_{\mathcal N_{(1,s_1't_2',1)}^2}+  q^{-1} \IC_{\mathcal N_{(1,1,1)}^0} \right)\\
+T_{s_1'} \IC_{\mathcal N_{(1,s_1't_2',1)}^2}=&q \IC_{\mathcal N_{(1,s_1't_2',1)}^1}\\
+T_{s_1'} \IC_{\mathcal N_{(1,t_2's_1't_2',1)}^2}=&-\IC_{\mathcal N_{(1,t_2's_1't_2',1)}^2}+ q^{\half} \left(\IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^2}+ \IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1}-(q^{-\half}+q^{-\frac{3}{2}})\IC_{\mathcal N_{1,1,1}^0}\right) \\
+T_{s_1'} \IC_{\mathcal N_{(1,1,s_1)}^2}=&q \IC_{\mathcal N_{(1,1,s_1)}^2}\\
+T_{s_1'} \IC_{\mathcal N_{(1,t_2',s_1)}^2}=&- \IC_{\mathcal N_{(1,t_2',s_1)}^2}+ q^\half \IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}\\
+T_{s_1'} \IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}=&q \IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}\\
+T_{s_1'} \IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^2}=&q\IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^2}\\
+\end{cases}
+\]
+    \item  Action of $T_{t_2'}$: 
+\[
+\begin{cases}
+T_{t_2'} \IC_{\mathcal N_{(1,1,1)}^0}=&   \IC_{\mathcal N_{(1,1,1)}^0}\\
+T_{t_2'} \IC_{\mathcal N_{(1,1,1)}^1}=&  \IC_{\mathcal N_{(1,1,1)}^1} \\
+T_{t_2'} \IC_{\mathcal N_{(1,s_1',1)}^1}=& \IC_{\mathcal N_{(1,t_2's_1',1)}^1}\\
+T_{t_2'} \IC_{\mathcal N_{(1,t_2's_1',1)}^1}=&\IC_{\mathcal N_{(1,s_1',1)}^1}\\
+T_{t_2'} \IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1}=&\IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1}\\
+T_{t_2'} \IC_{\mathcal N_{(s_1,1,1)}^1}=&\IC_{\mathcal N_{(s_1,t_2',1)}^1}\\
+T_{t_2'} \IC_{\mathcal N_{(s_1,s_1',1)}^1}=&\IC_{\mathcal N_{(s_1,t_2's_1',1)}^1}\\
+T_{t_2'} \IC_{\mathcal N_{(s_1,t_2's_1',1)}^1}=&\IC_{\mathcal N_{(s_1,s_1',1)}^1}\\
+T_{t_2'} \IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}=&\IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}\\
+T_{t_2'} \IC_{\mathcal N_{(1,1,1)}^2}=&\IC_{\mathcal N_{(1,t_2',1)}^2}\\
+T_{t_2'} \IC_{\mathcal N_{(1,t_2',1)}^2}=&\IC_{\mathcal N_{(1,1,1)}^2}\\
+T_{t_2'} \IC_{\mathcal N_{(1,s_1't_2',1)}^2}=& \IC_{\mathcal N_{(1,t_2' s_1't_2',1)}^1}\\
+T_{t_2'} \IC_{\mathcal N_{(1,t_2's_1't_2',1)}^2}=&\IC_{\mathcal N_{(1,s_1't_2',1)}^2} \\
+T_{t_2'} \IC_{\mathcal N_{(1,1,s_1)}^2}=&\IC_{\mathcal N_{(1,t_2',s_1)}^2}\\
+T_{t_2'} \IC_{\mathcal N_{(1,t_2',s_1)}^2}=& \IC_{\mathcal N_{(1,1,s_1)}^2}\\
+T_{t_2'} \IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^1}=&\IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}\\
+\end{cases}
+\]
+\item  Action of $T_{s_1}$: 
+\[
+\begin{cases}
+T_{s_1} \IC_{\mathcal N_{(1,1,1)}^0}=& q  \IC_{\mathcal N_{(1,1,1)}^0}\\
+T_{s_1} \IC_{\mathcal N_{(1,1,1)}^1}=&-\IC_{\mathcal N_{(1,1,1)}^1}+ q^{\half}\left(\IC_{\mathcal N_{(s_1,1,1)}^1}+  \IC_{\mathcal N_{(1,1,1)}^0} \right)\\
+T_{s_1} \IC_{\mathcal N_{(1,s_1',1)}^1}=&-\IC_{\mathcal N_{(1,s_1',1)}^1}+ q^\half \IC_{\mathcal N_{(s_1,s_1',1)}^1}\\
+T_{s_1} \IC_{\mathcal N_{(1,t_2's_1',1)}^1}=&-\IC_{\mathcal N_{(1,t_2's_1',1)}^1}+ q^{\half}\left(\IC_{\mathcal N_{(s_1,t_2's_1',1)}^1} \right)\\
+T_{s_1} \IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1}=&-\IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1}+ q^\half \left( \IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}+ \IC_{\mathcal N_{(1,1,1)}^0}  
+\right)\\
+T_{s_1} \IC_{\mathcal N_{(s_1,1,1)}^1}=&q  \IC_{\mathcal N_{(s_1,1,1)}^1}\\
+T_{s_1} \IC_{\mathcal N_{(s_1,s_1',1)}^1}=&q\IC_{\mathcal N_{(s_1,s_1',1)}^1}\\
+T_{s_1} \IC_{\mathcal N_{(s_1,t_2's_1',1)}^1}=&q \IC_{\mathcal N_{(s_1,t_2's_1',1)}^1}\\
+T_{s_1} \IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}=&q\IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}\\
+T_{s_1} \IC_{\mathcal N_{(1,1,1)}^2}=&-\IC_{\mathcal N_{(1,1,1)}^2}+ q^{\half}\left(\IC_{\mathcal N_{(1,1,s_1)}^2}+  \IC_{\mathcal N_{(s_1,1,1)}^1} \right)\\
+T_{s_1} \IC_{\mathcal N_{(1,t_2',1)}^2}=&-\IC_{\mathcal N_{(1,t_2',1)}^2}+ q^{\half}\left(\IC_{\mathcal N_{(1,t_2',s_1)}^2}+  \IC_{\mathcal N_{(s_1,1,1)}^0} \right)\\
+T_{s_1} \IC_{\mathcal N_{(1,s_1't_2',1)}^2}=&-\IC_{\mathcal N_{(1,s_1't_2',1)}^2}+ q^{\half} \left(\IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}+ \IC_{\mathcal N_{(s_1,s_1',1)}^1}- (q^{-\half}+q^{-\frac{3}{2}})\IC_{\mathcal N_{(1,1,1)}^0}  \right) \\
+T_{s_1} \IC_{\mathcal N_{(1,t_2's_1't_2',1)}^2}=&-\IC_{\mathcal N_{(1,t_2's_1't_2',1)}^2}+ q^{\half}  \left(\IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^2}+ \IC_{\mathcal N_{(s_1,t_2's_1',1)}^1} - (q^{-\half}+q^{-\frac{3}{2}})\IC_{\mathcal N_{(1,1,1)}^0} \right) \\
+T_{s_1} \IC_{\mathcal N_{(1,1,s_1)}^2}=&q \IC_{\mathcal N_{(1,1,s_1)}^2}\\
+T_{s_1} \IC_{\mathcal N_{(1,t_2',s_1)}^2}=&q \IC_{\mathcal N_{(1,t_2',s_1)}^2}\\
+T_{s_1} \IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}=&q \IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}\\
+T_{s_1} \IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^2}=&q\IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^2}\\
+\end{cases}
+\]
+\item  Action of $T_{t_2}$ (Fourier tansform along $\Hom(\langle f_2\rangle,V_2)$, then a truncation by unipotent) : 
+\[
+\begin{cases}
+T_{t_2} \IC_{\mathcal N_{(1,1,1)}^0}=& - \IC_{\mathcal N_{(1,1,1)}^0}+q^{\half}\IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1} \\
+T_{t_2} \IC_{\mathcal N_{(1,1,1)}^1}=&-\IC_{\mathcal N_{(1,1,1)}^1}+ q^{\half}\left(\IC_{\mathcal N_{(1,s_1',1)}^1}+  \IC_{\mathcal N_{(1,t_2's_1',1)}^1} \right)\\
+T_{t_2} \IC_{\mathcal N_{(1,s_1',1)}^1}=&q\IC_{\mathcal N_{(1,s_1',1)}^1}\\
+T_{t_2} \IC_{\mathcal N_{(1,t_2's_1',1)}^1}=&q\IC_{\mathcal N_{(1,t_2's_1',1)}^1}\\
+T_{t_2} \IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1}=&q\IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1}\\
+T_{t_2} \IC_{\mathcal N_{(s_1,1,1)}^1}=&-  \IC_{\mathcal N_{(s_1,1,1)}^1}+q^{\half} \left(  \IC_{\mathcal N_{(1,1,1)}^2}+ \IC_{\mathcal N_{(1,t_2',1)}^2}\right) \\
+T_{t_2} \IC_{\mathcal N_{(s_1,s_1',1)}^1}=&-\IC_{\mathcal N_{(s_1,s_1',1)}^1}+q^\half \left(\IC_{\mathcal N_{(1,1,s_1)}^2}+ \IC_{\mathcal N_{(1,s_1't_2',1)}^2}+\IC_{\mathcal N_{(1,s_1',1)}^1}+q^{-1} \IC_{\mathcal N_{(1,1,1)}^0}  \right) \\
+T_{t_2} \IC_{\mathcal N_{(s_1,t_2's_1',1)}^1}=&-\IC_{\mathcal N_{(s_1,t_2's_1',1)}^1}+q^\half \left(\IC_{\mathcal N_{(1,t_2',s_1)}^2}+ \IC_{\mathcal N_{(1,t_2's_1't_2',1)}^2}+\IC_{\mathcal N_{(1,t_2's_1',1)}^1}+q^{-1} \IC_{\mathcal N_{(1,1,1)}^0}  \right) \\
+T_{t_2} \IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}=&-\IC_{\mathcal N_{(s_1,s_1't_2's_1',1)}^1}+q^\half \left(\IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}+ \IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^2}+\IC_{\mathcal N_{(1,s_1't_2's_1',1)}^1} \right) \\
+T_{t_2} \IC_{\mathcal N_{(1,1,1)}^2}=&q\IC_{\mathcal N_{(1,1,1)}^2}\\
+T_{t_2} \IC_{\mathcal N_{(1,t_2',1)}^2}=&q\IC_{\mathcal N_{(1,t_2',1)}^2}\\
+T_{t_2} \IC_{\mathcal N_{(1,s_1't_2',1)}^2}=&q\IC_{\mathcal N_{(1,s_1't_2',1)}^2}\\
+T_{t_2} \IC_{\mathcal N_{(1,t_2's_1't_2',1)}^2}=&q\IC_{\mathcal N_{(1,t_2's_1't_2',1)}^2} \\
+T_{t_2} \IC_{\mathcal N_{(1,1,s_1)}^2}=&q \IC_{\mathcal N_{(1,1,s_1)}^2}\\
+T_{t_2} \IC_{\mathcal N_{(1,t_2',s_1)}^2}=&q \IC_{\mathcal N_{(1,t_2',s_1)}^2}\\
+T_{t_2} \IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}=&q \IC_{\mathcal N_{(1,s_1't_2',s_1)}^2}\\
+T_{t_2} \IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^2}=&q\IC_{\mathcal N_{(1,t_2's_1't_2',s_1)}^2}\\
+\end{cases}
+\]
+\end{enumerate}
+
+
+The $W$-graph: 
+\begin{center}
+    \includegraphics[width=\textwidth]{W graph .jpg}
+\end{center}
+
+The Cells 
+\begin{center}
+    \includegraphics[width=\textwidth]{Cells .jpg}
+\end{center}
+
+The $G_1\times G_2$-orbits in $\mathcal N_W\subset \Hom(V_1,V_2)$: 
+\begin{center}
+    \includegraphics[width=\textwidth]{Moment map.jpg}
+\end{center}
+The co-normal and singular support computations for each orbits: 
+
+
+The representations appears: Using the deformation filtrations: 
+\[
+\bigoplus_{k=0}^2 \Ind_{W_{2-k}\times \Delta W_k \times W_{2-k}}^{W_2\times W_2}(1\otimes \epsilon\otimes 1) 
+\]
+\begin{itemize}
+    \item The degree $0$ piece corresponds to $1\boxtimes 1$. 
+    \item The degree $1$ piece 
+    \[
+    \begin{split}
+    \Ind_{W_1\times \Delta(W_1)\times W_{1}}^{W_2\times W_{2}}(1\otimes \epsilon_1\otimes 1)& \cong (\Ind_{W_1\times W_{1}}^{W_2}(1\otimes 1)\boxtimes (\Ind_{W_1\times W_{1}}^{W_2}(\epsilon\otimes 1))\\ & \oplus  (\Ind_{W_1\times W_{1}}^{W_2}(1\otimes \epsilon)\boxtimes (\Ind_{W_1\times W_{1}}^{W_2}(1\otimes 1))\\
+    & \cong (1\oplus C_1)\boxtimes D_2 \oplus D_2 \boxtimes (1\oplus C_1)
+    \end{split}
+    \]
+It is easy to check that $\Ind_{W_1\times W_{1}}^{W_2}(\epsilon_1 \otimes 1)$ is irreducible. We denote it by $D_{2}$ (also for its deformation). We also have 
+\[
+ \Ind_{W_1\times W_{1}}^{W_2}(1\otimes 1)=1\oplus C_{1}. 
+\]
+This piece contains $4$-irreducible representations of $W_2\times W_2$. 
+\item The degree $2$ pieces 
+\[
+\Ind_{\Delta W_2 }^{W_2\times W_2}(\epsilon) \cong \bigoplus_{\pi\in \Irr(W_2)} \pi \boxtimes (\pi\otimes \epsilon)
+\]
+It contains $6$-irreducible representations of $W_2\times W_2$
+\end{itemize}
+\subsection{How does trivial representation appears}
+It follows by our computation that $1\boxtimes 1$ appears in the Weil representation $\omega$ for the dual pair $\Sp(V_1)\times \mathrm O(V_2)$. Let $\dim V_1=2n$ and $\dim V_2=2m$. 
+
+Assume $n\leq m$. Take $V_1=L_1\oplus L_1^\vee$ and use the Schrodinger model 
+\[
+\omega=\mathbb C[\Hom(L_1,V_2)].
+\]
+Let $\mathcal N$ be the nilcone in $\Hom(L_1,V_2)$. 
+
+\begin{thm}
+  $1\boxtimes 1$ is generated by $\IC_{\mathcal N}$. 
+\end{thm}
+Our goal is to proof this theorem and also compute $\IC_{\mathcal N}$. 
+
+\subsubsection{Compute $\IC_{\mathcal N}$ by resolution of singularity }
+A resolution of $\mathcal N$ following Yun's idea. 
+
+Let $\Omega(n,V_2)$ be the set of $n$-dimensional isotropic subspace of $V_2$. 
+
+Define 
+\[
+E=\{(T, L)|T\in \Hom(L_1,V_2), L\in \Omega(n,V_2), T(L_1)\in L\}.
+\]
+$E$ is a vector bundle over $\Omega(n,V_2)$ with fibre of dimension $n^2$. We have
+\[
+\dim E= \dim \Omega(n,V_2)+ n^2= (2m-2n)n+ \half n(n-1)+ n^2
+\]
+
+The map 
+\[
+\begin{split}
+  \psi: E & \longrightarrow \mathcal N \\
+  (T,L) & \mapsto T    
+\end{split}
+\]
+is a resolution of singularity for $\mathcal N$. We compute the fibre
+\begin{equation}\label{Fibre}
+\psi^{-1}(T)= \begin{cases}
+  * \quad & \mbox{if $\rank T=n$}\\
+  \cdots \\
+  \Omega(n-k, \Im(T)^\perp/\Im(T)) & \mbox{if $\rank T=k$}\\
+  \cdots \\
+  \Omega(n,V_2) & \mbox{if $\rank T=0$}.
+\end{cases} 
+\end{equation}
+The stratification on $\mathcal N$ (by rank)
+\[
+\mathcal N=\cup_{k=0}^{n} \mathcal N_k.
+\]
+We can construct a resolution of $\overline{\mathcal N_k}$ as follows. Define 
+\[
+E_k= \{(T,L| T\in \Hom(L_1, V_2), T(L_1)\subset L, L\in \Omega(k,V_2).  \}
+\]
+$E_k$ is a vector bundle over $\Omega(k,V_2)$ with fibre dimension $nk$.  
+The resolution map 
+\[
+\begin{split}
+\psi_i: E_k &\longrightarrow \overline{\mathcal N_k}\\
+       (T,L) & \mapsto T
+\end{split}
+\]
+The dimension formula
+\[
+\dim\overline{\mathcal N_k}= \dim \mathcal N_k=\dim E_k= nk+ (2m-2k)k+\half k(k-1). 
+\]
+Next we compute the dimension for the fibre \Cref{Fibre}. Note that 
+$\Im(T)^\perp/\Im (T)$ is an orthogonal space of dimension $2m-2k$ if $\rank T=k$. Then we know 
+\[
+\dim \psi^{-1}(T)=
+\dim  \Omega(n-k, \Im(T)^\perp/\Im(T))= (2m-2n) (n-k) +\half (n-k)(n-k-1).
+\]
+
+Check the semi-small condition 
+\[
+\half(\dim \mathcal N- \dim \mathcal N_k)- \dim \psi^{-1}(T)=(n-k)((n-m)+\frac{1}{4}(n-k)+\half) 
+\]
+\zjl{This is semi-small, only when $n=m$, the equal rank case. }
+
+Question: How to compute $R\psi_* \mathbb Q_l$ ? 
+\subsection{Compute $\IC_{\mathcal N}$ by representtaion method }
+The following lemma is due to Rallis
+\begin{lemma}
+$\omega^G_2$ is generated by $I_{\mathcal N_0}$  (The dirac function support on $0$) as $G_1$-module.
+\end{lemma}
+
+Then we know that $1\boxtimes 1$ is generated by 
+\[
+\sum_{g\in G_1} \omega(g) I_{\mathcal N_0}.
+\]
+Let $P_{L_1}$ be the Sigel parabolic subgroup of $G_1$. We summation the above equation by the double coset of $P_{L_1}$. 
+ 
+\begin{lemma}
+   The double coset  
+   \[
+   P_{L_1} \backslash G_1 / P_{L_1}\cong S_m\backslash W_m /S_m.
+   \] 
+   Note that $W_m\cong (\mathbb Z/2\mathbb Z)^m\rtimes S_m$. Therefore, we have $W_m /S_m\cong (\mathbb Z/2\mathbb Z)^m$ and $S_m$ acts on $W_m /S_m\cong (\mathbb Z/2\mathbb Z)^m$ by permutation. We conclude 
+   $|S_m\backslash W_m /S_m|=m$. The distinguished representative element is $\nu_i=t_{i}\cdots t_{m}$ for each $1\leq i\leq m$. 
+   More explicitly, $P_{L_1} \backslash G_1 / P_{L_1}$ parametrize $P_{L_1}$-orbits on the Lagranges in $V_1$. There are $m$-orbits and the representatives can be chosen to be  
+   \[
+ \langle f_{1},\cdots f_{i-1}, f_{-i},\cdots , f_{- m}\rangle,
+   \]
+   for each $1\leq i\leq m$. 
+\end{lemma}
+%We denote $P_{L_1} \backslash G_1 / P_{L_1}$ by $\Omega$. 
+
+ We have 
+    \[
+    \begin{split}
+      (P_{L_1} \nu_i P_{L_1})/P_{L_1} &\cong P_{L_1}/ (\nu_i P_{L_1}\nu_i^{-1}\cap P_{L_1})\\
+      p_1 w p_2 & \mapsto p_1 
+    \end{split}
+    \]
+A explicit description of $ P_{L_1}/ (\nu_i P_{L_1}\nu_i^{-1}\cap P_{L_1})$. Let $P(Y_i)$ be the parabolic subgroup of $\GL(L_1)$ stabilizing  $Y_i=\langle f_1,\cdots, f_i\rangle $. Let $U_i$ be the subgroup of $N_{L_1}$ generated by one parameter group $U_\alpha$ such that 
+\[
+U_\alpha \subset N_{L_1}, \nu U_\alpha \nu^{-1} \in \overline{N}_{L_1}.
+\]
+More explicitly, we have an exact sequence 
+\[
+1\longrightarrow \Hom(\widehat Y_{-(m-i)}, L_1) \longrightarrow U_i \longrightarrow \vee^2 (\widehat Y_{-(m-i)})\longrightarrow 1 
+\]
+where 
+\[
+\widehat Y_{-(m-i)}=\langle f_{-(i+1)},\cdots, f_{-m}\rangle 
+\]
+
+
+We have 
+\[
+P_{L_1}/ (\nu_i P_{L_1}\nu_i^{-1}\cap P_{L_1})\cong  (\GL(L_1)/P(Y_{i-1}))\times N_{i-1}. 
+\]
+
+The computation 
+\[
+\begin{split}
+\sum_{g\in G_1} \omega(g) I_{\mathcal N_0}= \sum_{i=1}^m \sum_{g\in P_{L_1}\nu_i P_{L_1}} \omega(g) I_{\mathcal N_0}
+\end{split}
+\]
+For each $i=1,\cdots,m$, we have 
+\[
+\begin{split}
+\sum_{g\in P_{L_1}\nu_i P_{L_1}} \omega(g) I_{\mathcal N_0}=&|P_{L_1}| \sum_{l \in\GL(L_1)/P(Y_{i-1}) } \sum_{u\in N_{i-1}} \omega(lu \nu_i) I_{\mathcal N_0}\\
+=&|P_{L_1}| \sum_{l \in\GL(L_1)/P(Y_{i-1}) } \sum_{u\in N_{i-1}} \omega(lu \nu_i) I_{\mathcal N_0}
+\end{split}
+\]
+\begin{itemize}
+    \item The action of $\nu_i$ is by Fourier transform on $\Hom(\widehat Y_{m-i+1}, V_2)$. 
+    \[
+\omega (\nu_i) I_{\mathcal N_0}= q^{-(m-i+1)n}I_{\Hom(\widehat Y_{m-i+1}, V_2)}
+    \]
+    \item The average of $u\in N_{i-1}$ truncate the support to nilcone:
+    \[
+ \sum_{u\in N_{i-1}} I_{\Hom(\widehat Y_{m-i+1}, V_2)}= q^{\half (m-i+1)(m-i+2)} I_{\Hom(\widehat Y_{m-i+1}, V_2)\cap \mathcal N}
+    \]
+    \item The average of $l \in\GL(L_1)/P(Y_{i-1}) $ is geometric and propagate the support to $\overline{\mathcal N_k}$: 
+    \[
+ \sum_{l\in\GL(L_1)/P(Y_{i-1}) } I_{\Hom(\widehat Y_{m-i+1}, V_2)\cap \mathcal N}= I_{\overline {\mathcal N}_i}
+    \]
+\end{itemize}
+
+\begin{prop}
+We have 
+\end{prop}
+
+
+
+
+
+
+
+\section{Relation with Springer representations}
+
+\subsection{Ortho-symplectic Steinberg variety} Let $(G_{1}, G_{2})$ be a dual pair, with standard representations $V_{1},V_{2}$. Let $\VV=\Hom(V_{1},V_{2})$ with the symplectic form. Moment map
+\begin{equation}
+\mu=(\mu_{1},\mu_{2}): \VV\to \frg_{1}\times\frg_{2}.
+\end{equation}
+sending $a$ to $(a^{*}a, aa^{*})$. 
+
+Let $\cN_{\VV}\subset \VV$ be the nilcone: this is the preimage of $\cN_{1}\times \cN_{2}$ under the moment map $\mu$.
+
+
+\begin{defn}
+\begin{enumerate}
+    \item The {\em ortho-symplectic Steinberg variety} $\wt\VV$ classifies triples $(a,B_{1},B_{2})$ where $a\in \VV$, $B_{i}$ is a Borel subgroup of $G_{i}$ such that $\mu_{i}(a)\in \frb_{i}=\Lie B_i$ for $i=1,2$.
+    \item The {\em nilpotent ortho-Steinberg variety} $\wt\cN_{\VV}$ classifies triples $(a,B_{1},B_{2})$ where $a\in \cN_{\VV}$, $B_{i}$ is a Borel subgroup of $G_{i}$ such that $\mu_{i}(a)\in \frn_{i}$ (the nilpotent radical of $\frb_i$) for $i=1,2$.
+\end{enumerate}
+\end{defn}
+
+
+We have a Cartesian diagram
+\begin{equation}
+\xymatrix{\wt\VV\ar[d]^{\Pi'}\ar[r] & \wt\frg_{1}\times \wt\frg_{2}\ar[d]^{(\pi'_{1,}\pi'_{2})}\\
+\VV\ar[r]^{\mu} & \frg_{1}\times\frg_{2}}
+\end{equation}
+Here $\pi_{i}:\wt\frg_{i}\to\frg_{i}$ is the Grothendieck alteration.  The map $\Pi'$ is an ortho-symplectic analog of the Grothendieck alteration.
+
+Similarly, we have a Cartesian diagram
+\begin{equation}
+\xymatrix{\wt\cN_{\VV}\ar[d]^{\Pi}\ar[r] & \wt\cN_{1}\times \wt\cN_{2}\ar[d]^{(\pi_{1,}\pi_{2})}\\
+\cN_{\VV}\ar[r]^{\mu_{\cN}} & \cN_{1}\times\cN_{2}}
+\end{equation}
+The $G_{1}\times G_{2}$-equivariant map $\Pi$ is an orthosymplectic analog of the Springer resolution. 
+
+
+
+\subsection{Old discussion about $\L$ and $\Xi$}
+Let $\om$ be the Weil representation of $\Sp(\VV)$. Fix Borel subgroups $B_i\subset G_i$. Let $M:=\om^{B_{1}\times B_{2}}$ as a bimodule for the Hecke algebras  $H_{1}$ and $H_{2}$.
+
+Let $L_{1}\subset V_{1}$ be a Lagrangian stable under $B_{1}$. A geometrization of $M$ is the category $\cM=D_{\ov B_{1}\times B_{2}}(\cN_{L_{1}})$, where $\cN_{L_{1}}\subset \Hom(L_{1}, V_{2})$ is the moment cone, and $\ov B_{1}$ is the  image of $B_{1}$ in $\GL(L_{1})$. It is known that there are finitely many $\ov B_1\times B_2$-orbits on $\cN_{L_1}$.
+
+Note canonical isomorphism $T^{*}\Hom(L_{1}, V_{2})\cong \Hom(V_{1},V_{2})$. Let $\L$ be the union of conormals of $\ov B_{1}\times B_{2}$-orbits $Z\subset \cN_{L_{1}}$ (the conormals are calculated as a subvariety of $\Hom(L_{1}, V_{2})$): 
+\begin{equation}
+\L=\bigcup_{Z} T^{*}_{Z}\Hom(L_{1}, V_{2})\subset \Hom(V_{1},V_{2}).
+\end{equation}
+This is a closed conical Lagrangian in $\Hom(V_{1},V_{2})$.  For $\cF\in D_{\ov B_{1}\times B_{2}}(\cN_{L_{1}})$ we have
+\begin{equation*}
+SS(\cF)\subset \L.
+\end{equation*}
+
+\begin{prop}
+The conical Lagrangian $\L$ is stable under $B_{1}\times B_{2}$. Under the moment map
+\begin{equation}
+\mu=(\mu_{1},\mu_{2}): \Hom(V_{1},V_{2})\to \frg_{1}\times\frg_{2}
+\end{equation}
+we have $\mu(\L)\subset \frn_{1}\times \frn_{2}$ (nilpotent radical of $\frb_{i}$). 
+\end{prop}
+\begin{proof}
+Since $\cN_{L_{1}}$ is $B_{1}$-stable so is $\L$. Also $\mu_{2}(\L)\subset\frn_{2}$ because $\L$ is a union of conormals of $B_{2}$-orbits.
+
+We treat the case $\dim V_{2}$ is even. Let $L_{2}\subset V_{2}$ be a Lagrangian, and $\cN_{L_{2}}\subset \Hom(L_{2}, V_{1})$ be the moment cone. We can similarly define $\L_{2}$ as the union of conormals of $B_{1}\times \ov B_{2}$-orbits. Then $\L_{2}$ is a another conical Lagrangian in $\Hom(V_{1},V_{2})\cong T^{*}\Hom(L_{2}, V_{1})$. It is stable under $B_{1}$ and maps to $\frn_{1}$  under $\mu_{1}$. 
+
+We claim that $\L=\L_{2}$. Indeed, partial Fourier transform identifies $D_{\ov B_{1}\times B_{2}}(\cN_{L_{1}})$ and $D_{B_{1}\times \ov B_{2}}(\cN_{L_{2}})$. Now $\L$ is the union of singular supports of objects in $D_{\ov B_{1}\times B_{2}}(\cN_{L_{1}})$ and $\L_{2}$  is the union of singular supports of objects in $D_{B_{1}\times \ov B_{2}}(\cN_{L_{2}})$, hence they are equal.
+\end{proof}
+
+\begin{ques} $\L$ should have an intrinsic definition without using the Lagrangian $L_{1}$ or $L_{2}$. It is likely that $\L=\mu^{-1}(\frn_{1}\times \frn_{2})$.
+\end{ques}
+
+
+\begin{ques}
+%\item Is $\L$ is stable under $B_{1}\times B_{2}$? Is there a simple description of $\L$?
+%\item Consider the moment map $\mu=(\mu_{1},\mu_{2}): V_{1}\ot V_{2}\to \frg_{1}\times\frg_{2}$. Is it true that $\mu_{i}(\L)\subset \frn_{i}$ (nilpotent radical of $\frb_{i}$)?
+Which pairs of nilpotent orbits $(\cO_{1},\cO_{2})$ appear in $\mu(\L)$? 
+\end{ques}
+
+%The Lagrangian $\L$ depends on the choices of $B_{1}, B_{2}$, or equivalently the choices of full isotropic flags $F_{1}$ of $V_{1}$ and $F_{2}$ of $V_{2}$. To emphasize the dependence we denote $\L$ by $\L_{F_{1},F_{2}}$. It is more natural to introduce the $G_{1}\times G_{2}$-scheme
+%\begin{equation}
+%\Xi:=(G_{1}\times G_{2})\times^{B_{1}\times B_{2}}\L.
+%\end{equation}
+%Then $\Xi$ classifies triples $(a, F_{1}, F_{2})$ where $F_{i}$ is a full isotropic flag of $V_{i}$, $a: V_{1}\to V_{2}$ is such that $a\in \L_{F_{1},F_{2}}$. Then the moment map induces a $G_{1}\times G_{2}$-equivariant map
+%\begin{equation}
+%\nu: \Xi \to \cN_{1}\times \cN_{2},
+%\end{equation}
+%where $\cN_{i}\subset \frg_{i}$ is the nilpotent cone. For a pair of nilpotent elements $(e_{1},e_{2})\in \cN_{1}\times \cN_{2}$, the fiber 
+%\begin{equation*}
+%\Xi_{e_{1},e_{2}}:=\nu^{-1}(e_{1},e_{2})
+%\end{equation*}
+%maps to the Springer fibers $\cB_{e_{1}}\times \cB_{e_{2}}$.
+
+
+
+\subsection{Relevant nilpotent orbits}
+
+\begin{defn} A $G_{1}\times G_{2}$-orbit $\cO\in \cN_{\VV}$ is called {\em relevant}, if $\dim\Pi^{-1}(\cO)=\dim \wt\cN_{\VV}$. Let $R_{\VV}$ be the set of relevant $G_{1}\times G_{2}$-orbits in $\cN_{\VV}$.
+\end{defn}
+
+
+
+\begin{lemma} Let $\cF\in \cM$, and let $\cO$ be a $G_1\times G_2$-orbit of $\cN_{\VV}$ that is maximal with the property $\cO\cap SS(\cF)\ne \varnothing$. Then $\cO$ is relevant.
+\end{lemma}
+\begin{proof}
+    The $G_1\times G_2$-saturation of $SS(\cF)$ is a union of components of $\wt\cN_{\VV}$. Then $\cO$ is a maximal orbit that intersects some component of $\wt\cN_{\VV}$.
+\end{proof}
+
+
+\begin{lemma}
+Let $\cO$ be a $G_1\times G_2$-orbit in $\cN_{\VV}$, with image $\cO_i$ under $\mu_i$. Then $\cO$ is relevant if and only if
+\begin{equation}
+    \dim\cO=\frac{1}{2}(\dim\VV+\dim\cO_1+\dim\cO_2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+
+\end{proof}
+
+\begin{prop}[Kraft-Procesi] Criterion for relevant orbits in terms of zigzag diagrams.
+\end{prop}
+
+
+\begin{lemma}
+Let $\cO_{i}\subset \cN_{i}$ be a nilpotent orbit. Then there is at most one relevant $G_{1}\times G_{2}$-orbit in $\mu^{-1}(\cO_{1}\times \cO_{2})$. 
+\end{lemma}
+\begin{proof}
+
+\end{proof}
+
+When there is a relevant $G_{1}\times G_{2}$-orbit in $\mu^{-1}(\cO_{1}\times \cO_{2})$, we call the pair $(\cO_{1},\cO_{2})$ relevant. Let $R_{G_{1},G_{2}}$ be the set of relevant pairs of nilpotent orbits. Then the above lemma gives a bijection
+\begin{equation}
+R_{\VV}\bij R_{G_{1},G_{2}}
+\end{equation}
+sending $\cO$ to $(\mu_{1}(\cO), \mu_{2}(\cO))$.
+
+
+
+
+\subsection{Cell filtration on $M$}
+
+\begin{defn}
+    For a nilpotent orbit $\cO\subset\cN_{\VV}$, define a full subcategory of $\cM$
+\begin{equation*}
+\cM_{\le\cO}=\{\cF\in \cM|SS(\cF)\subset \ov\cO\}.
+\end{equation*}
+Define $M_{\le \cO}\subset M$ to be the image of $\cM_{\le \cO}$.
+\end{defn}
+
+
+
+
+\begin{defn}
+For nilpotent orbits $\cO_{i}$ of $\frg_{i}$ (orbits over $\ov k$), define a full subcategory
+\begin{equation*}
+\cM_{\le(\cO_{1},\cO_{2})}\subset \cM
+\end{equation*}
+to consist of objects $\cF\in \cM$ with $\mu_{i}(SS(\cF))\subset \ov\cO_{i}$. 
+\end{defn}
+This way we get an analogue of cell filtration on $\cM$. Each $\cM_{\le(\cO_{1},\cO_{2})}$ is generated by irreducible perverse sheaves under shifts and extensions. 
+
+
+Passing to the function space, $M$ has a KL-basis (analogue of Kazhdan-Lusztig basis) consisting of functions obtained by taking Frobenius traces of IC sheaves on $\ov B_{1}\times B_{2}$-orbit closures in $\cN_{L_{1}}$. Also $M$ has a filtration $M_{\le(\cO_{1},\cO_{2})}$ (indexed by the poset of pairs of geometric nilpotent orbits of $\frg_{1}$ and $\frg_{2}$), and each $M_{\le(\cO_{1},\cO_{2})}$ is spanned by a subset of the KL-basis.
+
+\begin{prop} (At least when $\dim V_{2}$ is even) The subcategories $\cM_{\le(\cO_{1},\cO_{2})}$ are stable under the action of the Hecke categories $\cH_{1}$ and $\cH_{2}$.
+\end{prop}
+\begin{proof}
+For $\cH_{2}$-aciton, use the model $D_{\ov B_{1}\times B_{2}}(\cN_{L_{1}})$ and standard estimate of singular support under smooth pullback and proper pushforward. For $\cH_{1}$-action, when $\dim V_{2}$ is even, use the model $D_{B_{1}\times B_{2}}(\cN_{L_{2}})$. 
+\end{proof}
+
+\begin{cor} The subspaces $M_{\le(\cO_{1},\cO_{2})}$ are $H_{1}\ot H_{2}$-submodules of $M$.
+\end{cor}
+
+\begin{ques} Which associated graded pieces $M_{(\cO_{1},\cO_{2})}=M_{\le (\cO_{1},\cO_{2})}/M_{<(\cO_{1},\cO_{2})}$ are nonzero? Is it necessary for $\cO_{1}$ and $\cO_{2}$ to be special? Equivalently, for $\cF\in \cM$, is it true that $\mu_{i}(SS(\cF))$ is a special nilpotent orbit in $\frg_{i}$?
+\end{ques}
+
+If we fix two-sided cells $c_{i}$ in $W_{i}$, the actions by the cell subcategory $\cH_{i, \le c_{i}}$ on $\cM$ should land in $\cM_{\le \cO(c_{i})}$, where $\cO(c_{i})$ is the special orbit corresponding to the $c_{i}$.
+
+
+
+
+\begin{exam} For $G_{1}=\Sp(V_{1})$ with $\dim V_{1}=2$, $G_{2}=\O(V_{2})$ with $\dim V_{2}=2$. The Borel $B_{1}$ is the stabilizer of the line $L_{1}\subset V_{1}$. Let $V_{2}=M\op M'$ be the decomposition into isotropic lines. Then $\cN_{L_{1}}$ consists of 3 orbits $Z_{0}, Z_{1}$ and $Z_{-1}$ under  $\ov B_{1}\times B_{2}\cong \Gm\times \Gm$:
+\begin{enumerate}
+\item $Z_{0}=\{0\}$; $\L_{0}:=T^{*}_{Z}\Hom(L_{1},V_{2})=\Hom(V_{1}/L_{1}, V_{2})$.
+\item $\ov Z_{1}=\Hom(L_{1},M)$; $\L_{1}=T^{*}_{\ov Z_{1}}\Hom(L_{1},V_{2})=\Hom(V_{1}, M)$.
+\item $\ov Z_{-1}=\Hom(L_{1},M')$; $\L_{-1}=T^{*}_{\ov Z_{-1}}\Hom(L_{1},V_{2})=\Hom(V_{1}, M')$.
+\end{enumerate}
+In this case, we have a simple description of $\L$:
+\begin{equation*}
+\L=\{a:V_{1}\to V_{2}|a(V_{1})\bot a(L_{1})\}=\{a:V_{1}\to V_{2}|L_{1}\subset \ker(a^{*}a)\}.
+\end{equation*}
+One easily verifies that $\L=\mu^{-1}(\frn_{1}\times\frn_{2})$.
+
+The nilpotent orbits under moment maps:
+\begin{eqnarray*}
+\mu(\L_{0})=(\ov\cO_{\reg}, 0), \quad \mu(\L_{1})=(0,0), \quad \mu(\L_{-1})=(0, 0).
+\end{eqnarray*}
+In this case, we have a two-step filtration on $\cM$ according to nilpotent orbits of $\frg_{1}$: $\cM_{\le 0}$ is spanned by $\IC(\ov Z_{1})$ and $\IC(\ov Z_{-1})$, which is stable under $\cH_{1}$ and $\cH_{2}$. On the function level, $H_{1}$ it acts on $M_{\le 0}$ via the trivial character; on the quotient $M/M_{\le 0}$ it acts by the sign character (Steinberg). For $H_{2}$ (group ring of $S_{2}$), it acts on $M_{\le 0}$ by the regular representation and on $M/M_{\le 0}$ by the trivial character.
+\end{exam}
+
+\begin{ques} An ambitious question is to describe the $H_{1}\ot H_{2}$-modules $M_{\cO_{1},\cO_{2}}$ for all $(\cO_{1},\cO_{2})$, possibly in terms of cell subquotients of $H_{1}$ and $H_{2}$. An intermediate goal is to introduce an analogue of the asymptotic Hecke algebra for the bimodule $M$. Namely $M_{\cO_{1},\cO_{2}}$ under a truncated version of the action of $H_{1}$ and $H_{2}$. When $\cO_{i}=\cO_{i}(c_{i})$, $M_{\cO_{1},\cO_{2}}$ with the truncated convolution action is probably a module under the asymptotic Hecke algebra  $J_{c_{1}}\ot J_{c_{2}}$ (where $J_{c_{i}}$ is the $c_{i}$-summand of the asymptotic Hecke algebra $J_{i}$ of $H_{i}$). Denote this bimodule by $\frM_{(c_{1},c_{2})}$. Recall that $J_{c_{i}}\cong K^{\G_{i}}(X_{c_{i}}\times X_{c_{i}})$ (equivariant $K$-group) for some finite set $X_{c_{i}}$ with an action of the finite group $\G_{i}$ (Lusztig quotient of $\pi_{0}(C_{G}(e_{i}))$, $e_{i}\in \cO(c_{i})$). It is conceivable that $\frM_{(c_{1},c_{2})}$ also has a similar description. For example, if there is a homomorphism $\G_{1}\to \G_{2}$, a space $Y$ with $\G_{2}$-action and $\G_{i}$-equivariant maps $X_{c_{i}}\to Y$, then $K^{\G_{1}}(X_{c_{1}}\times_{Y}X_{c_{2}})$ is a module for $J_{c_{1}}\ot J_{c_{2}}$.
+\end{ques}
+
+
+\subsection{Added 11/1/2022}
+Recall $\cN_{\VV}$ has finitely many $G_{1}\times G_{2}$-orbits. So we may define a finer filtration indexed by $G_{1}\times G_{2}$-orbits $\cO$ on $\cN_{\VV}$:
+\begin{equation}
+\cM_{\le \cO}=\{\cF\in \cM|\wt\nu(SS(\cF))\subset\ov\cO\}.
+\end{equation}
+
+To check: each $\cM_{\le \cO}$ is stable under the $\cH_{1}\ot\cH_{2}$-action.
+
+One can define ``special'' orbits $\cO\subset \cN_{W}$ to be those such that $\cM_{\le \cO}/\cM_{<\cO}\ne0$.
+
+For each $\ov B_{1}\times B_{2}$-orbit $Z$ of $\L$, the image of $(G_{1}\times G_{2})\cdot T^{*}_{Z}\Hom(L_{1},V_{2})\subset \Xi$ under $\wt\nu$ is dense in an orbit closure $\ov\cO$. This defines a map of sets
+\begin{equation}
+\Irr(\Xi)/(G_{1}\times G_{2})\to \cN_{W}/(G_{1}\times G_{2}).
+\end{equation}
+This is analogues to the map from $W$ (irreducible components of Steinberg variety of $G$) to the set of nilpotent orbits of $\frg$. This is more naive than taking the singular support of IC sheaves on $\ov Z$.
+
+
+
+
+
+\subsection{Weyl group actions}
+
+
+
+\begin{cons} We construct a $W_{1}\times W_{2}$-action on the direct image complexes $\Pi_{*}\Qlbar$ and $\Pi'_{*}\Qlbar$. Indeed, both $\pi'_{1*}\Qlbar\bt\pi'_{2*}\Qlbar$ and $\pi_{1*}\Qlbar\bt\pi_{2*}\Qlbar$ carry canonical $W_{1}\times W_{2}$-actions by usual Springer theory, therefore by proper base change
+\begin{equation}
+\Pi'_{*}\Qlbar=\mu^{*}(\pi'_{1*}\Qlbar\bt\pi'_{2*}\Qlbar), \quad \Pi_{*}\Qlbar=\mu^{*}_{\cN}(\pi_{1*}\Qlbar\bt\pi_{2*}\Qlbar)
+\end{equation}
+also carry canonical $W_{1}\times W_{2}$-actions.
+
+Similarly, for the dualizing complexes $\DD_{\wt\VV}$ and $\DD_{\wt\cN_{\VV}}$, $\Pi'_{*}\DD_{\wt\VV}$ and $\Pi'_{*}\DD_{\wt\cN_{\VV}}$ also carry $W_{1}\times W_{2}$-actions. In particular, the Borel-Moore homology $H^{BM}_{*}(\wt\VV)$ and $H^{BM}_{*}(\wt\cN_{\VV})$ carry  $W_{1}\times W_{2}$-actions. 
+\end{cons}
+
+
+
+Let $\cO\in R_{\VV}$ and $a\in \cO$ with image $(e_{1},e_{2})\in \cO_{1}\times \cO_{2}$ under $\mu$. Let $A_{\cO}=\pi_{0}(C_{G_{1}^{\ad}\times G_{2}^{\ad}}(a))$. Then have natural maps 
+\begin{equation}
+A_{\cO}\to A_{\cO_{1}}\times A_{\cO_{2}}
+\end{equation}
+A pair $(\chi_{1},\chi_{2})\in \Irr(A_{\cO_{1}})\times \Irr(A_{\cO_{2}})$ is called compatible, if $(\chi_{1}\bt\chi_{2})^{A_{\cO}}\ne0$. Since $G_{1}$ and $G_{2}$ are classical groups, $A_{\cO}, A_{\cO_{i}}$ are abelian (in fact products of $\ZZ/2\ZZ$), therefore $\chi_{i}$ are one-dimensional, and $(\chi_{1},\chi_{2})$  are compatible if and only if $\chi_{1}|_{A_{\cO}}=\chi^{-1}_{2}|_{A_{\cO}}$. Let $\wt R_{G_{1},G_{2}}$ be the set of quadruples $(\cO_{1},\chi_{1},\cO_{2},\chi_{2})$, where $(\cO_{1},\cO_{2})$ is a relevant pair of nilpotent orbits in $\cN_{1}$ and $\cN_{2}$, and $(\chi_{1},\chi_{2})$ are compatible.
+
+
+
+
+Let us recall some notations from Springer theory. For a pair $(\cO_{i}, \chi_{i})$ consisting of a nilpotent orbit $\cO_{i}$ of $G_{i}$ and an irreducible representation $\chi_{i}$ of $A_{\cO_{i}}=\pi_{0}(C_{G^{\ad}_{i}}(e_{i}))$ ($e_{i}\in \cO_{i}$), let
+\begin{equation}
+E_{\cO_{i},\chi_{i}}=\Hom_{A_{\cO_{i}}}(\chi_{i}, H^{top}(\cB_{e_{i}})).
+\end{equation}
+This is either an irreducible representation of $W_{i}$ or $0$.
+
+\begin{thm} As a $W_{1}\times W_{2}$-module, we have
+\begin{equation}
+H^{BM}_{top}(\wt\cN_{\VV})\cong \bigoplus_{(\cO_{1},\chi_{1},\cO_{2},\chi_{2})\in \wt R_{G_{1},G_{2}}}E_{\cO_{1}, \chi_{1}}\bt E_{\cO_{2},\chi_{2}}.
+\end{equation}
+\end{thm}
+\begin{proof}
+
+\end{proof}
+
+
+\end{document}
+
+
+%%% Local Variables:
+%%% coding: utf-8
+%%% mode: latex
+%%% TeX-engine: xetex
+%%% TeX-master: t
+%%% End:
+

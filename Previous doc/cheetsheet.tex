@@ -1,0 +1,1478 @@
+%\def\showtrivial{}
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=2.5cm]{geometry}
+%\usepackage[margin=2.5cm,marginpar=2cm]{geometry}
+%\usepackage{varioref}
+\usepackage{mathtools}
+\usepackage{graphicx}
+%\usepackage{showkeys}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+%\usepackage{cleveref}
+
+
+% Showkey work with cleveref:
+%\usepackage{Xy-pic}
+%\usepackage{xymatrix}
+
+%% Prevent overflow of line
+\setlength\emergencystretch{\hsize}
+
+%\usepackage{verbatim}
+%\usepackage{enumerate}
+\usepackage{multirow}
+\usepackage[normalem]{ulem}
+
+%\newcommand\hmmax{0}
+
+%\usepackage[abbrev]{amsrefs}
+%\usepackage{amsrefs}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{braket}
+%\usepackage[pointedenum]{paralist}
+%\usepackage{paralist}
+\usepackage{enumitem}
+\usepackage[all,cmtip]{xy}
+\usepackage{rotating}
+
+\usepackage[dvipdfx,cmyk,table]{xcolor}
+%\usepackage{mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{matrix,arrows,decorations.pathreplacing,decorations.pathmorphing,cd,calc}
+\usepackage{comment}
+
+\usepackage{accents}
+
+%% FONTS
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathrsfs}
+% \usepackage{mathbbol}
+
+% \DeclareSymbolFontAlphabet{\amsmathbb}{AMSb}%
+\usepackage{bbm}
+
+%% STIX Font seems not work with arxiv
+%\usepackage{stix}
+
+%\usepackage[abbrev]{amsrefs}
+
+\usepackage{biblatex}
+\addbibresource{Thetacell.bib}
+
+
+
+\definecolor{refkey}{gray}{.3}
+\definecolor{labelkey}{gray}{.3}
+
+
+
+
+% \def\cone{\ding{172}}/Users/lokehungyean/Desktop/Google Chrome.app
+% \def\ctwo{\ding{173}}
+% \def\cthree{\ding{174}}
+% \def\cfour{\ding{175}}
+% \def\cfive{\ding{176}}
+
+\def\mand{\quad \text{and}\quad}
+
+
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\cqq}{\mathscr{D}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\rSp}{\mathrm{Sp}}
+\newcommand{\rO}{\mathrm{O}}
+\newcommand{\rsym}{\mathrm{sym}}
+\newcommand{\rskew}{\mathrm{skew}}
+\newcommand{\fraksp}{\mathfrak{sp}}
+\newcommand{\frakso}{\mathfrak{so}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\rhopst}{\rho'^*}
+\newcommand{\Rad}{\mathrm{Rad}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\Hol}{\mathrm{Hol}}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\AV}{\mathrm{AV}}
+\newcommand{\VC}{\mathrm{V}_\bC}
+\newcommand{\bfv}{\mathbf{v}}
+\newcommand{\depth}{\mathrm{depth}}
+\newcommand{\wtH}{\widetilde{H}}
+\newcommand{\wtM}{\widetilde{M}}
+\newcommand{\wtMone}{{\widetilde{M}^{(1,1)}}}
+\newcommand{\nullpp}{N(\fpp'^*)}
+\newcommand{\nullp}{N(\fpp^*)}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\GGP}{\mathrm{GGP}}
+\newcommand{\KZ}{K_0}
+
+\DeclareMathOperator{\Mod}{Mod}
+
+\def\bfone{\mathbf{1}}
+\def\bbone{\mathbbm{1}}
+\newcommand{\piSigma}{\pi_\Sigma}
+\newcommand{\piSigmap}{\pi'_\Sigma}
+
+
+\newcommand{\sfVprime}{\mathsf{V}^\prime}
+\newcommand{\sfVdprime}{\mathsf{V}^{\prime \prime}}
+\newcommand{\gminusone}{\mathfrak{g}_{-\frac{1}{m}}}
+
+\newcommand{\eva}{\mathrm{eva}}
+
+% \newcommand\iso{\xrightarrow{
+%    \,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+\def\Ueven{{U_{\rm{even}}}}
+\def\Uodd{{U_{\rm{odd}}}}
+\def\ttau{\tilde{\tau}}
+\def\Wcp{W}
+\def\Kur{{K^{\mathrm{u}}}}
+
+
+\providecommand{\bcN}{{\overline{\cN}}}
+\providecommand{\bcO}{{\overline{\cO}}}
+
+\def\olC{\overline{C}}
+\def\olF{\overline{F}}
+\def\olcCp{\overline{\cC'}}
+
+\def\Mpii{M'^{(1,1)}}
+\def\Mptz{M'^{(2,0)}}
+\def\Mpzt{M'^{(0,2)}}
+\def\mpii{\fmm'^{(1,1)}}
+\def\mptz{\fmm'^{(2,0)}}
+\def\mpzt{\fmm'^{(0,2)}}
+\def\bcOp{\overline{\cO'}}
+\newcommand{\lb}{\left(} \newcommand{\rb}{\right)}
+
+\def\frakN{\mathfrak{N}}
+\def\topform{\mbox{$\bigwedge^{\! \mathrm{top} \, }$}}
+
+\def\barxi{{\overline{\xi}}}
+\def\Stab{{\rm Stab}}
+\def\ad{{\rm ad}}
+\def\id{{\rm id}}
+\def\idCx{\id_{\bC^\times}}
+\def\tv{\bfone}
+\def\sgn{{\rm sgn}}
+\def\gcd{{\rm gcd}}
+
+\def\psiS{\psi^S}
+
+\makeatletter
+\def\inn#1#2{\left\langle 
+\def\ta{#1}\def\tb{#2}
+\ifx\ta\@empty{\;} \else {\ta}\fi ,
+\ifx\tb\@empty{\;} \else {\tb}\fi
+\right\rangle} 
+\makeatother
+
+% \makeatletter
+% \def\binn#1#2{\left\lAngle 
+%       \def\ta{#1}\def\tb{#2}
+%       \ifx\ta\@empty{\;} \else {\ta}\fi ,
+%       \ifx\tb\@empty{\;} \else {\tb}\fi
+%       \right\rAngle} 
+% \makeatother
+
+\makeatletter
+\def\binn#1#2{\overline{\inn{#1}{#2}}} 
+\makeatother
+
+
+\def\si#1{{}^i \! #1} 
+\def\sj#1{{}^j \! #1}
+
+\def\innuga#1#2{\inn{#1}{#2}_{V_\Gamma}}
+\def\innw#1#2{\inn{#1}{#2}_{W}}
+\def\innv#1#2{\inn{#1}{#2}_{V}}
+\def\innvl#1#2{\inn{#1}{#2}_{V_l}}
+\def\innvz#1#2{\inn{#1}{#2}_{V_0}}
+\def\innvp#1#2{\inn{#1}{#2}_{V'}}
+\def\innvpl#1#2{\inn{#1}{#2}_{V'_{l'}}}
+\def\innGa#1#2{\inn{#1}{#2}_{\Gamma}}
+\def\innGap#1#2{\inn{#1}{#2}_{-\Gamma'}}
+\def\binnGa#1#2{\binn{#1}{#2}_{\Gamma}}
+\def\binnGap#1#2{\binn{#1}{#2}_{-\Gamma'}}
+
+% choose one of then 
+\def\simrightarrow{\iso}
+\def\surj{\xrightarrow{\hspace*{1.5em}}\!\!\!\!\!\to}
+%\def\simrightarrow{\xrightarrow{\sim}}
+
+\newcommand\iso{\xrightarrow{
+\,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+\newcommand\riso{\xleftarrow{
+\,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+
+
+
+
+\def\abs#1{\left|{#1}\right|}
+\def\norm#1{{\left\|{#1}\right\|}}
+\def\Sp{{\rm Sp}}
+\def\Rep{\mathcal{R}}
+\def\rSp{{\rm Sp}}
+\def\SL{{\rm SL}}
+\def\O{{\rm O}}
+\def\rmT{{\rm T}}
+\def\rmS{{\rm S}}
+\def\rmSK{{\rm S}_K}
+\def\SO{{\rm SO}}
+\def\det{{\rm det}}
+
+\def\NV{{\cN_{\bV}}}
+\def\tNV{{\widetilde{\cN}_{\bV}}}
+
+%% Define symboles 
+\usepackage{xparse}
+\def\usecsname#1{\csname #1\endcsname}
+\def\useLetter#1{#1}
+\def\usedbletter#1{#1#1}
+
+
+\usepackage{stackengine}
+\stackMath
+\newcommand\tsup[2][2]{%
+ \def\useanchorwidth{T}%
+  \ifnum#1>1%
+    \stackon[-1.3ex]{\tsup[\numexpr#1-1\relax]{#2}}{\mathchar"307E}%
+  \else%
+    \stackon[-1ex]{#2}{\mathchar"307E}%
+  \fi%
+}
+
+% \def\useCSf#1{\csname f#1\endcsname}
+
+\ExplSyntaxOn 
+
+\def\mydefol#1#2#3{\expandafter\def\csname ol#3{#1}\endcsname{\overline{#2{#1}}}}
+\def\mydefbar#1#2#3{\expandafter\def\csname bar#3{#1}\endcsname{\bar{#2{#1}}}}
+\def\mydefhat#1#2#3{\expandafter\def\csname hat#3{#1}\endcsname{\hat{#2{#1}}}}
+\def\mydefwh#1#2#3{\expandafter\def\csname wh#3{#1}\endcsname{\widehat{#2{#1}}}}
+\def\mydeft#1#2#3{\expandafter\def\csname t#3{#1}\endcsname{\tilde{#2{#1}}}}
+\def\mydefu#1#2#3{\expandafter\def\csname u#3{#1}\endcsname{\underline{#2{#1}}}}
+\def\mydefr#1#2#3{\expandafter\def\csname r#3{#1}\endcsname{\mathrm{#2{#1}}}}
+\def\mydefb#1#2#3{\expandafter\def\csname b#3{#1}\endcsname{\mathbb{#2{#1}}}}
+\def\mydefwt#1#2#3{\expandafter\def\csname wt#3{#1}\endcsname{\widetilde{#2{#1}}}}
+\def\mydeff#1#2#3{\expandafter\def\csname f#3{#1}\endcsname{\mathfrak{#2{#1}}}}
+\def\mydefbf#1#2#3{\expandafter\def\csname bf#3{#1}\endcsname{\mathbf{#2{#1}}}}
+\def\mydefc#1#2#3{\expandafter\def\csname c#3{#1}\endcsname{\mathcal{#2{#1}}}}
+\def\mydefsf#1#2#3{\expandafter\def\csname sf#3{#1}\endcsname{\mathsf{#2{#1}}}}
+\def\mydefs#1#2#3{\expandafter\def\csname s#3{#1}\endcsname{\mathscr{#2{#1}}}}
+\def\mydefcks#1#2#3{\expandafter\def\csname cks#3{#1}\endcsname{{\check{
+\csname s#2{#1}\endcsname}}}}
+\def\mydefckc#1#2#3{\expandafter\def\csname ckc#3{#1}\endcsname{{\check{
+\csname c#2{#1}\endcsname}}}}
+\def\mydefck#1#2#3{\expandafter\def\csname ck#3{#1}\endcsname{{\check{#2{#1}}}}}
+
+
+\NewDocumentCommand{\doGreek}{m}
+{
+\clist_map_inline:nn {alpha,beta,gamma,Gamma,delta,Delta,epsilon,varepsilon,zeta,eta,theta,vartheta,Theta,iota,kappa,lambda,Lambda,mu,nu,xi,Xi,pi,Pi,rho,sigma,varsigma,Sigma,tau,upsilon,Upsilon,phi,varphi,Phi,chi,psi,Psi,omega,Omega,tG} {#1{##1}{\usecsname}{\useLetter}} 
+}
+
+\NewDocumentCommand{\doAtZ}{m}
+{
+\clist_map_inline:nn {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {#1{##1}{\useLetter}{\useLetter}} 
+}
+\NewDocumentCommand{\doatz}{m}
+{
+\clist_map_inline:nn {a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z} {#1{##1}{\useLetter}{\usedbletter}} 
+}
+
+\NewDocumentCommand{\doallAtZ}{}
+{
+\clist_map_inline:nn {mydefol,mydefsf,mydeft,mydefu,mydefwh,mydefhat,mydefr,mydefwt,mydeff,mydefb,mydefbf,mydefc,mydefs,mydefck,mydefcks,mydefckc,mydefbar} {\doAtZ{\csname ##1\endcsname}}
+}
+\NewDocumentCommand{\doallatz}{}
+{
+\clist_map_inline:nn {mydefol,mydefsf,mydeft,mydefu,mydefwh,mydefhat,mydefr,mydefwt,mydeff,mydefb,mydefbf,mydefc,mydefs,mydefck,mydefbar} {\doatz{\csname ##1\endcsname}}
+}
+
+\NewDocumentCommand{\doallGreek}{}
+{
+\clist_map_inline:nn {mydefol,mydefck,mydefwt,mydeft,mydefwh,mydefbar,mydefu} {\doGreek{\csname ##1\endcsname}}
+}
+
+\NewDocumentCommand{\doGroups}{m}
+{
+\clist_map_inline:nn {GL,Sp,rO,rU,fgl,fsp,foo,fuu,fkk,fuu,ufkk,uK} {#1{##1}{\usecsname}{\useLetter}} 
+}
+\NewDocumentCommand{\doallGroups}{}
+{
+\clist_map_inline:nn {mydefol,mydeft,mydefu,mydefwh,mydefhat,mydefwt,mydefck,mydefbar} {\doGroups{\csname ##1\endcsname}}
+}
+
+
+\doallAtZ
+\doallatz
+\doallGreek
+\doallGroups
+\ExplSyntaxOff
+
+
+\def\wtGL{\widetilde{\GL}}
+\def\wtSp{\widetilde{\rSp}}
+\def\tSp{\tilde{\rSp}}
+
+\def\td{{\tilde{d}}}
+
+
+\def\teta{{\widetilde{\eta}}}
+\def\tSigma{{\widetilde{\Sigma}}}
+\def\tSigmap{{\widetilde{\Sigma}'}}
+\def\trho{{\tilde{\rho}}}
+\def\tiota{{\widetilde{\iota}}}
+\def\biota{{\,\bar{\iota}\,}}
+
+
+\def\sfGL{\mathsf{GL}}
+\def\GL{\mathrm{GL}}
+\def\wtSp{\widetilde{\mathrm{Sp}}}
+\def\fsp{{\mathfrak{sp}}}
+\def\fgl{{\mathfrak{gl}}}
+
+\def\Id{\mathrm{Id}}
+\def\Ann{{\mathrm{Ann}\,}}
+\def\Isom{{\rm Isom}}
+\def\Ker{{\rm Ker}\,}
+\def\Lie{{\rm Lie}}
+\def\Im{{\rm Im\,}}
+\def\Mat{{\rm Mat}}
+\def\Ind{{\rm Ind}}
+\def\ind{{\rm ind}}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\triv}{triv}
+\DeclareMathOperator{\IC}{IC}
+\DeclareMathOperator{\Shuff}{Shuff}
+\DeclareMathOperator{\NI}{NI}
+\DeclareMathOperator{\PI}{PI}
+
+\def\Supp{\mathrm{Supp}}
+\def\Sym{\mathrm{Sym}}
+\def\Alt{\mathrm{Alt}}
+\def\Gr{\mathrm{Gr\,}}
+\def\codim{\mathrm{codim}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Norm}{Norm}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\an}{an}
+
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\St}{St}
+
+\def\lD{\cD}
+\def\nD{\mathring{\lD}}
+\def\nrho{\mathring{\rho}}
+\def\nnrho{{\ddot{\rho}}}
+\def\tD{\widetilde{\lD}}
+\def\tnD{\widetilde{\nD}}
+\def\tpiD{\tpi_{\tD}}
+\def\tpiDp{\tpi'_{\tD'}}
+\def\etaSigma{\eta_{\Sigma}}
+\def\tetaSigma{\teta_{\tSigma}}
+\def\etaSigmap{\eta'_{\Sigma'}}
+\def\tetaSigmap{\teta'_{\tSigma'}}
+\def\etaD{\eta_{\lD}}
+\def\tetaD{\teta_{\tD}}
+\def\etanD{\eta_{\nD}}
+\def\etaaanD{\eta_{\aanD}}
+\def\etabbnD{\eta_{\bbnD}}
+\def\tetanD{\teta_{\tnD}}
+
+\def\nosizesub#1#2{{{#1}_{\makebox[0pt][l]{$\scriptstyle {#2}$}}}}
+
+% editing macros. 
+\long\def\okay#1{\ifcsname highlightokay\endcsname 
+{\color{red} #1}
+\else
+{#1}
+\fi
+}
+\long\def\mjj#1{{{\color{purple}MJJ: #1}}}
+\long\def\qcl#1{{{\color{green}QCL: #1}}}
+%\long\def\zjl#1{{{\color{blue}ZJL: #1}}}
+
+\newcommand{\zjl}[2][]{\if\relax\detokenize{#1}\relax{\color{blue}\vspace{0em}{ZJL:}#2}\else\ifx#1h\relax\else{\color{blue}\vspace{0em}{ZJL}#2}\fi\fi
+}
+
+%\long\def\zjl#1{\relax}
+%\long\def\qcl#1{\relax}
+%\long\def\zjl#1{\relax}
+
+\long\def\mjjd#1#2{{\color{purple} #1 \sout{#2}}}
+ \long\def\mv#1{{{\color{red} {\bf move to a proper place:} #1}}}
+\long\def\delete#1{}
+
+%\reversemarginpar
+\newcommand{\mjjc}[1]{\marginpar{\color{green}MJJ: \tiny #1 \mbox{--ma}}}
+\newcommand{\zjlc}[1]{\marginpar{\color{purple}ZJL: \tiny #1 \mbox{--zou}}}
+\newcommand{\qclc}[1]{\marginpar{\color{blue}QCL: \tiny #1 \mbox{--qiu}}}
+
+\newcommand{\trivial}[2][]{\if\relax\detokenize{#1}\relax
+{\color{red} \vspace{0em} {[} #2 {]}}
+\else 
+\ifx#1h
+\ifcsname showtrivial\endcsname 
+{\color{orange} \vspace{0em} {[}  #2 {]}}
+\fi
+\else {\red Wrong argument!} \fi
+\fi
+}
+
+\def\floor#1{{\lfloor #1 \rfloor}}
+\def\ceil#1{{\lceil #1 \rceil}}
+\def\foo{{\mathfrak{o}}}
+\def\sV{{\mathscr{V}}}
+\def\tjj{{\tilde{j}}}
+\def\wtA{{\widetilde{A}}}
+\def\iinn#1#2{\ll#1,#2\gg}
+\def\fF{{\mathfrak{F}}}
+\def\fM{{\mathfrak{M}}}
+\def\Hom{{\mathrm{Hom}}}
+
+\def\tww{{\tilde{w}}}
+\def\tgg{{\tilde{g}}}
+\def\hG{{\hat{G}}}
+\def\LG{{{}^LG}}
+\def\LN{{{}^LN}}
+\def\hn{{\hat{n}}}
+\def\hns{{\hat{n}_s}}
+\def\hnt{{\hat{n}_t}}
+
+
+\def\sW{{\mathscr{W}}}
+\def\Stab{{\mathrm{Stab}}}
+\def\Sp{{\mathrm{Sp}}}
+\def\cX{{\mathcal{X}}}
+\def\cW{{\mathcal{W}}}
+\def\rG{{\mathrm{G}}}
+
+\def\Xllp{{{\mathsf{X}}_{\lambda,\lambda'}}}
+\def\Pil{{\pi_{\lambda,\check{\rho}}}}
+\def\Pilp{{\pi'_{\lambda',\rho'}}}
+
+\def\tpiSigma{\tpi_{\tSigma}}
+\def\tpiSigmap{\tpi'_{\tSigma'}}
+\def\tpiSigmapp{\tpi'_{\tSigma''}}
+
+
+\def\wteta{{\widetilde{\eta}}}
+\def\wtdoteta{{\widetilde{\dot{\eta}}}}
+\def\wtpi{{\widetilde{\pi}}}
+\def\tpidotSigma{\tpi_{\dot{\tSigma}}}
+\def\tpiSigmap{{\tpi'_{\tSigma'}}}
+\def\tpiSigmapp{{\tpi'_{\tSigma''}}}
+
+\def\Latto{{\mathrm{Latt^1}}}
+
+
+\def\half{{\frac{1}{2}}}
+\def\quarter{{\frac{1}{4}}}
+\def\third{{\frac{1}{3}}}
+\def\halfm{{\frac{m}{2}}}
+\def\halfmm{{\frac{m-1}{2}}}
+\def\fracmm{{\frac{1}{m}}}
+\def\fracdmm{{\frac{1}{2m}}}
+
+\def\cdt{{c}}
+\def\bPsi{{\overline{\Psi}}}
+\def\bpsi{{\overline{\psi}}}
+
+\def\vG{{\overrightarrow{G}}}
+\def\vrr{{\overrightarrow{r}}}
+\def\vphi{{\overrightarrow{\phi}}}
+
+\def\Cent#1#2{{\mathrm{Z}_{#1}({#2})}}
+\NewDocumentCommand\cent{m o}{ 
+\IfValueTF{#2}{\mathrm{Z}_{#1}({#2})
+}{\mathrm{Z}({#1})}
+}
+\def\omegaGa{\omega_\Gamma}
+
+\def\bomega{{\overline{\omega}}}
+\def\bomegab{\overline{\omega}_{\bfbb}}
+\def\bomegabz{\overline{\omega}_{\bfbbz}}
+
+\def\bcB{\overline{\cB}}
+\def\bcH{\overline{\cB}}
+
+\def\Dmix{D_m^b}
+\def\Dtate{D^{\mathrm{Tate}}}
+\def\Htate{\cH^{\mathrm{Tate}}}
+\def\Mtate{\cM^{\mathrm{Tate}}}
+\def\NL{\cN_{\bL}}
+\def\NLp{\cN_{\bL'}}
+\def\Ql{\overline{\bQ_\ell}}
+\def\fmix{f^{\mathrm{mix}}}
+\def\fmix{{\bar{f}}}
+\def\fmixq{{\fmix_{\sqrt{q}}}}
+\def\barcH{\bar{\cH}}
+\def\sp{\mathfrak{sp}}
+\def\spq{\sp_{\sqrt{q}}}
+
+%\def\triangle{{\mathrm{\Delta}}}
+
+
+\def\mstar{{\medstar}}
+%\def\dstar{{\medstarofdavid}}
+%\def\nequiv{\not{\equiv}}
+
+
+\def\skewinu{{\mathrm{skew-inu}}}
+\def\btt{{\mathbbm{t}}}
+
+\def\diagJ{{J^\triangle}}
+
+\def\dd{{\mathrm{d}}}
+\def\dalpha{{\dd\alpha}}
+\def\dalphap{{\dalpha^\perp}}
+\def\odalpha{\overline{\dalpha}}
+\def\odalphaprime{\overline{\dalpha'}}
+\def\odalphap{\overline{\dalpha}^\perp}
+
+\def\vol{{\mathrm{vol}}}
+
+\def\Jump{{\mathrm{Jump}}}
+
+
+\def\ckfgg{{\check{\fgg}}}
+\def\ckfgl{{\check{\fgl}}}
+\def\ckGamma{{\check{\Gamma}}}
+\def\ckww{{\check{w}}}
+\def\ckD{{\check{D}}}
+
+\def\sspan{{\mathrm{Span}}}
+
+
+
+\def\dbbfW{{\breve{\bfW}}}
+\def\dbKp{{\dbK_+}}
+\def\dbKzp{{\dbK_{0^+}}}
+\def\dbbomega{{\breve{\bomega}}}
+\def\dbsfGz{{\breve{\sfG}^0}}
+
+\def\mydefdb#1#2#3{\expandafter\def\csname db#3{#1}\endcsname{\breve{#2{#1}}}}
+\doGreek{\mydefdb}
+\doAtZ{\mydefdb}
+\doatz{\mydefdb}
+
+\def\SK{S_K}
+
+
+\def\TTidx#1#2{\,{}^{#1}\hspace{-0.1em}#2} %the hspace need to be adjust later. 
+\def\dg{\boxbackslash}
+
+\def\any{\smblksquare}
+\def\mydefTT#1#2#3{
+\expandafter\def\csname ii#3{#1}\endcsname{\TTidx{i}{#2{#1}}}
+\expandafter\def\csname jj#3{#1}\endcsname{\TTidx{j}{#2{#1}}}
+\expandafter\def\csname zz#3{#1}\endcsname{\TTidx{0}{#2{#1}}}
+\expandafter\def\csname ll#3{#1}\endcsname{\TTidx{l}{#2{#1}}}
+\expandafter\def\csname aa#3{#1}\endcsname{\TTidx{a}{#2{#1}}}
+\expandafter\def\csname bb#3{#1}\endcsname{\TTidx{b}{#2{#1}}}
+\expandafter\def\csname oo#3{#1}\endcsname{\TTidx{1}{#2{#1}}}
+\expandafter\def\csname ss#3{#1}\endcsname{\TTidx{\boxslash}{#2{#1}}}
+\expandafter\def\csname dg#3{#1}\endcsname{\TTidx{\boxbackslash}{#2{#1}}}
+\expandafter\def\csname any#3{#1}\endcsname{\TTidx{\any}{#2{#1}}}
+}
+\def\usecsname#1{\csname #1\endcsname}
+\def\useLetter#1{#1}
+\def\usedbletter#1{#1#1}
+
+\def\cTp{\cT'}
+\def\VGa{V_\Gamma}
+\def\Vp{V'}
+\def\sLp{\sL'}
+\def\Sigmap{\Sigma'}
+\def\Gammap{\Gamma'}
+\def\fggp{\fgg'}
+\def\OmegaK{\Omega_K}
+
+ \def\ol{\overline}
+\doGreek{\mydefTT}
+\doAtZ{\mydefTT}
+\doatz{\mydefTT}
+
+\mydefTT{cTp}{\usecsname}{\useLetter}
+\mydefTT{sB}{\usecsname}{\useLetter}
+\mydefTT{sL}{\usecsname}{\useLetter}
+\mydefTT{tD}{\usecsname}{\useLetter}
+\mydefTT{tSigma}{\usecsname}{\useLetter}
+\mydefTT{Sigmap}{\usecsname}{\useLetter}
+\mydefTT{ckGamma}{\usecsname}{\useLetter}
+\mydefTT{Gammap}{\usecsname}{\useLetter}
+\mydefTT{OmegaK}{\usecsname}{\useLetter}
+\mydefTT{etanD}{\usecsname}{\useLetter}
+\mydefTT{teta}{\usecsname}{\useLetter}
+\mydefTT{dbkappa}{\usecsname}{\useLetter}
+\mydefTT{bomega}{\usecsname}{\useLetter}
+\mydefTT{biota}{\usecsname}{\useLetter}
+\mydefTT{nrho}{\usecsname}{\useLetter}
+\mydefTT{nnrho}{\usecsname}{\useLetter}
+\mydefTT{dbrho}{\usecsname}{\useLetter}
+\mydefTT{bfbb}{\usecsname}{\useLetter}
+\mydefTT{sL}{\usecsname}{\useLetter}
+\mydefTT{sLp}{\usecsname}{\useLetter}
+\mydefTT{lD}{\usecsname}{\useLetter}
+\mydefTT{nD}{\usecsname}{\useLetter}
+\mydefTT{tnD}{\usecsname}{\useLetter}
+\mydefTT{Vp}{\usecsname}{\useLetter}
+\mydefTT{bfW}{\usecsname}{\useLetter}
+\mydefTT{dbK}{\usecsname}{\useLetter}
+\mydefTT{dbeta}{\usecsname}{\useLetter}
+\mydefTT{dbG}{\usecsname}{\useLetter}
+\mydefTT{dbJ}{\usecsname}{\useLetter}
+\mydefTT{SK}{\usecsname}{\useLetter}
+\mydefTT{ckG}{\usecsname}{\useLetter}
+\mydefTT{End}{\usecsname}{\useLetter}
+\mydefTT{fgg}{\usecsname}{\useLetter}
+\mydefTT{fggp}{\usecsname}{\useLetter}
+\mydefTT{sH}{\usecsname}{\useLetter}
+
+\def\zzll{\ell}
+
+\def\dgsSB{\sS(\dgsB_0)}
+\def\bbsSB{\sS(\bbsB_0)}
+\def\aasSB{\sS(\aasB_0)}
+\def\iisSB{\sS(\iisB_0)}
+\def\ssdbkappa{\TTidx{\boxslash}{\dbkappa}}
+
+\def\basB{{}^{ba}\sB}
+\def\absB{{}^{ab}\sB}
+\def\ssiota{\TTidx{\boxslash}{\iota}}
+
+\def\babfbb{\bfbb^{ba}}
+\def\abbfbb{\bfbb^{ab}}
+
+
+\def\baW{{}^{ba}W}
+\def\abW{{}^{ab}W}
+
+\def\ggs{\fgg_{x,s}}
+\def\ggsp{\fgg'_{x',s}}
+\def\ggss{\fgg_{x,s:s^+}}
+\def\ggssp{\fgg'_{x',s:s^+}}
+
+
+\def\nuD{{\nu_D}}
+\def\nuE{{\nu_E}}
+\def\nuF{{\nu_F}}
+\def\fooD{{\foo_D}}
+\def\fppD{{\fpp_D}}
+\def\fffD{{\fff_D}}
+
+\def\tkappa{{\widetilde{\kappa}}}
+\def\tpsi{{\widetilde{\psi}}}
+
+\def\sfGz{\sfG^0_x}
+\def\sfGzp{\sfG'^0_{x'}}
+
+\def\II{\mathcal{I}}
+
+\def\TT{\mathfrak{T}}
+
+\def\fglDV{{\fgl(V)}}
+\def\fglDVp{{\fgl(V')}}
+
+\def\EndDV{{\End_D(V)}}
+\def\EndDVp{{\End_D(V')}}
+
+
+\def\ufN{\underline{\fN}}
+
+\def\Sec#1{\S~#1}
+
+\def\sfSp{\mathsf{Sp}}
+\def\dotsfV{\dot{\sfV}}
+\def\momega{{\bomega^\flat\!}}
+\def\bsfP{\overline{\sfP}}
+\def\bcCp{\overline{\cC'}}
+\def\bcC{\overline{\cC}}
+\def\mM{{\rM^\flat\!}}
+\def\mTheta{{\sfTheta^\flat\!}}
+\def\srank{\text{rk}}
+\def\bigboxtimes{{\scalebox{2}{$\boxtimes$}}}
+
+\def\cf{{\it cf.\ }}
+\def\mand{\quad \text{and} \quad}
+
+% Bruhat-Tits Building 
+\newcommand{\BTB}[2][]{\if\relax\detokenize{#1}\relax
+\cB(#2)
+\else 
+\cB(#2,#1)
+\fi
+}
+\newcommand{\rBTB}[2][]{\if\relax\detokenize{#1}\relax
+\cB_{\rm red}(#2)
+\else 
+\cB_{\rm red}(#2,#1)
+\fi
+}
+%\def\BTB#1{\cB(#1,F)}
+
+
+
+\newcommand{\remove}[1]{\relax}
+
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\red}{\color{red}}
+\newcommand{\blue}{\color{blue}}
+\newcommand{\green}{\color{green}}
+
+
+\newcommand{\Gtheta}{{{\mathsf{H}}^\theta}}
+\newcommand{\Gprimetheta}{{{\mathsf{H}}^{\prime \theta'}}}
+%\newcommand{\sfGL}{{{\mathsf{G}}_L}}
+\newcommand{\sfGprimeL}{{{\mathsf{G}}_{L'}'}}
+
+%\newtheorem{thmA}{Theorem}
+
+\crefformat{equation}{(#2#1#3)}
+
+\crefformat{enumi}{(#2#1#3)}
+\crefformat{enumi}{(#2#1#3)}
+\Crefformat{enumi}{part (#2#1#3)}
+\crefmultiformat{enumi}{(#2#1#3)}{ and~(#2#1#3)}{, (#2#1#3)}{ and~(#2#1#3)}
+\Crefmultiformat{enumi}{part~(#2#1#3)}{ and~(#2#1#3)}{, (#2#1#3)}{ and~(#2#1#3)}
+\crefrangeformat{enumi}{(#3#1#4) to~(#5#2#6)}
+\Crefrangeformat{enumi}{part~(#3#1#4) to~(#5#2#6)}
+\crefformat{rmk}{remark~#2#1#3}
+
+%\renewcommand*{\thethmA}{\Alph{thmA}}
+%\newtheorem{lemA}[thmA]{Lemma}
+%\newtheorem{propA}[thmA]{Proposition}
+%\newtheorem{corA}[thmA]{Corollary}
+\newtheorem*{thmM}{Main Theorem}
+\crefformat{thmM}{main theorem}
+\Crefformat{thmM}{Main Theorem}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{example}[thm]{Example}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{lemdef}[thm]{Definition/Lemma}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{fact}[thm]{Fact}
+%\newtheorem*{prop*}{Proposition}
+\newtheorem{claim}{Claim}
+\newtheorem*{claim*}{Claim}
+\newtheorem*{problema}{Problem A}
+\newtheorem*{problemb}{Problem B}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem*{IndH}{Induction Hypothesis}
+%\theoremstyle{remark}
+%\newtheorem*{remark}{Remark}
+%\newtheorem*{remarks}{Remarks}
+
+
+\crefformat{del}{{\mbox{\red Deleted reference!}}}
+\Crefformat{del}{{\mbox{\red Deleted reference!}}}
+
+\def\utrianglez{\overline{\triangle^0}}
+
+
+
+
+
+\def\pidotSigma{\pi_{\dot{\Sigma}}}
+\def\doteta{\dot{\eta}}
+
+\def\dotGamma{{\dot{\Gamma}}}
+\def\dotxi{{\dot{\xi}}}
+\def\tdotxi{{\tilde{\dotxi}}}
+\def\dotphi{{\dot{\phi}}}
+\def\dotrho{{\dot{\rho}}}
+\def\dotSigma{{\dot{\Sigma}}}
+\def\dottSigma{{\dot{\tSigma}}}
+
+\def\varpiD{\varpi_{D}}
+\def\varpiFp{\varpi_{F'}}
+\def\varpiF{\varpi_{F}}
+
+\def\SH{\zeta}
+\def\sFf{\mathrm F}
+%\def\remark{\noindent {\bf Remark. }}
+%\def\remark{\subsection*{Remark}}
+
+
+
+%% Enumitem 
+\newlist{enumR}{enumerate}{1} % Remarks
+\setlist[enumR]{wide,label=\arabic*.}
+
+\newlist{enumC}{enumerate}{3} % Conditions in Lemma/Theorem/Prop
+\setlist[enumC]{label=(\alph*)}
+\newlist{enumP}{enumerate}{3} % "Proposition"=conclusions in Lemma/Theorem/Prop
+\setlist[enumP]{label=(\roman*)}
+\setlist[enumP,1]{label=(\roman*)}
+\setlist[enumP,2]{label=(\alph*)}
+\setlist[enumP,3]{label=(\arabic*)}
+\newlist{enumPF}{enumerate}{3}
+\setlist[enumPF]{label=(\roman*),wide}
+\setlist[enumPF,1]{label=(\roman*),wide}
+\setlist[enumPF,2]{label=(\alph*)}
+\setlist[enumPF,3]{label=\arabic*).}
+\newlist{enumS}{enumerate}{3} % Statement outside Lemma/Theorem/Prop
+\setlist[enumS]{label=\roman*)}
+\setlist[enumS,1]{label=\roman*)}
+\setlist[enumS,2]{label=\alph*)}
+\setlist[enumS,3]{label=\arabic*.}
+\newlist{enumIL}{enumerate*}{1} % inline enum
+\setlist*[enumIL]{label=\roman*)}
+\newlist{enumI}{itemize}{1} % item enum
+\setlist*[enumI]{label=\textbullet}
+
+\newlist{enumST}{enumerate}{2} % item enum
+\setlist*[enumST,1]{wide,font=\bfseries,label=Step~\arabic*,leftmargin=2em}
+\setlist*[enumST,2]{wide,font=\bfseries, label*=.\arabic*,leftmargin=2em}
+
+
+
+\def\IGamma{{\fI_\Gamma}}
+\def\CC{\sfC}
+\def\AA{\sfA}
+
+
+% Zhiwei's addition
+
+
+
+\newcommand{\VV}{\mathbb{V}}
+\newcommand{\WW}{\mathbb{W}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\ZZ}{\mathbb{Z}}
+ 
+\newcommand{\frb}{\mathfrak{b}}
+\newcommand{\frg}{\mathfrak{g}}
+\newcommand{\frh}{\mathfrak{h}}
+\newcommand{\frn}{\mathfrak{n}}
+\newcommand{\fru}{\mathfrak{u}}
+\newcommand{\frp}{\mathfrak{p}}
+\newcommand{\frM}{\mathfrak{M}}
+\newcommand{\Four}{\mathrm{Four}}
+
+
+
+
+\newcommand{\ov}{\overline}
+\newcommand{\ot}{\otimes}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bt}{\boxtimes}
+\newcommand{\Qlbar}{\overline{\mathbb{Q}}_{\ell}}
+\newcommand{\bij}{\longleftrightarrow}
+\newcommand{\Gm}{\mathbb{G}_{m}}
+\newcommand{\reg}{\textup{reg}}
+
+
+
+\newtheorem{ques}[thm]{Question}
+\newtheorem{exam}[thm]{Example}
+\newtheorem{cons}[thm]{Construction}
+
+
+%%%%% Greek %%%%%
+
+\renewcommand\a\alpha
+\renewcommand\b\beta
+\newcommand\G\Gamma
+\newcommand\g\gamma
+\renewcommand\d\delta
+\newcommand\D{\Delta}
+\newcommand{\e}{\epsilon}
+\newcommand{\io}{\iota}
+\renewcommand{\k}{\kappa}
+\renewcommand{\th}{\theta}
+\newcommand{\Th}{\Theta}
+\newcommand{\ph}{\varphi}
+\renewcommand{\r}{\rho}
+\newcommand{\s}{\sigma}
+\renewcommand{\t}{\tau}
+\newcommand{\x}{\chi}
+\newcommand{\y}{\eta}
+\newcommand{\z}{\zeta}
+\newcommand{\ep}{\epsilon}
+\newcommand{\vp}{\varpi}
+\renewcommand{\l}{\lambda}
+\renewcommand{\L}{\Lambda}
+\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\AS}{\mathcal{AS}}
+
+\def\NLC{\cN_{\bL}^{\bC}}
+\def\PM{{\mathrm{PM}}}
+\def\SPM{{\mathrm{SPM}}}
+\def\add{{\mathrm{add}}}
+
+%\author{Jia-jun Ma}
+%%\address{
+%School of Mathematical Sciences, Xiamen University,
+%Xiamen China
+%}
+
+%\email{hoxide@xmu.edu.cn}
+
+%\author{Congling Qiu}
+%\address{
+%Department of Mathematics, Yale University, New Haven, USA 
+%}
+%\email{congling.qiu@yale.com}
+
+%\author{Jia-liang Zou}
+%\address{
+%Department of Mathematical Sciences, National University of Singapore, Singapore 
+%}
+%\email{zoujialiang@u.nus.edu}
+
+\def\CC{\mathrm{CC}}
+
+
+\subjclass{22E46, 22E47}
+
+
+\numberwithin{equation}{section}
+
+%\keywords{Generic Hecke algebra, Hecke module, Tits's deformation, Theta correspondence, Finite fields, }
+
+
+\title[]{Cheet Sheet for geometric representation theory}
+
+
+% Begin Release mode 
+\def\highlightokay{} 
+% \long\def\editc#1{}
+% \long\def\mjj#1{#1}
+% \long\def\loke#1{#1}
+% \long\def\mv#1{}
+% \long\def\delete#1{}
+% \long\def\mjjd#1#2{#1}
+% End Release mode
+
+\def\HW{\rH(W)}
+
+\def\sSB{{\sS(\sB_0)}}
+\def\Sww{{S_{w}}}
+\def\bSb{{\bS(\bfbb)}}
+\def\bSbz{{\bS(\bfbbz)}}
+\def\dgbSb{{\bS(\dgbfbb)}}
+\def\ssbSb{{\bS(\ssbfbb)}}
+
+\def\bfSp{\mathbf{Sp}}
+\def\bfSH{\mathbf{SH}}
+
+\def\ch{\mathrm{ch}}
+
+\def\KSp{{\Sp_{\sB}}}
+\def\KSpp{{\Sp_{\sB,0^+}}}
+\def\wtKSp{{\wtSp_{\sB}}}
+\def\wtKSpp{{\wtSp_{\sB,0^+}}}
+\def\CSPT{\Xi}
+
+\def\wteep{\widetilde{e'}}
+\def\op{{\mathrm{op}}}
+\def\sfTheta{\mathsf{\Theta}}
+\def\sftheta{\mathsf{\theta}}
+\def\dbsfN{\breve{\sfN}}
+\def\dotcF{\dot{\cF}}
+\def\dotxx{\dot{x}}
+\def\Cusp#1{\mathrm{Cusp}({#1})}
+
+\def\No{N_1}
+
+\def\IInd#1#2{I_{#1,#2}}
+
+\def\AND{\quad\text{and}\quad}
+\providecommand{\Span}{\mathrm{Span}}
+\providecommand{\qtoone}{\xrightarrow{\ \ q\to 1\ \ }}
+
+\def\barcA{\overline{\cA}}
+\def\barcAkk{\overline{\cA}_{k}}
+\def\dcA{{\partial\cA}}
+\def\hatcA{\widehat{\cA}}
+
+\def\daa{\dot{a}}
+\def\dww{\dot{w}}
+
+\def\BWp{B_{W^+}}
+\def\BVp{B_{V^+}}
+\def\SSS{\subsection{}}
+
+\def\tcV{\widetilde{\cV}}
+
+%\def\sfss{s}
+%\def\sftt{t}
+
+
+\def\Akk{A_{k}}
+\def\cAkk{\cA_{k}}
+\def\Ak'{A'_{k-1}}
+\def\cAk'{\cA'_{k-1}}
+\def\tcB{{\widetilde{\cB}}}
+\def\tcO{{\widetilde{\cO}}}
+
+\def\PGL{{\mathrm{PGL}}}
+
+\def\RS{\mathrm{RS}}
+\def\tcN{\widetilde{\cN}}
+\def\ttcN{{\tsup[2]{\cN}}}
+\def\Herm{\mathrm{Herm}}
+\def\pt{\mathrm{pt}}
+\def\Supp{\mathrm{supp}}
+\def\For {\mathrm {For}}
+
+\def\Znu{\bZ[\nu^{\half},\nu^{-\half}]}
+
+\def\NLone{\cN_{\bL_1}}
+\def\NLtwo{\cN_{\bL_2}}
+
+\def\PB{{\mathrm{Perv}}_{B}}
+\def\DB{D^b_{m,B}}
+\def\DtateB{D^{Tate}_{B}}
+\def\cHtate{\cH^{Tate}}
+\def\Infl{{\mathrm{Infl}}}
+
+\begin{document}
+
+\def\sfPp{\sfP_{V'^+}}
+\def\xiVpp{\xi_{V'^+}}
+\def\sfbb{\bW}
+\def\disc{\mathrm{disc}}
+
+\def\lVp{l'}
+\def\lWp{l}
+\def\ZV{Z'}
+\def\ZW{Z}
+\def\PV{P'}
+\def\PW{P}
+\def\LV{L'}
+\def\LW{L}
+\def\UV{U'}
+\def\UW{U}
+%\def\lVp{l_{V^+}}
+%\def\lWp{l_{W^+}}
+%
+%\def\ZV{Z_{V^+}}
+%\def\ZW{Z_{W^+}}
+%\def\PV{P_{V^+}}
+%\def\PW{P_{W^+}}
+%\def\LV{L_{V^+}}
+%\def\LW{L_{W^+}}
+%\def\UV{U_{V^+}}
+%\def\UW{U_{W^+}}
+
+\def\cksigmaP{\cksigma_{P}}
+\def\cksigmaPp{\cksigma'_{P'}}
+\def\sigmaP{\sigma_{l}}
+\def\sigmaL{\sigma_{L}}
+\def\tsigmaL{\widetilde{\sigma}_{L}}
+\def\sigmaPp{\sigma'_{l'}}
+
+\def\tsgn{\widetilde{\sgn}}
+\def\sigmaPW{\sigma_{\PW}}
+\def\sigmaPV{\sigma'_{\PV}}
+\def\eV{\varepsilon_V}
+
+\def\Mp{\mathrm{Mp}}
+
+\def\SPM{\mathrm{SPM}}
+\def\Tate{\mathrm{Tate}}
+\def\bcF{\overline{\cF}}
+
+
+
+\def\Iso{\mathrm{Iso}}
+\def\CIC{{\mathcal{IC}}}
+\def\IC{{\mathrm{IC}}}
+\def\DBB{D_{\barB_1\times B_2}(\cN_{\bL})}
+\def\piSpr{\pi^{\mathrm{Spr}}}
+\def\NCC{\mathrm{cc}}
+\def\cNC{\cN^\bC}
+\def\cNF{\cN^{\olF}}
+\def\HBM{H_{top}^{BM}}
+
+%\def\deltaan{\delta_{\rm an}}
+\def\deltaan{\delta}
+
+\def\Weil#1{{{\omega}_{\ensuremath{#1}}}}
+
+\def\tNV{\widetilde{\mathcal{N}}_{\mathbb V}}
+\def\tNVs{\widetilde{\mathcal{N}}_{\mathbb V, s}}
+\def\ttNVs{\accentset{\approx}{\mathcal{N}}_{\mathbb V, s}}
+\def\NV{{\mathcal{N}}_{\mathbb V}}
+
+\maketitle
+\setcounter{tocdepth}{1}
+
+
+\newcommand{\dashedslash}{%
+  \tikz[baseline, x=1.2ex, y=1.2ex, line width=0.1ex, dash pattern=on 0.4ex off 0.3ex]{
+    \draw (0,0) -- (0.6,1.5); % This draws the slash
+  }%
+}
+ \tableofcontents 
+
+\section{Notation}
+For any variety $X$, let $a_X : X\to \pt$ be the obvious map. 
+
+We consider the Cartesian diagram
+\[
+\begin{tikzcd}
+X' \ar[r,"g'"] \ar[d,"f'"] & X \ar[d,"f"] \\
+Y' \ar[r,"g"] & Y 
+\end{tikzcd}  
+\]
+
+We also consider 
+\[
+\begin{tikzcd}
+  Z  \ar[r,"i"] & X & U \ar[l,"j"']  
+\end{tikzcd}
+\]
+where $i$ is a closed immersion and $j$ is an open immersion, $X= Z \sqcup U$.
+
+\section{Functor}
+$f_* : D^+(X) \to D^+(Y)$ is the derived pushforward.
+
+$f_*$ is right adjoint to $f^*$. 
+
+$f_! : D^+(X) \to D^+(Y)$ is the derived proper pushforward. 
+
+
+
+$f_!(\cF)(U) := \set{s\in \cF(f^{-1}(U))| f|_{\Supp s} : \Supp s\to U \text{ is proper}}$. 
+
+If $f:Y\to X$ is locally closed,  
+$f^!(U) = \lim_{\to \\ V \subseteq X \text{ open }\\ V\cap Y = U}  \set{s \in \cF(U)|\Supp s \subseteq U}$. 
+
+If $f$ is open embedding, $f^! = f^*$.
+If $f$ is locally closed embedding, $f^!$ is left exact. 
+
+$i_x^! \cF$ is called costalk. 
+\[
+\Gamma_Y(\cF) = f_* f^! \cF
+\]
+\[
+f^! = f^* \Gamma_Y(\cF).   
+\]
+
+$f^!\cF \to f^* \cF$ is natural.
+
+$f^!$ is right adjoint to $f_!$. 
+
+The natural map 
+\[
+f_!(\cF) \rightarrow f_*(\cF).  
+\]
+
+Proper Base change: 
+\[
+g^* f_! \cong f'_! g^*.  
+\]
+
+Now $(a_X)_! (\cF) = \Gamma_c(\cF)$ which is the cohomology with compact support. 
+
+\[
+i^* j_! =0 \quad i^! j_* =0 \quad  j^* i_* = 0.  
+\]
+
+Distinguished triangle:
+\[
+j_!j^* \cF \to \cF \to i_* i^* \cF \to   
+\]
+\[
+i_* i^! \cF \to \cF \to j_* j^* \cF \to   
+\]
+
+\subsection{Cohomology of $\bP^1$}
+Consider 
+\[
+\set{0}\xrightarrow{\ \ i\ \ } \bP^1 \xleftarrow{\ \ j \ \ } \bA^1 
+\]
+We use the machinery to compute $H^i_c(\bP^1,\cF) = H^i(\bP^1,\cF)$. % (since $\bP^1$ is projective). 
+Where $\cF$ is a constructible sheaf with respect to the above stratification.
+
+Apply $(a_X)_!$ to the distinguished triangle
+\[
+j_! j^* \cF \to \cF \to i_* i^* \cF \to  
+\]
+we get 
+\[
+\to H_c^i(\cF|_{\bA^1}) \to H^i_c(\bP^1,\cF) \to H^i_c(\set{0},\cF) \to
+\]
+
+Note that $\cL := \cF_{\bA^1}$ is a local system, take any $y\in \bA^1$ then  
+\[
+   H_c^i(\cF|_{\bA^1}) = (a_X)_! (\cL) = \bD((a_X)_! (\cL))^\vee = (a_X)_*(\bD(\cL))^\vee =  (a_X)_*(\cL^\vee[2](1))^\vee
+   = (\cL_y^\vee[2](1))^\vee
+   = \cL_y[-2](-1) 
+\]
+
+Assume $\cL_y$ is Tate of weight $0$,  then
+\[
+H^i(\cL_y[-2](-1)) = 0 \text{ if } i\not\equiv 0 \pmod 2.  
+\]
+and 
+\[
+H^i(\cL_y[-2](-1)) = H^{i-2}(\cL_y)(-1)  
+\]
+is a direct sum of $\Ql(-1 - \frac{i-2}{2}) = \Ql(- \frac{i}{2})$. 
+%So $H^i_c(\bP^1,\cF)$ is Tate type of weight $0$.
+So 
+\[
+H^i_c(\bP^1,\cF) = \cF_y[-2](-1) + \cF_0
+\]
+
+So assume $\cF$ is pointwise Tate, then 
+$H^i_c(\bP^1,\cF)$ is Tate type. 
+
+
+% The following computation is not correct 
+% since $\cF$ is not a local system.
+% or of the form $f^* \cG$. 
+% Note that $({y}, X)$ is a smooth pair with respect to $a_X$. 
+% So 
+% \[
+% i^! \cF = \cF_{0}[-2](-1)  
+% \]
+
+
+% Apply $(a_X)_*$ to the distinguished triangle
+% \[
+% i_* i^! \cF \to \cF \to j_* j^* \cF \to  
+% \]
+% we get 
+% \[
+% \to H^{i-2}(\cF_0)(1) \to H^i(\bP^1,\cF) \to H^i(\cF_y) \to
+% \]
+% So 
+% \[
+% H^i(\bP^1, \cF) = \cF_0[-2](-1) + \cF_y  
+% \]
+
+% This is very problematic!
+
+
+\subsection{smooth pair}
+Smooth pair $(Z,X)$ wrt to $f : X\to S $ means $f$ is smooth with relative dimension $d$ and $f|_Z$ is smooth with relative dimension $d-r$ and $Z$ is codimension $r$ in $X$. 
+Then we have 
+\[
+ i^*_Z (\cF) [-2r](-r)\to i^i \cF 
+\]
+and the map is an isomorphism if $\cF$ is a local system or $\cF$ is in $f^* (D^+(S))$. 
+
+
+
+\section{Shifting}
+Let $\cF$ be a complex, then 
+$\cF[n]$ is the complex with $i$-th term $(\cF[n])^i := \cF^{i+n}$.
+Note that $\Ql[n]$ is non-zero only in the degree $-n$.   
+
+
+\section{Tate type}
+
+Let $\cF \in D_m(X)$. 
+It is called pointwise Tate with weight $w$
+ if for each point $x\in X$,  
+ \[
+H^i(\cF_x)  = \begin{cases} 
+  \text{has a filtration such that  its quotient has the form } 
+  \Ql(-\frac{w+l}{2}) & l \equiv w \pmod 2. \\
+  0 & \text{otherwise.}
+\end{cases}
+ \]
+
+Let $\cO\subset X$ be a smooth subvariety of dimension $d$. 
+Then 
+\[
+ i_{\cO,!}(\Ql)[d](\frac{d}{2})
+ \]
+ is Tate of weight $0$.
+
+
+ This is a specail case 
+
+
+\section{Verdier duality}
+\[
+\bD(\cF) = R\Hom(\cF, \omega_X).
+\]
+
+We have 
+\[
+ f_*\bD(\cF)  = \bD(f_!\cF)
+ \quad 
+f^! \bD \cF  = \bD (f^* \cF).
+\]
+\[
+ f_!\bD(\cF)  = \bD(f_*\cF)
+ \quad 
+f^* \bD \cF  = \bD (f^! \cF).
+\]
+
+
+
+There is a natural pairing, 
+\[
+\bD(\cF) \otimes^L \cF \to \omega_X  
+\]
+where 
+\[
+  \omega_X = a^!_X \bfkk_\pt
+\]
+   is the dualizing complex.
+
+\subsection{}
+$f : X\to Y$ is smooth of relative dimension $d$. 
+Then
+\[
+f^* (\cF)[2d](d) \xrightarrow{\cong} f^! \cF.  
+\]
+
+\subsection{}
+Assume $X$ is smooth with $d=\dim X$.  
+
+The Ponicare-duality: 
+\[
+\omega_X  = \bfkk_X[2d](d).
+\]
+
+
+Now if $\cF$ is a local system on $X$, 
+\[
+\bD(\cF)  = \cF^\vee[2d](d). 
+\]
+
+
+\subsection{}
+
+
+
+Now let $X$ have an attracting $\bG_m$ action (the action extends to $\bA^1$).
+Consider
+\[
+X^{\bG_m} \xrightarrow{i} X \xrightarrow{p} X^{\bG_m}
+\]
+
+
+ \section{Hecke category}
+For a smooth variety of dimension $n$, 
+$$\bD(\cF)_x = \bD(\cF_x)[2n](n).$$
+
+Consider the category $\cH := D_{m,B}(G/B)$. 
+Let $\cO_s := B s B$. 
+
+Take simple reflection $s\in W$. 
+Let 
+\[
+IC_s := IC(\cO_s,\Ql)(\half) = i_{\cO_s,!}(\Ql)[1](\half).      
+\]
+(Note that $\overline{\cO_s} = P_s/B$ is the projective line, so smooth.Here $P_s = \braket{b,s}$.)
+
+Similarly, define  
+\[
+IC_w := IC(\cO_w,\Ql)(l(w)/2).   
+\]
+One check that 
+\[
+  \begin{split}
+ \bD(IC_w) =& \bD (IC(\cO_w, \Ql(l(w)/2)))\\ =& IC(\cO_w, (\Ql(l(w)/2))^\vee(l(w))\\ =& IC(\cO_w,\Ql(l(w)/2)) \\
+ =& IC_w.
+  \end{split}
+\]
+Then it is known that $IC_w$ is pure of weight $0$. 
+
+
+Recall that $l(w)$ is the dimension of $BwB/B$. 
+On the other hand, 
+define 
+\[
+\Delta_w = j_{\cO_w,!}\Ql[l(w)](l(w)/2). 
+\]
+then it is also pure of weight $0$.
+
+
+The in following, we consider Achar exercise~7.2.7 (with the consideration of weight). 
+The Flag variety case, with $G=PGL_2$. 
+\[
+\Delta_s = j_{s,!} \Ql [1](\half)
+\]
+ is the sheaf supported on $BsB/B$.  
+
+
+$\Delta_e = j_{s,!}\Ql[0]$ is the skyscraper sheaf. 
+
+$\IC_s = j_{s,!*}\Ql [1](\half) = \Ql[1](\half)$ is the shifted and twisted constant sheaf. 
+$\IC_e = j_{e,!*} \Ql [0] = \Ql$ is the skyscraper sheaf on $B\in \cB$. 
+
+Now shift the exact sequence
+\[
+ 0\to \Delta_s  \to \IC_s \to \IC_e[1](\half) \to 0   
+\]
+yields
+\[
+ 0 \to \IC_e(\half) \to \Delta_s \to \IC_s \to 0  \tag{$\star$}
+\]
+
+Now consider the co-standard module
+$\nabla_s = j_{s,*} \Ql[1]$.
+
+Take the Verdier duality map. 
+Recall that $\bD = \Hom(-,\omega_X)$, where $\omega_x = a_X^! \Ql = \Ql_X [2d](d)$ and $a_X : X\to \pt$ for smooth $X$. 
+So $\bD(\cF[n]) = \Hom(\cF[n],\omega_X) = \Hom(\cF,\omega_X)[-n]$.
+Note that (a). $\bD(\Ql_X(n)) = \Ql_X[2d](d-n)$ (for smooth variety $X$ of dimension $d$). 
+(b). $f_* \bD = \bD f_!$ (c). $f^!\bD = \bD f^*$.
+(d). $\bD j_* = j_! \bD$ for open embedding $j$ (e). $\bD\bD = \id$.
+
+Combine (a). we have 
+$\bD(\Ql_X[k](n)) = \Ql_X[2d-k](d-n)$
+
+Now 
+\[
+\bD \Delta_s = \bD (j_{s,!} \Ql[1](\half)) = j_{s,*} \bD (\Ql[1](\half)) 
+= j_{s,*} \Ql[1](\half) = \nabla_s 
+\]
+\[
+\bD (\IC_s) = \IC_s . 
+\]
+Since a point is zero-dimensional, we have  
+\[
+\bD (\IC_e[1](\half)) = \bD j_{e,!} \bQ[1](\half) =  j_{e,*} \bD(\bQ[1](\half)) = \IC_e[1](\half). 
+\]
+Take dual on equation $(\star)$, we get
+\[
+0 \to \IC_s \to \nabla_s \to \IC_e(\half) \to 0,  
+\]
+
+
+
+
+
+%%\bibliographystyle{apalike}
+\printbibliography
+
+\clearpage
+\ 
+\end{document}

@@ -1,0 +1,914 @@
+
+\documentclass{amsart}
+
+\usepackage{amsmath, amssymb, amsthm, amsfonts, mathrsfs, color}
+
+
+\input xy
+\xyoption{all}
+
+\usepackage{hyperref}
+
+%\usepackage{amsrefs}
+
+\swapnumbers
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[subsubsection]{Theorem}
+\newtheorem{lemma}[subsubsection]{Lemma}
+\newtheorem{prop}[subsubsection]{Proposition}
+\newtheorem{cor}[subsubsection]{Corollary}
+\newtheorem{conj}[subsubsection]{Conjecture}
+\newtheorem{fact}[subsubsection]{Fact}
+\newtheorem{ansatz}[subsubsection]{Ansatz}
+\newtheorem*{claim}{Claim}
+
+\theoremstyle{definition}
+\newtheorem{defn}[subsubsection]{Definition}
+\newtheorem{cons}[subsubsection]{Construction}
+\newtheorem{remark}[subsubsection]{Remark}
+\newtheorem{exam}[subsubsection]{Example}
+\newtheorem{ques}[subsubsection]{Question}
+
+
+%\setcounter{tocdepth}{1}
+
+%%%%% page setup %%%%%
+
+\setlength{\textwidth}{460pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\topmargin}{0pt}
+\setlength{\textheight}{620pt}
+
+
+
+%%%%%%%%% mathbb %%%%%%%%
+
+\renewcommand\AA{\mathbb{A}}
+\newcommand\BB{\mathbb{B}}
+\newcommand\CC{\mathbb{C}}
+\newcommand\DD{\mathbb{D}}
+\newcommand\EE{\mathbb{E}}
+\newcommand\FF{\mathbb{F}}
+\newcommand\GG{\mathbb{G}}
+\newcommand\HH{\mathbb{H}}
+\newcommand\II{\mathbb{I}}
+\newcommand\JJ{\mathbb{J}}
+\newcommand\KK{\mathbb{K}}
+\newcommand\LL{\mathbb{L}}
+\newcommand\MM{\mathbb{M}}
+\newcommand\NN{\mathbb{N}}
+\newcommand\OO{\mathbb{O}}
+\newcommand\PP{\mathbb{P}}
+\newcommand\QQ{\mathbb{Q}}
+\newcommand\RR{\mathbb{R}}
+\renewcommand\SS{\mathbb{S}}
+\newcommand\TT{\mathbb{T}}
+\newcommand\UU{\mathbb{U}}
+\newcommand\VV{\mathbb{V}}
+\newcommand\WW{\mathbb{W}}
+\newcommand\XX{\mathbb{X}}
+\newcommand\YY{\mathbb{Y}}
+\newcommand\ZZ{\mathbb{Z}}
+
+%%%%%%%% mathcal %%%%%%%%
+
+\newcommand\calA{\mathcal{A}}
+\newcommand\calB{\mathcal{B}}
+\newcommand\calC{\mathcal{C}}
+\newcommand\calD{\mathcal{D}}
+\newcommand\calE{\mathcal{E}}
+\newcommand\calF{\mathcal{F}}
+\newcommand\calG{\mathcal{G}}
+\newcommand\calH{\mathcal{H}}
+\newcommand\calI{\mathcal{I}}
+\newcommand\calJ{\mathcal{J}}
+\newcommand\calK{\mathcal{K}}
+\newcommand\calL{\mathcal{L}}
+\newcommand\calM{\mathcal{M}}
+\newcommand\calN{\mathcal{N}}
+\newcommand\calO{\mathcal{O}}
+\newcommand\calP{\mathcal{P}}
+\newcommand\calQ{\mathcal{Q}}
+\newcommand\calR{\mathcal{R}}
+\newcommand\calS{\mathcal{S}}
+\newcommand\calT{\mathcal{T}}
+\newcommand\calU{\mathcal{U}}
+\newcommand\calV{\mathcal{V}}
+\newcommand\calW{\mathcal{W}}
+\newcommand\calX{\mathcal{X}}
+\newcommand\calY{\mathcal{Y}}
+\newcommand\calZ{\mathcal{Z}}
+
+
+\newcommand\cA{\mathcal{A}}
+\newcommand\cB{\mathcal{B}}
+\newcommand\cC{\mathcal{C}}
+\newcommand\cD{\mathcal{D}}
+\newcommand\cE{\mathcal{E}}
+\newcommand\cF{\mathcal{F}}
+\newcommand\cG{\mathcal{G}}
+\newcommand\cH{\mathcal{H}}
+\newcommand\cI{\mathcal{I}}
+\newcommand\cJ{\mathcal{J}}
+\newcommand\cK{\mathcal{K}}
+\newcommand\cL{\mathcal{L}}
+\newcommand\cM{\mathcal{M}}
+\newcommand\cN{\mathcal{N}}
+\newcommand\cO{\mathcal{O}}
+\newcommand\cP{\mathcal{P}}
+\newcommand\cQ{\mathcal{Q}}
+\newcommand\cR{\mathcal{R}}
+\newcommand\cS{\mathcal{S}}
+\newcommand\cT{\mathcal{T}}
+\newcommand\cU{\mathcal{U}}
+\newcommand\cV{\mathcal{V}}
+\newcommand\cW{\mathcal{W}}
+\newcommand\cX{\mathcal{X}}
+\newcommand\cY{\mathcal{Y}}
+\newcommand\cZ{\mathcal{Z}}
+
+%%%%%%%%% bold face %%%%%%%%%%
+
+\newcommand\bA{\mathbf{A}}
+\newcommand\bB{\mathbf{B}}
+\newcommand\bC{\mathbf{C}}
+\newcommand\bD{\mathbf{D}}
+\newcommand\bE{\mathbf{E}}
+\newcommand\bF{\mathbf{F}}
+\newcommand\bG{\mathbf{G}}
+\newcommand\bH{\mathbf{H}}
+\newcommand\bI{\mathbf{I}}
+\newcommand\bJ{\mathbf{J}}
+\newcommand\bK{\mathbf{K}}
+\newcommand\bL{\mathbf{L}}
+\newcommand\bM{\mathbf{M}}
+\newcommand\bN{\mathbf{N}}
+\newcommand\bO{\mathbf{O}}
+\newcommand\bP{\mathbf{P}}
+\newcommand\bQ{\mathbf{Q}}
+\newcommand\bR{\mathbf{R}}
+\newcommand\bS{\mathbf{S}}
+\newcommand\bT{\mathbf{T}}
+\newcommand\bU{\mathbf{U}}
+\newcommand\bV{\mathbf{V}}
+\newcommand\bW{\mathbf{W}}
+\newcommand\bX{\mathbf{X}}
+\newcommand\bY{\mathbf{Y}}
+\newcommand\bZ{\mathbf{Z}}
+
+
+\newcommand\bq{\mathbf{q}}
+\newcommand\bv{\mathbf{v}}
+\newcommand\bw{\mathbf{w}}
+
+
+%%%%%%%% frak %%%%%%%%
+
+
+\newcommand\frA{\mathfrak{A}}
+\newcommand\frB{\mathfrak{B}}
+\newcommand\frC{\mathfrak{C}}
+\newcommand\frD{\mathfrak{D}}
+\newcommand\frE{\mathfrak{E}}
+\newcommand\frF{\mathfrak{F}}
+\newcommand\frG{\mathfrak{G}}
+\newcommand\frH{\mathfrak{H}}
+\newcommand\frI{\mathfrak{I}}
+\newcommand\frJ{\mathfrak{J}}
+\newcommand\frK{\mathfrak{K}}
+\newcommand\frL{\mathfrak{L}}
+\newcommand\frM{\mathfrak{M}}
+\newcommand\frN{\mathfrak{N}}
+\newcommand\frO{\mathfrak{O}}
+\newcommand\frP{\mathfrak{P}}
+\newcommand\frQ{\mathfrak{Q}}
+\newcommand\frR{\mathfrak{R}}
+\newcommand\frS{\mathfrak{S}}
+\newcommand\frT{\mathfrak{T}}
+\newcommand\frU{\mathfrak{U}}
+\newcommand\frV{\mathfrak{V}}
+\newcommand\frW{\mathfrak{W}}
+\newcommand\frX{\mathfrak{X}}
+\newcommand\frY{\mathfrak{Y}}
+\newcommand\frZ{\mathfrak{Z}}
+
+\newcommand\fra{\mathfrak{a}}
+\newcommand\frb{\mathfrak{b}}
+\newcommand\frc{\mathfrak{c}}
+\newcommand\frd{\mathfrak{d}}
+\newcommand\fre{\mathfrak{e}}
+\newcommand\frf{\mathfrak{f}}
+\newcommand\frg{\mathfrak{g}}
+\newcommand\frh{\mathfrak{h}}
+\newcommand\fri{\mathfrak{i}}
+\newcommand\frj{\mathfrak{j}}
+\newcommand\frk{\mathfrak{k}}
+\newcommand\frl{\mathfrak{l}}
+\newcommand\fm{\mathfrak{m}}
+\newcommand\frn{\mathfrak{n}}
+\newcommand\frp{\mathfrak{p}}
+\newcommand\frq{\mathfrak{q}}
+\newcommand\frr{\mathfrak{r}}
+\newcommand\frs{\mathfrak{s}}
+\newcommand\frt{\mathfrak{t}}
+\newcommand\fru{\mathfrak{u}}
+\newcommand\frv{\mathfrak{v}}
+\newcommand\frw{\mathfrak{w}}
+\newcommand\frx{\mathfrak{x}}
+\newcommand\fry{\mathfrak{y}}
+\newcommand\frz{\mathfrak{z}}
+
+
+
+%%%%%%% script %%%%%%%%
+\newcommand{\sA}{{\mathscr{A}}}
+\newcommand{\sB}{{\mathscr{B}}}
+\newcommand{\sC}{{\mathscr{C}}}
+\newcommand{\sD}{{\mathscr{D}}}
+\newcommand{\sE}{{\mathscr{E}}}
+\newcommand{\sF}{{\mathscr{F}}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sH}{{\mathscr{H}}}
+\newcommand{\sI}{{\mathscr{I}}}
+\newcommand{\sJ}{{\mathscr{J}}}
+\newcommand{\sK}{{\mathscr{K}}}
+\newcommand{\sL}{{\mathscr{L}}}
+\newcommand{\sM}{{\mathscr{M}}}
+\newcommand{\sN}{{\mathscr{N}}}
+\newcommand{\sO}{{\mathscr{O}}}
+\newcommand{\sP}{{\mathscr{P}}}
+\newcommand{\sQ}{{\mathscr{Q}}}
+\newcommand{\sR}{{\mathscr{R}}}
+\newcommand{\sS}{{\mathscr{S}}}
+\newcommand{\sT}{{\mathscr{T}}}
+\newcommand{\sU}{{\mathscr{U}}}
+\newcommand{\sV}{{\mathscr{V}}}
+\newcommand{\sW}{{\mathscr{W}}}
+\newcommand{\sX}{{\mathscr{X}}}
+\newcommand{\sY}{{\mathscr{Y}}}
+\newcommand{\sZ}{{\mathscr{Z}}}
+
+
+%%%%%%%% tilde %%%%%%%%%
+
+\newcommand\tilA{\widetilde{A}}
+\newcommand\tilB{\widetilde{B}}
+\newcommand\tilC{\widetilde{C}}
+\newcommand\tilD{\widetilde{D}}
+\newcommand\tilE{\widetilde{E}}
+\newcommand\tilF{\widetilde{F}}
+\newcommand\tilG{\widetilde{G}}
+\newcommand\tilH{\widetilde{H}}
+\newcommand\tilI{\widetilde{I}}
+\newcommand\tilJ{\widetilde{J}}
+\newcommand\tilK{\widetilde{K}}
+\newcommand\tilL{\widetilde{L}}
+\newcommand\tilM{\widetilde{M}}
+\newcommand\tilN{\widetilde{N}}
+\newcommand\tilO{\widetilde{O}}
+\newcommand\tilP{\widetilde{P}}
+\newcommand\tilQ{\widetilde{Q}}
+\newcommand\tilR{\widetilde{R}}
+\newcommand\tilS{\widetilde{S}}
+\newcommand\tilT{\widetilde{T}}
+\newcommand\tilU{\widetilde{U}}
+\newcommand\tilV{\widetilde{V}}
+\newcommand\tilW{\widetilde{W}}
+\newcommand\tilX{\widetilde{X}}
+\newcommand\tilY{\widetilde{Y}}
+\newcommand\tilZ{\widetilde{Z}}
+
+\newcommand\tila{\widetilde{a}}
+\newcommand\tilb{\widetilde{b}}
+\newcommand\tilc{\widetilde{c}}
+\newcommand\tild{\widetilde{d}}
+\newcommand\tile{\widetilde{e}}
+\newcommand\tilf{\widetilde{f}}
+\newcommand\tilg{\widetilde{g}}
+\newcommand\tilh{\widetilde{h}}
+\newcommand\tili{\widetilde{i}}
+\newcommand\tilj{\widetilde{j}}
+\newcommand\tilk{\widetilde{k}}
+%\newcommand\till{\widetilde{l}}
+\newcommand\tilm{\widetilde{m}}
+\newcommand\tiln{\widetilde{n}}
+\newcommand\tilo{\widetilde{o}}
+\newcommand\tilp{\widetilde{p}}
+\newcommand\tilq{\widetilde{q}}
+\newcommand\tilr{\widetilde{r}}
+\newcommand\tils{\widetilde{s}}
+\newcommand\tilt{\widetilde{t}}
+\newcommand\tilu{\widetilde{u}}
+\newcommand\tilv{\widetilde{v}}
+\newcommand\tilw{\widetilde{w}}
+\newcommand\tilx{\widetilde{x}}
+\newcommand\tily{\widetilde{y}}
+\newcommand\tilz{\widetilde{z}}
+
+%%%%%%%% hat %%%%%%%%%
+
+\newcommand\hatG{\widehat{G}}
+
+
+%%%%%%%% check %%%%%%%%
+
+\newcommand\dA{A^{\vee}}
+\newcommand\dB{B^{\vee}}
+\newcommand\dC{C^{\vee}}
+\newcommand\dG{G^{\vee}}
+\newcommand\dH{H^{\vee}}
+\newcommand\dK{K^{\vee}}
+\newcommand\dL{L^{\vee}}
+\newcommand\dM{M^{\vee}}
+\newcommand\dN{N^{\vee}}
+\newcommand\dO{O^{\vee}}
+\newcommand\dP{P^{\vee}}
+\newcommand\dQ{Q^{\vee}}
+\newcommand\dR{R^{\vee}}
+\newcommand\dS{S^{\vee}}
+\newcommand\dT{T^{\vee}}
+\newcommand\dU{U^{\vee}}
+\newcommand\dX{X^{\vee}}
+\newcommand\dY{Y^{\vee}}
+\newcommand\dZ{Z^{\vee}}
+
+\newcommand\dbT{\bT^{\vee}}
+\newcommand\dbC{\bC^{\vee}}
+
+
+%\newcommand\da{\mathfrak{a}^{\vee}}
+\newcommand\dc{\mathfrak{c}^{\vee}}
+\newcommand\dbc{\mathbf{\mathfrak{c}}^{\vee}}
+\newcommand\de{e^{\vee}}
+\newcommand\df{f^{\vee}}
+\renewcommand\dh{h^{\vee}}
+
+%\newcommand\dk{\mathfrak{k}^{\vee}}
+\newcommand\dt{\mathfrak{t}^{\vee}}
+%\newcommand\dn{\mathfrak{n}^{\vee}}
+%\newcommand\dm{\mathfrak{m}^{\vee}}
+%\renewcommand\dh{\mathfrak{h}^{\vee}}
+%\newcommand\db{\mathfrak{b}^{\vee}}
+%\renewcommand\dp{\mathfrak{p}^{\vee}}
+%\newcommand\dq{\mathfrak{q}^{\vee}}
+%\newcommand\dl{\mathfrak{l}^{\vee}}
+%\newcommand\ds{\mathfrak{s}^{\vee}}
+%\newcommand\dg{\mathfrak{g}^{\vee}}
+
+\newcommand\dth{{\theta^\vee}}
+
+
+
+%%%%%%%% standard operators %%%%%%%%
+
+\newcommand\ad{\textup{ad}}
+\newcommand\ab{\textup{ab}}
+\newcommand\aff{\textup{aff}}
+\newcommand\Aff{\textup{Aff}}
+\newcommand\alg{\textup{alg}}
+\newcommand\Alg{\textup{Alg}}
+\newcommand\apt{\textup{apt}}
+\newcommand\AS{\textup{AS}}
+\newcommand\Av{\textup{Av}}
+\newcommand\av{\textup{av}}
+\newcommand\BM{\textup{BM}}
+\newcommand{\Bun}{\textup{Bun}}
+\newcommand{\can}{\textup{can}}
+\newcommand{\ch}{\textup{char}}
+\newcommand{\codim}{\textup{codim}}
+\newcommand{\Coh}{\textup{Coh}}
+\newcommand{\coker}{\textup{coker}}
+\newcommand\Cone{\mathrm{Cone}}
+\newcommand{\Coor}{\textup{Coor}}
+\newcommand{\Corr}{\textup{Corr}}
+\newcommand\CS{\mathrm{CS}}
+\newcommand\CT{\mathrm{CT}}
+\newcommand\Div{\textup{Div}}
+\newcommand\Dyn{\textup{Dyn}}
+\newcommand\Eis{\mathrm{Eis}}
+\newcommand\ev{\textup{ev}}
+\newcommand{\even}{\textup{even}}
+\newcommand{\Fil}{\textup{Fil}}
+\newcommand{\Fl}{\textup{Fl}}
+\newcommand{\fl}{f\ell}
+\newcommand\Forg{\textup{Forg}}
+\newcommand\Four{\mathrm{Four}}
+\newcommand\Fr{\textup{Fr}}
+\newcommand\Frac{\textup{Frac}}
+\newcommand\Frob{\textup{Frob}}
+\newcommand\FT{\mathrm{FT}}
+\newcommand\Fun{\mathrm{Fun}}
+\newcommand\Gal{\textup{Gal}}
+\newcommand\geom{\textup{geom}}
+\newcommand\glob{\textup{glob}}
+\newcommand{\Gr}{\textup{Gr}}
+\newcommand{\gr}{\textup{gr}}
+\newcommand\Hk{\mathrm{Hk}}
+\newcommand{\Hecke}{\textup{Hecke}}
+\newcommand{\Hilb}{\textup{Hilb}}
+\newcommand\IC{\textup{IC}}
+\newcommand\id{\textup{id}}
+\renewcommand{\Im}{\textup{Im}}
+\newcommand{\Ind}{\textup{Ind}}
+\newcommand{\ind}{\textup{ind}}
+\newcommand\inv{\textup{inv}}
+\newcommand\Irr{\textup{Irr}}
+\newcommand\Jac{\textup{Jac}}
+\newcommand\lmod{\textup{-mod}}
+\newcommand\Lie{\textup{Lie}\ }
+\newcommand\Loc{\textup{Loc}}
+\newcommand\loc{\textup{loc}}
+\newcommand\Mod{\textup{Mod}}
+\newcommand\mon{\mathrm{mon}}
+\newcommand{\mult}{\textup{mult}}
+\newcommand\nil{\textup{nil}}
+\newcommand{\Nm}{\textup{Nm}}
+\newcommand{\odd}{\textup{odd}}
+\newcommand{\opp}{\textup{opp}}
+\newcommand\Out{\textup{Out}}
+\newcommand\PD{\textup{PD}}
+\newcommand{\Perf}{\textup{Perf}}
+\newcommand\Perv{\textup{Perv}}
+\newcommand{\Pic}{\textup{Pic}}
+\newcommand\pr{\textup{pr}}
+\newcommand\pro{\textup{pro}}
+\newcommand\Proj{\textup{Proj}}
+\newcommand\pt{\textup{pt}}
+\newcommand{\QCoh}{\textup{QCoh}}
+\newcommand{\Quot}{\textup{Quot}}
+\newcommand\rank{\textup{rank}\ }
+\newcommand{\red}{\textup{red}}
+\newcommand{\reg}{\textup{reg}}
+\newcommand\Rep{\textup{Rep}}
+\newcommand{\Res}{\textup{Res}}
+\newcommand\res{\textup{res}}
+\newcommand\rk{\textup{rk}}
+\newcommand\rs{\textup{rs}}
+\newcommand\Sat{\mathrm{Sat}}
+\newcommand\Sht{\textup{Sht}}
+\newcommand\Shv{\textup{Shv}}
+\newcommand\Span{\textup{Span}}
+\newcommand\Spec{\textup{Spec}\ }
+\newcommand\sph{\mathrm{sph}}
+\newcommand\St{\textup{St}}
+\newcommand\st{\textup{st}}
+\newcommand\Stab{\textup{Stab}}
+\newcommand\Supp{\textup{Supp}}
+\newcommand\Sym{\textup{Sym}}
+\newcommand{\tors}{\textup{tors}}
+\newcommand\Tot{\textup{Tot}}
+\newcommand{\Tr}{\textup{Tr}}
+\newcommand{\tr}{\textup{tr}}
+\newcommand\triv{\textup{triv}}
+\newcommand\unip{\textup{unip}}
+\newcommand{\univ}{\textup{univ}}
+\newcommand{\val}{\textup{val}}
+\newcommand{\Vect}{\textup{Vect}}
+\newcommand{\vol}{\textup{vol}}
+
+
+
+
+
+\newcommand\Aut{\textup{Aut}}
+\newcommand\Hom{\textup{Hom}}
+\newcommand\End{\textup{End}}
+\newcommand\Map{\textup{Map}}
+\newcommand\Mor{\textup{Mor}}
+\newcommand\uAut{\underline{\Aut}}
+\newcommand\uHom{\underline{\Hom}}
+\newcommand\uEnd{\underline{\End}}
+\newcommand\uMor{\underline{\Mor}}
+\newcommand{\RHom}{\bR\Hom}
+\newcommand\RuHom{\bR\uHom}
+\newcommand{\Ext}{\textup{Ext}}
+\newcommand{\uExt}{\underline{\Ext}}
+
+
+%%%%%%%% Lie groups and algebras %%%%%%%
+\newcommand\GL{\textup{GL}}
+\newcommand\gl{\mathfrak{gl}}
+\newcommand\PGL{\textup{PGL}}
+\newcommand\Ug{\textup{U}}
+\newcommand\ug{\mathfrak{u}}
+\newcommand\SL{\textup{SL}}
+\renewcommand\sl{\mathfrak{sl}}
+\newcommand\SU{\textup{SU}}
+\newcommand\su{\mathfrak{su}}
+\newcommand\GU{\textup{GU}}
+\newcommand\SO{\textup{SO}}
+\newcommand\PSO{\textup{PSO}}
+\newcommand\Spin{\textup{Spin}}
+\newcommand\GO{\textup{GO}}
+\newcommand\Og{\textup{O}}
+\newcommand\so{\mathfrak{so}}
+\newcommand\Sp{\textup{Sp}}
+\newcommand\PSp{\textup{PSp}}
+\renewcommand\sp{\mathfrak{sp}}
+\newcommand\GSp{\textup{GSp}}
+
+\newcommand{\Gm}{\GG_m}
+\newcommand\Ga{\GG_a}
+
+\newcommand{\Ad}{\textup{Ad}}
+\renewcommand\sc{\textup{sc}}
+\newcommand{\der}{\textup{der}}
+
+\newcommand\xch{\mathbb{X}^*}
+\newcommand\xcoch{\mathbb{X}_*}
+
+
+%%%%%%% common symbols %%%%%%%%
+
+\newcommand\upH{\textup{H}}
+\newcommand{\leftexp}[2]{{\vphantom{#2}}^{#1}{#2}}
+\newcommand{\pH}{\leftexp{p}{\textup{H}}}
+\newcommand{\trpose}[1]{\leftexp{t}{#1}}
+\newcommand{\Ql}{\QQ_{\ell}}
+\newcommand{\Qlbar}{\overline{\QQ}_\ell}
+\newcommand{\const}[1]{\overline{\QQ}_{\ell,#1}}
+\newcommand{\twtimes}[1]{\stackrel{#1}{\times}}
+\newcommand{\hotimes}{\widehat{\otimes}}
+\newcommand{\htimes}{\widehat{\times}}
+\renewcommand{\j}[1]{\langle{#1}\rangle}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand\quash[1]{}
+\newcommand\mat[4]{\left(\begin{array}{cc} #1 & #2 \\ #3 & #4 \end{array}\right)}  % 2-by-2 matrix
+\newcommand\un{\underline}
+\newcommand{\bu}{\bullet}
+\newcommand{\ov}{\overline}
+\newcommand{\bs}{\backslash}
+\newcommand{\tl}[1]{[\![#1]\!]}
+\newcommand{\lr}[1]{(\!(#1)\!)}
+\newcommand\sss{\subsubsection}
+
+
+
+
+\newcommand\op{\oplus}
+\newcommand\ot{\otimes}
+\newcommand\bt{\boxtimes}
+\newcommand\one{\mathbf{1}}
+\newcommand{\sslash}{\mathbin{/\mkern-6mu/}}
+\renewcommand\c\circ
+\newcommand{\vn}{\varnothing}
+\newcommand{\pl}{\partial}
+\newcommand{\colim}{\textup{colim}}
+
+\newcommand{\homo}[2]{\mathbf{H}_{#1}({#2})}   % sheaf
+\newcommand{\homog}[2]{\textup{H}_{#1}({#2})}  % plain group
+\newcommand{\coho}[2]{\mathbf{H}^{#1}({#2})}    % sheaf
+\newcommand{\cohog}[2]{\textup{H}^{#1}({#2})}     % plain group
+\newcommand{\cohoc}[2]{\textup{H}_{c}^{#1}({#2})}     % compact support
+\newcommand{\hBM}[2]{\textup{H}^{\textup{BM}}_{#1}({#2})}  % Borel-Moore
+
+
+
+%%% arrows %%%%
+\newcommand\mt{\mapsto}
+\newcommand{\incl}{\hookrightarrow}
+\newcommand{\isom}{\stackrel{\sim}{\to}}
+\newcommand{\bij}{\leftrightarrow}
+\newcommand{\surj}{\twoheadrightarrow}
+\newcommand{\oll}{\overleftarrow}
+\newcommand{\orr}{\overrightarrow}
+\newcommand{\olr}{\overleftrightarrow}
+\newcommand\xr{\xrightarrow}
+\newcommand{\ari}{\ar@{^{(}->}} % inclusion in xy diagram
+
+%%%%% Greek %%%%%
+
+\renewcommand\a\alpha
+\renewcommand\b\beta
+\newcommand\g\gamma
+\newcommand\G\Gamma
+\renewcommand\d\delta
+\newcommand\D\Delta
+\newcommand{\e}{\epsilon}
+\renewcommand{\th}{\theta}
+\newcommand{\Th}{\Theta}
+\newcommand{\io}{\iota}
+\newcommand{\ph}{\varphi}
+\renewcommand\r\rho
+\newcommand{\s}{\sigma}
+\renewcommand{\t}{\tau}
+\newcommand{\x}{\chi}
+\newcommand{\y}{\eta}
+\newcommand{\z}{\zeta}
+\newcommand{\ep}{\epsilon}
+\newcommand{\vp}{\varpi}
+\renewcommand{\l}{\lambda}
+\renewcommand{\L}{\Lambda}
+\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sig}{\Sigma}
+
+
+
+%%%%%%% superscripts %%%%%%%%
+%\newcommand\dm{\diamondsuit}
+\newcommand\hs{\heartsuit}
+\newcommand\na{\natural}
+\newcommand\sh{\sharp}
+\newcommand\da{\dagger}
+
+
+%%%%% bar %%%%%%%%
+\newcommand{\kbar}{\overline{k}}
+\newcommand{\Qbar}{\overline{\QQ}}
+\newcommand{\Qp}{\mathbb{Q}_{p}}
+
+%%%%%% Galois groups %%%%%%%%
+\newcommand{\Gk}{\Gal(\kbar/k)}
+\newcommand{\GQ}{\Gal(\overline{\QQ}/\QQ)}
+\newcommand{\GQp}{\Gal(\overline{\QQ}_{p}/\QQ_{p})}
+
+
+
+%%%%%%% Spaces %%%%%%%%%%
+\newcommand\Yun[1]{{\color{red} #1}}
+\newcommand{\IH}{\mathrm{IH}}
+\newcommand{\Wa}{\mathbb{W}_{\aff}}
+\newcommand{\DrL}{\textup{DrL}}
+\newcommand{\Sh}{\textup{Sh}}
+\newcommand{\Ob}{\textup{Ob}}
+\newcommand{\Wh}{\textup{Wh}}
+\newcommand{\dPu}{P^{\vee, u}}
+\newcommand{\dBu}{B^{\vee, u}}
+\newcommand{\dQo}{Q^{\vee, -}}
+\newcommand{\dUo}{U^{\vee, -}}
+\newcommand{\sft}{\subset_{f.t.}}
+\newcommand{\lcm}{\textup{lcm}}
+\newcommand{\vs}{\textup{vs}}
+
+\newcommand{\dGreg}{G^{\vee,\reg}}
+\newcommand{\Morita}{\textup{Morita}}
+\newcommand{\Tri}{\textup{Tri}}
+\newcommand{\J}[1]{\left(\frac{#1}{J}\right)}
+\newcommand{\Jp}[1]{\left(\frac{#1}{J'}\right)}
+\newcommand{\biMod}{\textup{-Mod-}}
+\newcommand{\bimod}{\textup{-mod-}}
+\newcommand{\ha}{\frac{1}{2}}
+\newcommand{\Ch}{\textup{Ch}}
+\newcommand{\diag}{\textup{diag}}
+\newcommand{\At}{\textup{At}}
+\newcommand{\sgn}{\textup{sgn}}
+
+
+
+%opening
+
+\title{Hecke modules from non-polarizable symplectic representations}
+
+
+%\dedicatory{}
+%\author{Zhiwei Yun}
+%\thanks{Supported partially by the Simon Foundation.}
+%\address{Department of Mathematics, Massachusetts Institute of Technology, 77 Massachusetts Ave, Cambridge, MA 02139}
+%\email{zyun@mit.edu}
+%\date{}
+%\subjclass[2010]{Primary ; Secondary }
+%\keywords{}
+
+
+
+\begin{document}
+
+%\begin{abstract}
+%\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+
+
+\section{Plan}
+
+Anomaly-free, multiplicity-free symplectic representations $(G,W)$ from \cite[Table 1]{Knop-MF}, see \cite[Table 1, 2]{MaoWanZhang}
+\begin{enumerate}
+    \item Type I theta.
+    \item $G=\Sp_{2m}\times \Spin_7$, $W=\St_{2m}\bt \D_{2^3}$.
+    \item $\SL_2\times \Spin_9$, $W=\St_2\bt \D_{2^4}$.
+    \item $\Spin_{11}$, $W=\D_{2^5}$.
+    \item $\Spin_{12}$, $W=\D^\pm_{2^5}$.
+    \item $\Spin_{13}$, $W=\D_{2^6}$.
+    \item $\SL_6$, $W=\wedge^3(\St_6)$.
+    \item $\SL_2$, $W=\Sym^3(\St_2)$.
+    \item $G=E^{sc}_7$, $W$ has dimension $56$.
+\end{enumerate}
+We use $\D_{2^n}$ to denote the spin representation of $\Spin_{2n+1}$, and $\D^\pm_{2^n}$ to denote the half spin representations of $\Spin_{2n+2}$. The subscripts denote the dimension of the representations.
+
+We would like to construct sheaf-theoretic Schr\"odinger models quantizing the Hamiltonian reduction of $W$ by $B$. These should give $\cH_G$-module categories. Things to study: decomposition into simple modules, $W$-graphs, verifying FGT conjecture...  
+
+
+\section{$\SL_6$ acting on $\wedge^3$}
+
+\subsection{Geometry of $(G,W)$}
+Let $V$ be a $6$-dimensional space over $k$ and $G=\SL(V)$ acting on $W=\wedge^3(V)$. Fix a volume form $\Om$ on $V$, then $\SL(V)$ preserves the symplectic form $\j{\om_1,\om_2}=(\om_1\wedge \om_2)/\Om$. The pair $(\SL(V),\wedge^3(V))$ is a hyperspherical variety.
+
+Moment map:
+\begin{eqnarray}
+    \mu: W\to \frg^*\\
+    \om\mt (X\mt \j{\om,X\om}).
+\end{eqnarray}
+A generic point of $W$ looks like $\om_1+\om_2$ where $\om_i$ are pure tensors (so $\om_i$ is the volume form of a $3$-dimensional $V_i\subset V$), and $\om_1\wedge\om_2\ne 0$ (which means $V_1\op V_2=V$). Under the trace pairing we identify $\frg$ with $\frg^*$, then \begin{equation}
+    \mu(\om_1+\om_2)=-\l \id_{V_1}+\l \id_{V_2}
+\end{equation} 
+where $\l=\om_1\wedge\om_2/\Om$. From this we conclude that $\mu(W)$ is contained in the closure of the union of semisimple orbits $\cO_\l$ of $\diag(\l,\l,\l,-\l,-\l,-\l)$ for all $\l\in k$. The possible nilpotent orbits in the image have Jordan type
+\begin{equation}
+    (2,2,2), \quad (2,2,1), \quad \cO_{\min}=(2,1,1,1,1) \quad \{0\}=(1,1,1,1,1,1).
+\end{equation}
+
+
+
+$G$-orbits on $\PP(W)$: the following are linearly ordered from closed to open.
+
+\begin{enumerate}
+    \item Closed orbit $\PP W_{\Gr}$: the Grassmannian $\Gr\binom{V}{3}$ forming a $G$-orbit (pure tensors). 
+    \item $\PP W_h$: Those a unique secant of a pair of points $[V'], [V'']\in \Gr\binom{V}{3}$ such that $\dim(V'+V'')=5$. Such points are generic in $\wedge^3(H)$ for some hyperplane $H\subset V$ (generic means that they are not pure tensors).
+    \item $\PP W_t$: Generic point on the projective tangent space to a point $[V']\in \Gr\binom{V}{3}$ . Let $e_1, e_2, e_3$ be a basis for $V'$. Then a generic point in the projective tangent space $T_{[V']}\Gr\binom{V}{3}$ looks like $v_1\wedge e_2\wedge e_3+e_1\wedge v_2\wedge e_3+e_1\wedge e_2\wedge v_3$, where $v_1,v_2,v_3\in V$ project to a basis of $V/V'$.
+    \item $\PP W_s$: those on a unique secant of a pair of points $[V'], [V'']\in \Gr\binom{V}{3}$ in generic position. Namely, $V'\cap V''=0$, and $\om=\om'+\om''$ where $\om'$ is a (nonzero) volume form of $V'$ and $\om''$ is a (nonzero) volume form for $V''$.
+\end{enumerate}
+
+
+Now consider $G$-orbits on $W$: the following are linearly ordered, except the last one is a one-parameter family of orbits.
+\begin{enumerate}
+    \item[(0)] Zero orbit. Moment image $\{0\}$.
+    \item $W_\Gr$: preimage of $\PP W_\Gr$ in $W-0$. Moment image $\{0\}$.
+    \item $W_h$: preimage of $\PP W_h$ in $W-0$. Moment image $\cO_{\min}$.
+    \item $W_t$: preimage of $\PP W_t$ in $W-0$. Moment image $\cO_{2,2,2}$.
+    \item $W_\l$: those of the form $\om_1+\l\om_2$ where $\om_1,\om_2$ are pure tensors and $\om_1\wedge \om_2=\l\Om$. Moment image $\cO_\l$.
+\end{enumerate}
+
+
+\subsection{Relevant orbits}
+
+
+Relevant nilpotent orbits: $\cO_{2,2,2}, \cO_{\min}, \{0\}$.
+
+Moment fiber over $0$: $\{0\}\cup W_\Gr$, cone over $\Gr\binom{V}{3}$.
+
+Moment fiber over $e\in \cO_{\min}$. 
+
+Moment fiber over $e\in \cO_{2,2,2}$ of the form $e_4\mt e_1, e_5\mt e_2, e_6\mt e_3$. Then $\mu^{-1}(e)$ consists of 
+\begin{equation}
+    xe_1\wedge e_2\wedge e_3+a e_4\wedge e_2\wedge e_3+ b e_1\wedge e_5 \wedge e_3 + c e_1\wedge e_2\wedge e_6 
+\end{equation}
+such that $a^2=b^2=c^2=1$. This is $\AA^1\sqcup \AA^1$ two components interchanged by $-1\in G$.
+
+Moment fiber over $-\l\id_{V_1}+\l \id_{V_2}$ where $V_1\op V_2=V$ is isomorphic to $\Gm$.
+
+From the moment fiber calculation we see that
+\begin{equation}
+    \hBM{top}{\St_{W}}\cong E_{6}
+\op E_{51}\op E_{33}. 
+\end{equation}
+Here we index $\Irr(S_n)$ by partitions of $n$, with the trivial partition $n$ corresponding to the trivial rep (which under Springer corresponds to the zero orbit in the current convention). For the orbit $\cO_{2,2,2}$, although the moment fiber has $2$-components, they are interchanged by $A_e\cong ZG$, so it contribution to $\hBM{top}{\St_{W}}$ is $(\hBM{top}{W_e}\ot \hBM{top}{\cB_e})^{A_e}\cong \hBM{top}{\cB_e}=E_{33}$.
+
+
+\subsection{Duality of relevant orbits}
+
+
+On the dual side the BSZV quadruple is $(\dG=\PGL_6, \dH=\PGL_2, \cO_{3,3},0)$. Let $e,h,f$ be an $\sl_2$-triple with $e$ of Jordan type $(33)$, and let $S_e$ be the Slodowy slice. The subgroup $\dH\cong \PGL_2$ is the centralizer of $(e,h,f)$. The hyperspherical variety is 
+\begin{equation}
+    M^\vee=\PGL_6\times^{\PGL_2}(S_{e}\cap \frh^{\vee,\bot}).
+\end{equation}
+
+The Jordan types in $S_e$ are $(33), (42), (51), (6)$.  Which nilpotent orbits are contained in $S_e\cap \frh^{\vee,\bot}$, i.e., has the form
+\begin{equation}
+    X=\left(\begin{array}{ccc}
+         0 & I & 0  \\
+         A & 0 & I \\
+         B & A & 0
+    \end{array}\right)
+\end{equation}
+where $A,B\in M_2(k)$. Compute $X^2$ and $X^3$
+\begin{equation}
+    X^2=\left(\begin{array}{ccc}
+         A & 0 & I  \\
+         B & 2A & 0 \\
+         A^2 & B & A
+    \end{array}\right)
+    \quad 
+    X^3=\left(\begin{array}{ccc}
+         B & 2A & 0  \\
+         2A^2 & B & 2A \\
+         BA+AB & 2A^2 & B
+    \end{array}\right)
+\end{equation}
+We claim that $\cO_{42}$ is impossible. Note that $(42)$ is characterized by $\rank(X)=4, \rank(X^2)=2$ and $\rank(X^3)=1$. If $\rank(X^3)=1$, it forces $A=B=0$, which would give $(33)$.
+
+To compute $\rank(X^2)$ we may row reduce it to
+\begin{equation}
+    X^2\sim \left(\begin{array}{ccc}
+         0 & 0 & I  \\
+         B & 2A & 0 \\
+         0 & B & A
+    \end{array}\right)
+\end{equation}
+Then $\rank(X^2)=3$ if and only if $B=0$ and $\rank(A)=1$ and $A$ is nilpotent (i.e., $A$ is regular nilpotent). This implies $\dim(S_e\cap \frh^{\vee,\bot}\cap \cO_{51})=2$, which shows that $\cO_{51}$ is relevant. It is easy to show that $\dim(S_e\cap \frh^{\vee,\bot}\cap \cO_{6})\ge 3$, which forces equality to hold and $\cO_6$ is also relevant.
+
+Conclusion: the relevant nilpotent orbits for $M^\vee$ is $\cO_6, \cO_{51}$ and $\cO_{33}$. The moment fibers are irreducible (okay for $\cO_{33}$ and $\cO_{51}$, haven't checked $\cO_6$)?  We conclude
+\begin{equation}
+    \hBM{top}{\St_{M^\vee}}=E_{111111}\op E_{21111}\op E_{222}.
+\end{equation}
+Hence
+\begin{equation}
+    \hBM{top}{\St_{W}}\cong \hBM{top}{\St_{M^\vee}}\ot\sgn.
+\end{equation}
+
+\subsection{Schr\"odinger models}
+
+Natural Lagrangians in $W$. 
+\begin{enumerate}
+    \item Take $H\subset V$ a hyperplane, then $\wedge^3(H)\subset \wedge^3(V)$ is a Lagrangian.
+    \item Take a line $\ell\subset V$. Then the image of $\ell\wedge(-): \wedge^2(V)\to \wedge^3(V)$ is a Lagrangian. It is isomorphic to $\ell\ot\wedge^2(V/\ell)$.
+\end{enumerate}
+
+
+Schr\"odinger model for (1):
+
+Choose a basis $e_1,\cdots, e_6$ for $V$. Let $H=\Span\{e_1,\cdots, e_5\}$ and $L=\wedge^3(H)$, then the parabolic $P_H=\Stab_G(H)\subset G$ acts on $L^*\cong \wedge^3(H^*)\cong \wedge^2(H)\ot (V/H)$ through its Levi $\GL(H)$. The moment map $\mu$ for the unipotent radical $U_H$ restricted to $L^*$ is
+\begin{eqnarray}
+    L^*=\wedge^2(H)\ot (V/H)\to \frn_H^*=\Hom(H,V/H)\\
+    \th\wedge e_6\mt (\Hom(V/H, H)\ni X\mt \th\wedge\th\wedge X(e_6))
+\end{eqnarray}
+In particular, the moment cone is
+\begin{equation}
+    \cN_{L^*}\cong \{\th\in \wedge^2(H)|\th\wedge\th=0\}.
+\end{equation}
+This is the affine cone over the Grassmannian $\Gr\binom{H}{2}$ under the Pl\"ucker embedding. 
+
+Let $B\subset G$ be the standard Borel determined by the basis $e_i$. Let $B_H\subset \GL(H)$ be the image of $B$ under $P_H\to \GL(H)$, so it is the the stabilizer of the standard flag given by the chosen basis of $H$. The $H$-Schr\"odinger model for $W$ is 
+\begin{equation}
+    \cM_H:=D_{B_H}(\cN_{L^*})
+\end{equation}
+currently as a module category over the Hecke category of $\GL(H)$.
+
+The orbits of $B_H$ on $\cN_{L^*}$, besides $\{0\}$, are punctured cones over Schubert varieties $C^\c_I$ where $X_I\subset \Gr\binom{H}{2}$ is the $B_H$-orbit containing $e_i\wedge e_j$ parametrized by $I=\{i,j\}\subset \{1,2,\cdots, 5\}$. In other words, $C^\c_I$ is the $B_H$-orbit of  $e_i\wedge e_j\wedge e_6$. We thus get simple perverse sheaves in $D_{B_H}(\cN_{L^*})$:
+\begin{equation}
+    \d_0, \quad \IC_I, \quad I\subset \{1,2,3,4,5\}, |I|=2.
+\end{equation}
+
+The category $\cM_H$ is in fact a module category of $\cH_G$, the Hecke category of $G$ (not just $\GL(H)$). To see the full $\cH_G$-action we need to use another Schr\"odinger model. 
+
+Schr\"odinger model (2): 
+
+Let $\ell=\{e_1\}$ and consider the  Lagrangian $M=\ell\ot \wedge^2(V/\ell)$, we have $M^*\cong \wedge^3(V/\ell)$. The moment cone $\cN_{M^*}\subset M^*$ consists of pure tensors, i.e., the affine cone over the Grassmannian $\Gr\binom{V/\ell}{3}$. Let $B^\ell\subset \GL(V/\ell)$ be the image of $B$. The $\ell$-Schr\"odinger model for $W$ is
+\begin{equation}
+    \cM_\ell:=D_{B^\ell}(\cN_{M^*})
+\end{equation}
+as a module category over $\cH_{\GL(V/\ell)}$. Again it has simple orbits given by IC sheaves of orbits ($0$ orbit and cones over Schubert cells in $\Gr\binom{V/\ell}{3}$)
+\begin{equation}
+    \d_0, \quad \IC_J, \quad J\subset \{2,3,4,5,6\}, |J|=3.
+\end{equation}
+
+\subsection{Partial Fourier transform} To relate the two Schr\"odinger models, fix a splitting
+\begin{equation}
+    V=\j{e_1}\op U\op \j{e_6}
+\end{equation}
+so that $H=\j{e_1}\op U$). We can take $U=\Span\{e_2,\cdots, e_5\}$. We get dual vector bundles
+\begin{equation}
+    \xymatrix{L^*=\wedge^2(\j{e_1}\op U)\ot \j{e_6}\ar[dr] & & \wedge^3(U\op \j{e_6})=M^*\ar[dl]\\
+    & \wedge^2(U)\ot \j{e_6}}
+\end{equation}
+The kernel on the left side is $\j{e_1}\ot U\ot \j{e_6}\cong U$ and the fiber on the right is $\wedge^3(U)$, paired under wedge product.
+
+Fourier transform for the above dual vector bundles give an equivalence
+\begin{equation}
+    \FT_{H,\ell}: D_{B_H}(\cN_{L^*})\isom D_{B^\ell}(\cN_{M^*})
+\end{equation}
+compatible with the action of other Hecke category of $\GL(U)$. The actions of $\cH_{\GL(H)}$ on the left and $\cH_{\GL(V/\ell)}$ on the right glue along $\cH_{\GL(U)}$ to give an action of $\cH_{G}$.
+
+\subsection{$W$-graph} 
+
+
+
+
+\begin{thebibliography}{99}
+
+
+\bibitem{Knop-MF}
+F. Knop,
+Classification of multiplicity-free symplectic representations.
+
+\bibitem{MaoWanZhang}
+Zhengyu Mao, Chen Wan, Lei Zhang, 
+Strongly tempered hyperspherical Hamiltonian spaces.
+
+\bibitem{MQYZ}
+Ma, Qiu, Yun, Zou,
+Theta correspondence and Springer correspondence.
+
+
+
+\end{thebibliography}
+
+
+\end{document}
+

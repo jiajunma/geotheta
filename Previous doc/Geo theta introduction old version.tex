@@ -1,0 +1,2621 @@
+%\def\showtrivial{}
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=2.5cm]{geometry}
+%\usepackage[margin=2.5cm,marginpar=2cm]{geometry}
+%\usepackage{varioref}
+\usepackage{mathtools}
+\usepackage{graphicx}
+%\usepackage{showkeys}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+%\usepackage{cleveref}
+
+% Showkey work with cleveref:
+%\usepackage{Xy-pic}
+%\usepackage{xymatrix}
+
+%% Prevent overflow of line
+\setlength\emergencystretch{\hsize}
+
+%\usepackage{verbatim}
+%\usepackage{enumerate}
+\usepackage{multirow}
+\usepackage[normalem]{ulem}
+
+%\newcommand\hmmax{0}
+
+%\usepackage[abbrev]{amsrefs}
+%\usepackage{amsrefs}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{braket}
+%\usepackage[pointedenum]{paralist}
+%\usepackage{paralist}
+\usepackage{enumitem}
+\usepackage[all,cmtip]{xy}
+\usepackage{rotating}
+
+\usepackage[dvipdfx,cmyk,table]{xcolor}
+%\usepackage{mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{matrix,arrows,decorations.pathreplacing,decorations.pathmorphing,cd,calc}
+\usepackage{comment}
+
+\usepackage{accents}
+
+%% FONTS
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathrsfs}
+% \usepackage{mathbbol}
+
+% \DeclareSymbolFontAlphabet{\amsmathbb}{AMSb}%
+\usepackage{bbm}
+
+%% STIX Font seems not work with arxiv
+%\usepackage{stix}
+
+%\usepackage[abbrev]{amsrefs}
+
+\usepackage{biblatex}
+\addbibresource{Thetacell.bib}
+
+
+
+\definecolor{refkey}{gray}{.3}
+\definecolor{labelkey}{gray}{.3}
+
+
+
+
+% \def\cone{\ding{172}}/Users/lokehungyean/Desktop/Google Chrome.app
+% \def\ctwo{\ding{173}}
+% \def\cthree{\ding{174}}
+% \def\cfour{\ding{175}}
+% \def\cfive{\ding{176}}
+
+\def\mand{\quad \text{and}\quad}
+
+
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\cqq}{\mathscr{D}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\rSp}{\mathrm{Sp}}
+\newcommand{\rO}{\mathrm{O}}
+\newcommand{\rsym}{\mathrm{sym}}
+\newcommand{\rskew}{\mathrm{skew}}
+\newcommand{\fraksp}{\mathfrak{sp}}
+\newcommand{\frakso}{\mathfrak{so}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\rhopst}{\rho'^*}
+\newcommand{\Rad}{\mathrm{Rad}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\Hol}{\mathrm{Hol}}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\AV}{\mathrm{AV}}
+\newcommand{\VC}{\mathrm{V}_\bC}
+\newcommand{\bfv}{\mathbf{v}}
+\newcommand{\depth}{\mathrm{depth}}
+\newcommand{\wtH}{\widetilde{H}}
+\newcommand{\wtM}{\widetilde{M}}
+\newcommand{\wtMone}{{\widetilde{M}^{(1,1)}}}
+\newcommand{\nullpp}{N(\fpp'^*)}
+\newcommand{\nullp}{N(\fpp^*)}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\GGP}{\mathrm{GGP}}
+
+
+
+\def\bfone{\mathbf{1}}
+\def\bbone{\mathbbm{1}}
+\newcommand{\piSigma}{\pi_\Sigma}
+\newcommand{\piSigmap}{\pi'_\Sigma}
+
+
+\newcommand{\sfVprime}{\mathsf{V}^\prime}
+\newcommand{\sfVdprime}{\mathsf{V}^{\prime \prime}}
+\newcommand{\gminusone}{\mathfrak{g}_{-\frac{1}{m}}}
+
+\newcommand{\eva}{\mathrm{eva}}
+
+% \newcommand\iso{\xrightarrow{
+%    \,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+\def\Ueven{{U_{\rm{even}}}}
+\def\Uodd{{U_{\rm{odd}}}}
+\def\ttau{\tilde{\tau}}
+\def\Wcp{W}
+\def\Kur{{K^{\mathrm{u}}}}
+
+
+\providecommand{\bcN}{{\overline{\cN}}}
+\providecommand{\bcO}{{\overline{\cO}}}
+
+\def\olC{\overline{C}}
+\def\olcCp{\overline{\cC'}}
+
+\def\Mpii{M'^{(1,1)}}
+\def\Mptz{M'^{(2,0)}}
+\def\Mpzt{M'^{(0,2)}}
+\def\mpii{\fmm'^{(1,1)}}
+\def\mptz{\fmm'^{(2,0)}}
+\def\mpzt{\fmm'^{(0,2)}}
+\def\bcOp{\overline{\cO'}}
+\newcommand{\lb}{\left(} \newcommand{\rb}{\right)}
+
+\def\frakN{\mathfrak{N}}
+\def\topform{\mbox{$\bigwedge^{\! \mathrm{top} \, }$}}
+
+\def\barxi{{\overline{\xi}}}
+\def\Stab{{\rm Stab}}
+\def\ad{{\rm ad}}
+\def\id{{\rm id}}
+\def\idCx{\id_{\bC^\times}}
+\def\tv{\bfone}
+\def\sgn{{\rm sgn}}
+\def\gcd{{\rm gcd}}
+
+\def\psiS{\psi^S}
+
+\makeatletter
+\def\inn#1#2{\left\langle 
+\def\ta{#1}\def\tb{#2}
+\ifx\ta\@empty{\;} \else {\ta}\fi ,
+\ifx\tb\@empty{\;} \else {\tb}\fi
+\right\rangle} 
+\makeatother
+
+% \makeatletter
+% \def\binn#1#2{\left\lAngle 
+%       \def\ta{#1}\def\tb{#2}
+%       \ifx\ta\@empty{\;} \else {\ta}\fi ,
+%       \ifx\tb\@empty{\;} \else {\tb}\fi
+%       \right\rAngle} 
+% \makeatother
+
+\makeatletter
+\def\binn#1#2{\overline{\inn{#1}{#2}}} 
+\makeatother
+
+
+\def\si#1{{}^i \! #1} 
+\def\sj#1{{}^j \! #1}
+
+\def\innuga#1#2{\inn{#1}{#2}_{V_\Gamma}}
+\def\innw#1#2{\inn{#1}{#2}_{W}}
+\def\innv#1#2{\inn{#1}{#2}_{V}}
+\def\innvl#1#2{\inn{#1}{#2}_{V_l}}
+\def\innvz#1#2{\inn{#1}{#2}_{V_0}}
+\def\innvp#1#2{\inn{#1}{#2}_{V'}}
+\def\innvpl#1#2{\inn{#1}{#2}_{V'_{l'}}}
+\def\innGa#1#2{\inn{#1}{#2}_{\Gamma}}
+\def\innGap#1#2{\inn{#1}{#2}_{-\Gamma'}}
+\def\binnGa#1#2{\binn{#1}{#2}_{\Gamma}}
+\def\binnGap#1#2{\binn{#1}{#2}_{-\Gamma'}}
+
+% choose one of then 
+\def\simrightarrow{\iso}
+\def\surj{\xrightarrow{\hspace*{1.5em}}\!\!\!\!\!\to}
+%\def\simrightarrow{\xrightarrow{\sim}}
+
+\newcommand\iso{\xrightarrow{
+\,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+\newcommand\riso{\xleftarrow{
+\,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+
+
+
+
+\def\abs#1{\left|{#1}\right|}
+\def\norm#1{{\left\|{#1}\right\|}}
+\def\Sp{{\rm Sp}}
+\def\Rep{{\rm Rep}}
+\def\rSp{{\rm Sp}}
+\def\SL{{\rm SL}}
+\def\O{{\rm O}}
+\def\rmT{{\rm T}}
+\def\rmS{{\rm S}}
+\def\rmSK{{\rm S}_K}
+\def\SO{{\rm SO}}
+\def\det{{\rm det}}
+
+\def\NV{{\cN_{\bV}}}
+\def\tNV{{\widetilde{\cN}_{\bV}}}
+
+%% Define symboles 
+\usepackage{xparse}
+\def\usecsname#1{\csname #1\endcsname}
+\def\useLetter#1{#1}
+\def\usedbletter#1{#1#1}
+
+% \def\useCSf#1{\csname f#1\endcsname}
+
+\ExplSyntaxOn 
+
+\def\mydefbar#1#2#3{\expandafter\def\csname bar#3{#1}\endcsname{\bar{#2{#1}}}}
+\def\mydefhat#1#2#3{\expandafter\def\csname hat#3{#1}\endcsname{\hat{#2{#1}}}}
+\def\mydefwh#1#2#3{\expandafter\def\csname wh#3{#1}\endcsname{\widehat{#2{#1}}}}
+\def\mydeft#1#2#3{\expandafter\def\csname t#3{#1}\endcsname{\tilde{#2{#1}}}}
+\def\mydefu#1#2#3{\expandafter\def\csname u#3{#1}\endcsname{\underline{#2{#1}}}}
+\def\mydefr#1#2#3{\expandafter\def\csname r#3{#1}\endcsname{\mathrm{#2{#1}}}}
+\def\mydefb#1#2#3{\expandafter\def\csname b#3{#1}\endcsname{\mathbb{#2{#1}}}}
+\def\mydefwt#1#2#3{\expandafter\def\csname wt#3{#1}\endcsname{\widetilde{#2{#1}}}}
+\def\mydeff#1#2#3{\expandafter\def\csname f#3{#1}\endcsname{\mathfrak{#2{#1}}}}
+\def\mydefbf#1#2#3{\expandafter\def\csname bf#3{#1}\endcsname{\mathbf{#2{#1}}}}
+\def\mydefc#1#2#3{\expandafter\def\csname c#3{#1}\endcsname{\mathcal{#2{#1}}}}
+\def\mydefsf#1#2#3{\expandafter\def\csname sf#3{#1}\endcsname{\mathsf{#2{#1}}}}
+\def\mydefs#1#2#3{\expandafter\def\csname s#3{#1}\endcsname{\mathscr{#2{#1}}}}
+\def\mydefcks#1#2#3{\expandafter\def\csname cks#3{#1}\endcsname{{\check{
+\csname s#2{#1}\endcsname}}}}
+\def\mydefckc#1#2#3{\expandafter\def\csname ckc#3{#1}\endcsname{{\check{
+\csname c#2{#1}\endcsname}}}}
+\def\mydefck#1#2#3{\expandafter\def\csname ck#3{#1}\endcsname{{\check{#2{#1}}}}}
+
+
+\NewDocumentCommand{\doGreek}{m}
+{
+\clist_map_inline:nn {alpha,beta,gamma,Gamma,delta,Delta,epsilon,varepsilon,zeta,eta,theta,vartheta,Theta,iota,kappa,lambda,Lambda,mu,nu,xi,Xi,pi,Pi,rho,sigma,varsigma,Sigma,tau,upsilon,Upsilon,phi,varphi,Phi,chi,psi,Psi,omega,Omega,tG} {#1{##1}{\usecsname}{\useLetter}} 
+}
+
+\NewDocumentCommand{\doAtZ}{m}
+{
+\clist_map_inline:nn {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {#1{##1}{\useLetter}{\useLetter}} 
+}
+\NewDocumentCommand{\doatz}{m}
+{
+\clist_map_inline:nn {a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z} {#1{##1}{\useLetter}{\usedbletter}} 
+}
+
+\NewDocumentCommand{\doallAtZ}{}
+{
+\clist_map_inline:nn {mydefsf,mydeft,mydefu,mydefwh,mydefhat,mydefr,mydefwt,mydeff,mydefb,mydefbf,mydefc,mydefs,mydefck,mydefcks,mydefckc,mydefbar} {\doAtZ{\csname ##1\endcsname}}
+}
+\NewDocumentCommand{\doallatz}{}
+{
+\clist_map_inline:nn {mydefsf,mydeft,mydefu,mydefwh,mydefhat,mydefr,mydefwt,mydeff,mydefb,mydefbf,mydefc,mydefs,mydefck,mydefbar} {\doatz{\csname ##1\endcsname}}
+}
+
+\NewDocumentCommand{\doallGreek}{}
+{
+\clist_map_inline:nn {mydefck,mydefwt,mydeft,mydefwh,mydefbar,mydefu} {\doGreek{\csname ##1\endcsname}}
+}
+
+\NewDocumentCommand{\doGroups}{m}
+{
+\clist_map_inline:nn {GL,Sp,rO,rU,fgl,fsp,foo,fuu,fkk,fuu,ufkk,uK} {#1{##1}{\usecsname}{\useLetter}} 
+}
+\NewDocumentCommand{\doallGroups}{}
+{
+\clist_map_inline:nn {mydeft,mydefu,mydefwh,mydefhat,mydefwt,mydefck,mydefbar} {\doGroups{\csname ##1\endcsname}}
+}
+
+
+\doallAtZ
+\doallatz
+\doallGreek
+\doallGroups
+\ExplSyntaxOff
+
+
+\def\wtGL{\widetilde{\GL}}
+\def\wtSp{\widetilde{\rSp}}
+\def\tSp{\tilde{\rSp}}
+
+\def\td{{\tilde{d}}}
+
+
+\def\teta{{\widetilde{\eta}}}
+\def\tSigma{{\widetilde{\Sigma}}}
+\def\tSigmap{{\widetilde{\Sigma}'}}
+\def\trho{{\tilde{\rho}}}
+\def\tiota{{\widetilde{\iota}}}
+\def\biota{{\,\bar{\iota}\,}}
+
+
+\def\sfGL{\mathsf{GL}}
+\def\GL{\mathrm{GL}}
+\def\wtSp{\widetilde{\mathrm{Sp}}}
+\def\fsp{{\mathfrak{sp}}}
+\def\fgl{{\mathfrak{gl}}}
+
+\def\Id{\mathrm{Id}}
+\def\Ann{{\mathrm{Ann}\,}}
+\def\Isom{{\rm Isom}}
+\def\Ker{{\rm Ker}\,}
+\def\Lie{{\rm Lie}}
+\def\Im{{\rm Im\,}}
+\def\Mat{{\rm Mat}}
+\def\Ind{{\rm Ind}}
+\def\ind{{\rm ind}}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\triv}{triv}
+\DeclareMathOperator{\IC}{IC}
+\DeclareMathOperator{\Shuff}{Shuff}
+\DeclareMathOperator{\NI}{NI}
+\DeclareMathOperator{\PI}{PI}
+
+\def\Supp{\mathrm{Supp}}
+\def\Sym{\mathrm{Sym}}
+\def\Alt{\mathrm{Alt}}
+\def\Gr{\mathrm{Gr\,}}
+\def\codim{\mathrm{codim}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Norm}{Norm}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\an}{an}
+
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\St}{St}
+
+\def\lD{\cD}
+\def\nD{\mathring{\lD}}
+\def\nrho{\mathring{\rho}}
+\def\nnrho{{\ddot{\rho}}}
+\def\tD{\widetilde{\lD}}
+\def\tnD{\widetilde{\nD}}
+\def\tpiD{\tpi_{\tD}}
+\def\tpiDp{\tpi'_{\tD'}}
+\def\etaSigma{\eta_{\Sigma}}
+\def\tetaSigma{\teta_{\tSigma}}
+\def\etaSigmap{\eta'_{\Sigma'}}
+\def\tetaSigmap{\teta'_{\tSigma'}}
+\def\etaD{\eta_{\lD}}
+\def\tetaD{\teta_{\tD}}
+\def\etanD{\eta_{\nD}}
+\def\etaaanD{\eta_{\aanD}}
+\def\etabbnD{\eta_{\bbnD}}
+\def\tetanD{\teta_{\tnD}}
+
+\def\nosizesub#1#2{{{#1}_{\makebox[0pt][l]{$\scriptstyle {#2}$}}}}
+
+% editing macros. 
+\long\def\okay#1{\ifcsname highlightokay\endcsname 
+{\color{red} #1}
+\else
+{#1}
+\fi
+}
+\long\def\mjj#1{{{\color{purple}MJJ: #1}}}
+\long\def\qcl#1{{{\color{green}QCL: #1}}}
+\long\def\zjl#1{{{\color{blue}ZJL: #1}}}
+
+
+%\long\def\zjl#1{\relax}
+%\long\def\qcl#1{\relax}
+%\long\def\zjl#1{\relax}
+
+\long\def\mjjd#1#2{{\color{purple} #1 \sout{#2}}}
+\long\def\loke#1{{{\color{blue}#1}}}
+\long\def\loked#1#2{{\color{green}#1  \sout{#2}}}
+\long\def\mv#1{{{\color{red} {\bf move to a proper place:} #1}}}
+\long\def\delete#1{}
+
+%\reversemarginpar
+\newcommand{\mjjc}[1]{\marginpar{\color{green}MJJ: \tiny #1 \mbox{--ma}}}
+\newcommand{\zjlc}[1]{\marginpar{\color{purple}ZJL: \tiny #1 \mbox{--zou}}}
+\newcommand{\qclc}[1]{\marginpar{\color{blue}QCL: \tiny #1 \mbox{--qiu}}}
+
+\newcommand{\trivial}[2][]{\if\relax\detokenize{#1}\relax
+{\color{red} \vspace{0em} {[} #2 {]}}
+\else 
+\ifx#1h
+\ifcsname showtrivial\endcsname 
+{\color{orange} \vspace{0em} {[}  #2 {]}}
+\fi
+\else {\red Wrong argument!} \fi
+\fi
+}
+
+\def\floor#1{{\lfloor #1 \rfloor}}
+\def\ceil#1{{\lceil #1 \rceil}}
+\def\foo{{\mathfrak{o}}}
+\def\sV{{\mathscr{V}}}
+\def\tjj{{\tilde{j}}}
+\def\wtA{{\widetilde{A}}}
+\def\iinn#1#2{\ll#1,#2\gg}
+\def\fF{{\mathfrak{F}}}
+\def\fM{{\mathfrak{M}}}
+\def\Hom{{\mathrm{Hom}}}
+
+\def\tww{{\tilde{w}}}
+\def\tgg{{\tilde{g}}}
+\def\hG{{\hat{G}}}
+\def\LG{{{}^LG}}
+\def\LN{{{}^LN}}
+\def\hn{{\hat{n}}}
+\def\hns{{\hat{n}_s}}
+\def\hnt{{\hat{n}_t}}
+
+
+\def\sW{{\mathscr{W}}}
+\def\Stab{{\mathrm{Stab}}}
+\def\Sp{{\mathrm{Sp}}}
+\def\cX{{\mathcal{X}}}
+\def\cW{{\mathcal{W}}}
+\def\rG{{\mathrm{G}}}
+
+\def\Xllp{{{\mathsf{X}}_{\lambda,\lambda'}}}
+\def\Pil{{\pi_{\lambda,\check{\rho}}}}
+\def\Pilp{{\pi'_{\lambda',\rho'}}}
+
+\def\tpiSigma{\tpi_{\tSigma}}
+\def\tpiSigmap{\tpi'_{\tSigma'}}
+\def\tpiSigmapp{\tpi'_{\tSigma''}}
+
+
+\def\wteta{{\widetilde{\eta}}}
+\def\wtdoteta{{\widetilde{\dot{\eta}}}}
+\def\wtpi{{\widetilde{\pi}}}
+\def\tpidotSigma{\tpi_{\dot{\tSigma}}}
+\def\tpiSigmap{{\tpi'_{\tSigma'}}}
+\def\tpiSigmapp{{\tpi'_{\tSigma''}}}
+
+\def\Latto{{\mathrm{Latt^1}}}
+
+
+\def\half{{\frac{1}{2}}}
+\def\quarter{{\frac{1}{4}}}
+\def\third{{\frac{1}{3}}}
+\def\halfm{{\frac{m}{2}}}
+\def\halfmm{{\frac{m-1}{2}}}
+\def\fracmm{{\frac{1}{m}}}
+\def\fracdmm{{\frac{1}{2m}}}
+
+\def\cdt{{c}}
+\def\bPsi{{\overline{\Psi}}}
+\def\bpsi{{\overline{\psi}}}
+
+\def\vG{{\overrightarrow{G}}}
+\def\vrr{{\overrightarrow{r}}}
+\def\vphi{{\overrightarrow{\phi}}}
+
+\def\Cent#1#2{{\mathrm{Z}_{#1}({#2})}}
+\NewDocumentCommand\cent{m o}{ 
+\IfValueTF{#2}{\mathrm{Z}_{#1}({#2})
+}{\mathrm{Z}({#1})}
+}
+\def\omegaGa{\omega_\Gamma}
+
+\def\bomega{{\overline{\omega}}}
+\def\bomegab{\overline{\omega}_{\bfbb}}
+\def\bomegabz{\overline{\omega}_{\bfbbz}}
+\def\bomegaS{{\bomega_S}}
+\def\bomegaww{{\bomega_w}}
+\def\bomegaSK{{\bomega_{\SK}}}
+\def\bomegadgS{{\bomega_{\dgS}}}
+\def\bomegaiiS{{\bomega_{\iiS}}}
+\def\bomegaaaS{{\bomega_{\aaS}}}
+\def\bomegabbS{{\bomega_{\bbS}}}
+\def\bomegadgSK{{\bomega_{\dgSK}}}
+\def\bomegaiiSK{{\bomega_{\iiSK}}}
+\def\bomegaaaSK{{\bomega_{\aaSK}}}
+\def\bomegabbSK{{\bomega_{\bbSK}}}
+
+
+\def\Dmix{D_m^b}
+\def\Dtate{D^{\mathrm{Tate}}}
+\def\NL{\cN_{\bL}}
+\def\NLp{\cN_{\bL'}}
+\def\Ql{\overline{\bQ_l}}
+\def\fmix{f^{\mathrm{mix}}}
+\def\fmix{{\bar{f}}}
+\def\fmixq{{\fmix_{\sqrt{q}}}}
+\def\barcH{\bar{\cH}}
+\def\sp{\mathfrak{sp}}
+\def\spq{\sp_{\sqrt{q}}}
+
+%\def\triangle{{\mathrm{\Delta}}}
+
+
+\def\mstar{{\medstar}}
+%\def\dstar{{\medstarofdavid}}
+%\def\nequiv{\not{\equiv}}
+
+
+\def\skewinu{{\mathrm{skew-inu}}}
+\def\btt{{\mathbbm{t}}}
+
+\def\diagJ{{J^\triangle}}
+
+\def\dd{{\mathrm{d}}}
+\def\dalpha{{\dd\alpha}}
+\def\dalphap{{\dalpha^\perp}}
+\def\odalpha{\overline{\dalpha}}
+\def\odalphaprime{\overline{\dalpha'}}
+\def\odalphap{\overline{\dalpha}^\perp}
+
+\def\vol{{\mathrm{vol}}}
+
+\def\Jump{{\mathrm{Jump}}}
+
+
+\def\ckfgg{{\check{\fgg}}}
+\def\ckfgl{{\check{\fgl}}}
+\def\ckGamma{{\check{\Gamma}}}
+\def\ckww{{\check{w}}}
+\def\ckD{{\check{D}}}
+
+\def\sspan{{\mathrm{Span}}}
+
+
+
+\def\dbbfW{{\breve{\bfW}}}
+\def\dbKp{{\dbK_+}}
+\def\dbKzp{{\dbK_{0^+}}}
+\def\dbbomega{{\breve{\bomega}}}
+\def\dbsfGz{{\breve{\sfG}^0}}
+
+\def\mydefdb#1#2#3{\expandafter\def\csname db#3{#1}\endcsname{\breve{#2{#1}}}}
+\doGreek{\mydefdb}
+\doAtZ{\mydefdb}
+\doatz{\mydefdb}
+
+\def\SK{S_K}
+
+
+\def\TTidx#1#2{\,{}^{#1}\hspace{-0.1em}#2} %the hspace need to be adjust later. 
+\def\dg{\boxbackslash}
+
+\def\any{\smblksquare}
+\def\mydefTT#1#2#3{
+\expandafter\def\csname ii#3{#1}\endcsname{\TTidx{i}{#2{#1}}}
+\expandafter\def\csname jj#3{#1}\endcsname{\TTidx{j}{#2{#1}}}
+\expandafter\def\csname zz#3{#1}\endcsname{\TTidx{0}{#2{#1}}}
+\expandafter\def\csname ll#3{#1}\endcsname{\TTidx{l}{#2{#1}}}
+\expandafter\def\csname aa#3{#1}\endcsname{\TTidx{a}{#2{#1}}}
+\expandafter\def\csname bb#3{#1}\endcsname{\TTidx{b}{#2{#1}}}
+\expandafter\def\csname oo#3{#1}\endcsname{\TTidx{1}{#2{#1}}}
+\expandafter\def\csname ss#3{#1}\endcsname{\TTidx{\boxslash}{#2{#1}}}
+\expandafter\def\csname dg#3{#1}\endcsname{\TTidx{\boxbackslash}{#2{#1}}}
+\expandafter\def\csname any#3{#1}\endcsname{\TTidx{\any}{#2{#1}}}
+}
+\def\usecsname#1{\csname #1\endcsname}
+\def\useLetter#1{#1}
+\def\usedbletter#1{#1#1}
+
+\def\cTp{\cT'}
+\def\VGa{V_\Gamma}
+\def\Vp{V'}
+\def\sLp{\sL'}
+\def\Sigmap{\Sigma'}
+\def\Gammap{\Gamma'}
+\def\fggp{\fgg'}
+\def\OmegaK{\Omega_K}
+
+
+\doGreek{\mydefTT}
+\doAtZ{\mydefTT}
+\doatz{\mydefTT}
+
+\mydefTT{cTp}{\usecsname}{\useLetter}
+\mydefTT{sB}{\usecsname}{\useLetter}
+\mydefTT{sL}{\usecsname}{\useLetter}
+\mydefTT{tD}{\usecsname}{\useLetter}
+\mydefTT{tSigma}{\usecsname}{\useLetter}
+\mydefTT{Sigmap}{\usecsname}{\useLetter}
+\mydefTT{ckGamma}{\usecsname}{\useLetter}
+\mydefTT{Gammap}{\usecsname}{\useLetter}
+\mydefTT{OmegaK}{\usecsname}{\useLetter}
+\mydefTT{etanD}{\usecsname}{\useLetter}
+\mydefTT{teta}{\usecsname}{\useLetter}
+\mydefTT{dbkappa}{\usecsname}{\useLetter}
+\mydefTT{bomega}{\usecsname}{\useLetter}
+\mydefTT{biota}{\usecsname}{\useLetter}
+\mydefTT{nrho}{\usecsname}{\useLetter}
+\mydefTT{nnrho}{\usecsname}{\useLetter}
+\mydefTT{dbrho}{\usecsname}{\useLetter}
+\mydefTT{bfbb}{\usecsname}{\useLetter}
+\mydefTT{sL}{\usecsname}{\useLetter}
+\mydefTT{sLp}{\usecsname}{\useLetter}
+\mydefTT{lD}{\usecsname}{\useLetter}
+\mydefTT{nD}{\usecsname}{\useLetter}
+\mydefTT{tnD}{\usecsname}{\useLetter}
+\mydefTT{Vp}{\usecsname}{\useLetter}
+\mydefTT{bfW}{\usecsname}{\useLetter}
+\mydefTT{dbK}{\usecsname}{\useLetter}
+\mydefTT{dbeta}{\usecsname}{\useLetter}
+\mydefTT{dbG}{\usecsname}{\useLetter}
+\mydefTT{dbJ}{\usecsname}{\useLetter}
+\mydefTT{SK}{\usecsname}{\useLetter}
+\mydefTT{ckG}{\usecsname}{\useLetter}
+\mydefTT{End}{\usecsname}{\useLetter}
+\mydefTT{fgg}{\usecsname}{\useLetter}
+\mydefTT{fggp}{\usecsname}{\useLetter}
+\mydefTT{sH}{\usecsname}{\useLetter}
+
+\def\zzll{\ell}
+
+\def\dgsSB{\sS(\dgsB_0)}
+\def\bbsSB{\sS(\bbsB_0)}
+\def\aasSB{\sS(\aasB_0)}
+\def\iisSB{\sS(\iisB_0)}
+\def\ssdbkappa{\TTidx{\boxslash}{\dbkappa}}
+
+\def\basB{{}^{ba}\sB}
+\def\absB{{}^{ab}\sB}
+\def\ssiota{\TTidx{\boxslash}{\iota}}
+
+\def\babfbb{\bfbb^{ba}}
+\def\abbfbb{\bfbb^{ab}}
+
+
+\def\baW{{}^{ba}W}
+\def\abW{{}^{ab}W}
+
+\def\ggs{\fgg_{x,s}}
+\def\ggsp{\fgg'_{x',s}}
+\def\ggss{\fgg_{x,s:s^+}}
+\def\ggssp{\fgg'_{x',s:s^+}}
+
+
+\def\nuD{{\nu_D}}
+\def\nuE{{\nu_E}}
+\def\nuF{{\nu_F}}
+\def\fooD{{\foo_D}}
+\def\fppD{{\fpp_D}}
+\def\fffD{{\fff_D}}
+
+\def\tkappa{{\widetilde{\kappa}}}
+\def\tpsi{{\widetilde{\psi}}}
+
+\def\sfGz{\sfG^0_x}
+\def\sfGzp{\sfG'^0_{x'}}
+
+\def\II{\mathcal{I}}
+
+\def\TT{\mathfrak{T}}
+
+\def\fglDV{{\fgl(V)}}
+\def\fglDVp{{\fgl(V')}}
+
+\def\EndDV{{\End_D(V)}}
+\def\EndDVp{{\End_D(V')}}
+
+
+\def\ufN{\underline{\fN}}
+
+\def\Sec#1{\S~#1}
+
+\def\sfSp{\mathsf{Sp}}
+\def\dotsfV{\dot{\sfV}}
+\def\momega{{\bomega^\flat\!}}
+\def\bsfP{\overline{\sfP}}
+\def\bcCp{\overline{\cC'}}
+\def\bcC{\overline{\cC}}
+\def\mM{{\rM^\flat\!}}
+\def\mTheta{{\sfTheta^\flat\!}}
+\def\srank{\text{rk}}
+\def\bigboxtimes{{\scalebox{2}{$\boxtimes$}}}
+
+\def\cf{{\it cf.\ }}
+\def\mand{\quad \text{and} \quad}
+
+% Bruhat-Tits Building 
+\newcommand{\BTB}[2][]{\if\relax\detokenize{#1}\relax
+\cB(#2)
+\else 
+\cB(#2,#1)
+\fi
+}
+\newcommand{\rBTB}[2][]{\if\relax\detokenize{#1}\relax
+\cB_{\rm red}(#2)
+\else 
+\cB_{\rm red}(#2,#1)
+\fi
+}
+%\def\BTB#1{\cB(#1,F)}
+
+
+
+\newcommand{\remove}[1]{\relax}
+
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\red}{\color{red}}
+\newcommand{\blue}{\color{blue}}
+\newcommand{\green}{\color{green}}
+
+
+\newcommand{\Gtheta}{{{\mathsf{H}}^\theta}}
+\newcommand{\Gprimetheta}{{{\mathsf{H}}^{\prime \theta'}}}
+%\newcommand{\sfGL}{{{\mathsf{G}}_L}}
+\newcommand{\sfGprimeL}{{{\mathsf{G}}_{L'}'}}
+
+%\newtheorem{thmA}{Theorem}
+
+\crefformat{equation}{(#2#1#3)}
+
+\crefformat{enumi}{(#2#1#3)}
+\crefformat{enumi}{(#2#1#3)}
+\Crefformat{enumi}{part (#2#1#3)}
+\crefmultiformat{enumi}{(#2#1#3)}{ and~(#2#1#3)}{, (#2#1#3)}{ and~(#2#1#3)}
+\Crefmultiformat{enumi}{part~(#2#1#3)}{ and~(#2#1#3)}{, (#2#1#3)}{ and~(#2#1#3)}
+\crefrangeformat{enumi}{(#3#1#4) to~(#5#2#6)}
+\Crefrangeformat{enumi}{part~(#3#1#4) to~(#5#2#6)}
+\crefformat{rmk}{remark~#2#1#3}
+
+%\renewcommand*{\thethmA}{\Alph{thmA}}
+%\newtheorem{lemA}[thmA]{Lemma}
+%\newtheorem{propA}[thmA]{Proposition}
+%\newtheorem{corA}[thmA]{Corollary}
+\newtheorem*{thmM}{Main Theorem}
+\crefformat{thmM}{main theorem}
+\Crefformat{thmM}{Main Theorem}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{example}[thm]{Example}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{lemdef}[thm]{Definition/Lemma}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{fact}[thm]{Fact}
+%\newtheorem*{prop*}{Proposition}
+\newtheorem{claim}{Claim}
+\newtheorem*{claim*}{Claim}
+\newtheorem*{problema}{Problem A}
+\newtheorem*{problemb}{Problem B}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem*{IndH}{Induction Hypothesis}
+%\theoremstyle{remark}
+%\newtheorem*{remark}{Remark}
+%\newtheorem*{remarks}{Remarks}
+
+
+\crefformat{del}{{\mbox{\red Deleted reference!}}}
+\Crefformat{del}{{\mbox{\red Deleted reference!}}}
+
+\def\utrianglez{\overline{\triangle^0}}
+
+
+
+
+
+\def\pidotSigma{\pi_{\dot{\Sigma}}}
+\def\doteta{\dot{\eta}}
+
+\def\dotGamma{{\dot{\Gamma}}}
+\def\dotxi{{\dot{\xi}}}
+\def\tdotxi{{\tilde{\dotxi}}}
+\def\dotphi{{\dot{\phi}}}
+\def\dotrho{{\dot{\rho}}}
+\def\dotSigma{{\dot{\Sigma}}}
+\def\dottSigma{{\dot{\tSigma}}}
+
+\def\varpiD{\varpi_{D}}
+\def\varpiFp{\varpi_{F'}}
+\def\varpiF{\varpi_{F}}
+
+\def\SH{\zeta}
+
+%\def\remark{\noindent {\bf Remark. }}
+%\def\remark{\subsection*{Remark}}
+
+
+
+%% Enumitem 
+\newlist{enumR}{enumerate}{1} % Remarks
+\setlist[enumR]{wide,label=\arabic*.}
+
+\newlist{enumC}{enumerate}{3} % Conditions in Lemma/Theorem/Prop
+\setlist[enumC]{label=(\alph*)}
+\newlist{enumP}{enumerate}{3} % "Proposition"=conclusions in Lemma/Theorem/Prop
+\setlist[enumP]{label=(\roman*)}
+\setlist[enumP,1]{label=(\roman*)}
+\setlist[enumP,2]{label=(\alph*)}
+\setlist[enumP,3]{label=(\arabic*)}
+\newlist{enumPF}{enumerate}{3}
+\setlist[enumPF]{label=(\roman*),wide}
+\setlist[enumPF,1]{label=(\roman*),wide}
+\setlist[enumPF,2]{label=(\alph*)}
+\setlist[enumPF,3]{label=\arabic*).}
+\newlist{enumS}{enumerate}{3} % Statement outside Lemma/Theorem/Prop
+\setlist[enumS]{label=\roman*)}
+\setlist[enumS,1]{label=\roman*)}
+\setlist[enumS,2]{label=\alph*)}
+\setlist[enumS,3]{label=\arabic*.}
+\newlist{enumIL}{enumerate*}{1} % inline enum
+\setlist*[enumIL]{label=\roman*)}
+\newlist{enumI}{itemize}{1} % item enum
+\setlist*[enumI]{label=\textbullet}
+
+\newlist{enumST}{enumerate}{2} % item enum
+\setlist*[enumST,1]{wide,font=\bfseries,label=Step~\arabic*,leftmargin=2em}
+\setlist*[enumST,2]{wide,font=\bfseries, label*=.\arabic*,leftmargin=2em}
+
+
+
+\def\IGamma{{\fI_\Gamma}}
+\def\CC{\sfC}
+\def\AA{\sfA}
+
+
+% Zhiwei's addition
+
+
+
+\newcommand{\VV}{\mathbb{V}}
+\newcommand{\WW}{\mathbb{W}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\frb}{\mathfrak{b}}
+\newcommand{\frg}{\mathfrak{g}}
+\newcommand{\frh}{\mathfrak{h}}
+\newcommand{\frn}{\mathfrak{n}}
+\newcommand{\fru}{\mathfrak{u}}
+\newcommand{\frp}{\mathfrak{p}}
+\newcommand{\frM}{\mathfrak{M}}
+
+
+
+\newcommand{\ov}{\overline}
+\newcommand{\ot}{\otimes}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bt}{\boxtimes}
+\newcommand{\Qlbar}{\overline{\mathbb{Q}}_{\ell}}
+\newcommand{\bij}{\longleftrightarrow}
+\newcommand{\Gm}{\mathbb{G}_{m}}
+\newcommand{\reg}{\textup{reg}}
+
+
+
+\newtheorem{ques}[thm]{Question}
+\newtheorem{exam}[thm]{Example}
+\newtheorem{cons}[thm]{Construction}
+
+
+%%%%% Greek %%%%%
+
+\renewcommand\a\alpha
+\renewcommand\b\beta
+\newcommand\G\Gamma
+\newcommand\g\gamma
+\renewcommand\d\delta
+\newcommand\D{\Delta}
+\newcommand{\e}{\epsilon}
+\newcommand{\io}{\iota}
+\renewcommand{\k}{\kappa}
+\renewcommand{\th}{\theta}
+\newcommand{\Th}{\Theta}
+\newcommand{\ph}{\varphi}
+\renewcommand{\r}{\rho}
+\newcommand{\s}{\sigma}
+\renewcommand{\t}{\tau}
+\newcommand{\x}{\chi}
+\newcommand{\y}{\eta}
+\newcommand{\z}{\zeta}
+\newcommand{\ep}{\epsilon}
+\newcommand{\vp}{\varpi}
+\renewcommand{\l}{\lambda}
+\renewcommand{\L}{\Lambda}
+\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sig}{\Sigma}
+
+
+\def\NLC{\cN_{\bL}^{\bC}}
+\def\PM{{\mathrm{PM}}}
+\def\SPM{{\mathrm{SPM}}}
+
+%\author{Jia-jun Ma}
+%%\address{
+%School of Mathematical Sciences, Xiamen University,
+%Xiamen China
+%}
+
+%\email{hoxide@xmu.edu.cn}
+
+%\author{Congling Qiu}
+%\address{
+%Department of Mathematics, Yale University, New Haven, USA 
+%}
+%\email{congling.qiu@yale.com}
+
+%\author{Jia-liang Zou}
+%\address{
+%Department of Mathematical Sciences, National University of Singapore, Singapore 
+%}
+%\email{zoujialiang@u.nus.edu}
+
+\def\CC{\mathrm{CC}}
+
+
+\subjclass{22E46, 22E47}
+
+
+\numberwithin{equation}{section}
+
+%\keywords{Generic Hecke algebra, Hecke module, Tits's deformation, Theta correspondence, Finite fields, }
+
+
+\title[]{Theta correspondence and Springer correspondence}
+
+
+% Begin Release mode 
+\def\highlightokay{} 
+% \long\def\editc#1{}
+% \long\def\mjj#1{#1}
+% \long\def\loke#1{#1}
+% \long\def\mv#1{}
+% \long\def\delete#1{}
+% \long\def\mjjd#1#2{#1}
+% End Release mode
+
+\def\HW{\rH(W)}
+
+\def\sSB{{\sS(\sB_0)}}
+\def\Sww{{S_{w}}}
+\def\bSb{{\bS(\bfbb)}}
+\def\bSbz{{\bS(\bfbbz)}}
+\def\dgbSb{{\bS(\dgbfbb)}}
+\def\ssbSb{{\bS(\ssbfbb)}}
+
+\def\bfSp{\mathbf{Sp}}
+\def\bfSH{\mathbf{SH}}
+
+
+\def\KSp{{\Sp_{\sB}}}
+\def\KSpp{{\Sp_{\sB,0^+}}}
+\def\wtKSp{{\wtSp_{\sB}}}
+\def\wtKSpp{{\wtSp_{\sB,0^+}}}
+\def\CSPT{\Xi}
+
+\def\wteep{\widetilde{e'}}
+\def\op{{\mathrm{op}}}
+\def\sfTheta{\mathsf{\Theta}}
+\def\sftheta{\mathsf{\theta}}
+\def\dbsfN{\breve{\sfN}}
+\def\dotcF{\dot{\cF}}
+\def\dotxx{\dot{x}}
+\def\Cusp#1{\mathrm{Cusp}({#1})}
+
+\def\No{N_1}
+
+\def\IInd#1#2{I_{#1,#2}}
+
+\def\AND{\quad\text{and}\quad}
+\providecommand{\Span}{\mathrm{Span}}
+\providecommand{\qtoone}{\xrightarrow{\ \ q\to 1\ \ }}
+
+\def\barcA{\overline{\cA}}
+\def\barcAkk{\overline{\cA}_{k}}
+\def\dcA{{\partial\cA}}
+\def\hatcA{\widehat{\cA}}
+
+\def\daa{\dot{a}}
+\def\dww{\dot{w}}
+
+\def\BWp{B_{W^+}}
+\def\BVp{B_{V^+}}
+\def\SSS{\subsection{}}
+
+\def\tcV{\widetilde{\cV}}
+
+%\def\sfss{s}
+%\def\sftt{t}
+
+
+\def\Akk{A_{k}}
+\def\cAkk{\cA_{k}}
+\def\Ak'{A'_{k-1}}
+\def\cAk'{\cA'_{k-1}}
+\def\tcB{{\widetilde{\cB}}}
+\def\tcO{{\widetilde{\cO}}}
+
+\def\PGL{{\mathrm{PGL}}}
+
+\def\RS{\mathrm{RS}}
+
+\begin{document}
+
+\def\sfPp{\sfP_{V'^+}}
+\def\xiVpp{\xi_{V'^+}}
+\def\sfbb{\bW}
+\def\disc{\mathrm{disc}}
+
+\def\lVp{l'}
+\def\lWp{l}
+\def\ZV{Z'}
+\def\ZW{Z}
+\def\PV{P'}
+\def\PW{P}
+\def\LV{L'}
+\def\LW{L}
+\def\UV{U'}
+\def\UW{U}
+%\def\lVp{l_{V^+}}
+%\def\lWp{l_{W^+}}
+%
+%\def\ZV{Z_{V^+}}
+%\def\ZW{Z_{W^+}}
+%\def\PV{P_{V^+}}
+%\def\PW{P_{W^+}}
+%\def\LV{L_{V^+}}
+%\def\LW{L_{W^+}}
+%\def\UV{U_{V^+}}
+%\def\UW{U_{W^+}}
+
+\def\cksigmaP{\cksigma_{P}}
+\def\cksigmaPp{\cksigma'_{P'}}
+\def\sigmaP{\sigma_{l}}
+\def\sigmaL{\sigma_{L}}
+\def\tsigmaL{\widetilde{\sigma}_{L}}
+\def\sigmaPp{\sigma'_{l'}}
+
+\def\tsgn{\widetilde{\sgn}}
+\def\sigmaPW{\sigma_{\PW}}
+\def\sigmaPV{\sigma'_{\PV}}
+\def\eV{\varepsilon_V}
+
+\def\Mp{\mathrm{Mp}}
+
+\def\SPM{\mathrm{SPM}}
+
+\def\Iso{\mathrm{Iso}}
+
+\def\IC{{\mathrm{IC}}}
+\def\DBB{D_{\barB_1\times B_2}(\cN_{\bL})}
+\def\piSpr{\pi^{\mathrm{Spr}}}
+\def\NCC{\mathrm{cc}}
+\def\cNC{\cN^\bC}
+\def\HBM{H_{top}^{BM}}
+
+%\def\deltaan{\delta_{\rm an}}
+\def\deltaan{\delta}
+
+\def\Weil#1{{{\omega}_{\ensuremath{#1}}}}
+
+\def\tNV{\widetilde{\mathcal{N}}_{\mathbb V}}
+\def\tNVs{\widetilde{\mathcal{N}}_{\mathbb V, s}}
+\def\ttNVs{\accentset{\approx}{\mathcal{N}}_{\mathbb V, s}}
+\def\NV{{\mathcal{N}}_{\mathbb V}}
+
+\maketitle
+\setcounter{tocdepth}{1}
+
+
+\section*{Plan}
+\begin{enumerate}
+    \item Introduction
+    \begin{enumerate}
+    \item relevant pairs $(\cO_1,\chi_1,\cO_2,\chi_2)$. 
+    \item Hecke module statement: in terms of Springer theory. (  Also review results of  MQZ) Fix the isomorphism between the Hecke algebra and Weyl group. Use the Springer correspondence convention, trivial corresponds to trivial. Mention that the isomorphism comes from the generic Hecke algebra module. 
+    \zjl{How to state the main theorem. How you know the Hecke module from theta can be lift to a generic Hecke algebra module}
+    \qcl{It should be part of the thm}
+    \item Sketch of the proof
+  \begin{enumerate} 
+    \item Step 1: Formulate $H^{top}$ with the Springer theory. (Generalize setting). 
+    \item Step 2: CC Hecke equivalence
+\end{enumerate}
+    \item More general statement:  
+    Examples: 
+    \begin{itemize}
+        \item Theta: 
+%         \begin{itemize}
+%             \item review results of  MQZ
+%             \item Geometrization of the Hecke algebra module 
+%         \end{itemize}
+        \item GGP (with Whittaker datum) 
+    \end{itemize}
+    \end{enumerate}
+    \item Review theta correspondence and setting.
+     \item Statement of thm,   Restatement in  terms of combinatorics
+     \item Ortho-Symplectic Steinberg variety, $H^{top}$ equals to Springer
+     \item  Prove $H^{top}$ equals to Hecke module. 
+     \begin{itemize}
+         \item  $D^b(\bL)$, Fourier transform and change of model, geometrization of Hecke action. Define CC. explain "$H^{top}$ equals to Hecke module" is equivalent to "CC is equivariant".
+         \item  Prove CC is equivalent.
+     \end{itemize}
+    \item General setting: formulate a framework. Mention some examples.  
+\end{enumerate}
+\section*{Abstract}
+
+\section{Introduction}
+\subsection{\bf The Springer theory for ortho-symplectic Steinberg variety}\label{Springer section}
+
+\subsubsection*{\bf{The ortho-symplectic Steinberg variety}}
+Let $(V_1,\langle ,\rangle_{V_1})$ be a $2m$-dimensional orthogonal space over $\bC$ and $(V_2, \langle ,\rangle_{V_2})$  be a $2n$-dimensional symplectic space over $\bC$. Let $G_1=\rO(V_1)$ and $G_2=\Sp(V_2)$ be the corresponding even orthogonal and symplectic groups with its Lie algebra $\mathfrak g_1$ and $\mathfrak g_2$. The tensor product space $\VV=V_1\otimes V_2$ carries a natural symplectic form $\langle ,\rangle_{\VV}$ given by 
+\begin{equation}\label{tensor form}
+ \langle v_1\otimes v_2, v'_1\otimes v'_2\rangle_{\VV}= \langle v_1,v'_1\rangle_V \cdot \langle v_2,v'_2\rangle_{V_2},\quad v_1,v'_1\in V_1,v_2,v'_2\in V_2.   
+\end{equation}
+The natural action of $G_1\times G_2$ on $\VV$ is Hamiltonian with the moment map   
+\[
+\mu=(\mu_1,\mu_2): \VV\longrightarrow \mathfrak g_1^* \times \mathfrak g_2^* ,
+\]
+given by 
+\[
+\mu_1(v)(g_1)=\half \langle g_1 v, v\rangle_{\VV}, 
+\quad \mu_2(v)(g_2)=\half \langle g_2 v, v\rangle_{\VV}\quad \mbox{for}\,\, v\in \VV, g_1\in \mathfrak g_1, g_2\in \mathfrak g_2. 
+\]
+In this paper, we identify $\mathfrak g_1^*$ and $\mathfrak g_2^*$ with $\mathfrak g_1$ and $\mathfrak g_2$ via the killing form and view the moment map $\mu$ with the image in $\mathfrak g_1\times \mathfrak g_2$. Let $\cN_1$ and $\cN_2$ be the nilpotent cone of $\frg_1$ and $\frg_2$ and $\cN_{\VV}=\mu^{-1}(\cN_1\times \cN_2) $ be the nilcone of $\VV$. We denote by $\mu_{\cN}$ the restriction of $\mu$ to $\cN_{\VV}$. 
+
+\begin{defn}
+\begin{enumerate}
+    \item The {\em ortho-symplectic Steinberg variety} $\wt\VV$ classifies triples $(a,B_{1},B_{2})$ where $a\in \VV$, $B_{i}$ is a Borel subgroup of $G_{i}$ such that $\mu_{i}(a)\in \frb_{i}=\Lie B_i$ for $i=1,2$.(mention) 
+    \item The {\em nilpotent ortho-Steinberg variety} $\wt\cN_{\VV}$ classifies triples $(a,B_{1},B_{2})$ where $a\in \cN_{\VV}$, $B_{i}$ is a Borel subgroup of $G_{i}$ such that $\mu_{i}(a)\in \frn_{i}$ (the nilpotent radical of $\frb_i$) for $i=1,2$.
+\end{enumerate}
+\end{defn}
+
+
+We have a Cartesian diagram
+\begin{equation}\label{Cartesian 1}
+\xymatrix{\wt\VV\ar[d]^{\Pi'}\ar[r] & \wt\frg_{1}\times \wt\frg_{2}\ar[d]^{(\pi'_{1,}\pi'_{2})}\\
+\VV\ar[r]^{\mu} & \frg_{1}\times\frg_{2}}
+\end{equation}
+Here $\wt\frg_{i}$ classifies pairs $(g_i, B_i)$ where $g_i\in  \frb_{i}$ and 
+$\pi'_{i}:\wt\frg_{i}\to\frg_{i}$ for $i=1,2$ are the Grothendieck alterations. The $G_{1}\times G_{2}$-equivariant map  $\Pi'$ is an ortho-symplectic analog of the Grothendieck alteration. \zjl{Do we need to write this in our paper ?}
+
+Similarly, we have a Cartesian diagram
+\begin{equation}\label{Cartesian 2}
+\xymatrix{\tNV\ar[d]^{\Pi}\ar[r] & \wt\cN_{1}\times \wt\cN_{2}\ar[d]^{(\pi_{1,}\pi_{2})}\\
+\NV \ar[r]^{\mu_{\cN}} & \cN_{1}\times\cN_{2}}.
+\end{equation}
+Here $\wt\cN_{i}$ classifies pairs $(u_i, B_i)$ where $u_i\in  \frn_{i}$ and 
+$\pi_{i}:\wt\cN_{i}\to\cN_{i}$ for $i=1,2$ are the Springer resolutions. The $G_{1}\times G_{2}$-equivariant map $\Pi$ is an orthosymplectic analog of the Springer resolution. 
+
+\subsubsection*{\bf{The Weyl group action on $H^{BM}_{*}(\wt\VV)$}}
+
+\zjl{This subsubsection need more details.}
+Let $W_1$ and $W_2$ be the Weyl groups of $G_1$ and $G_2$. We construct a $W_{1}\times W_{2}$-action on the direct image complexes $\Pi_{*}\Qlbar$ and $\Pi'_{*}\Qlbar$.
+Indeed, both $\pi'_{1*}\Qlbar\bt\pi'_{2*}\Qlbar$ and $\pi_{1*}\Qlbar\bt\pi_{2*}\Qlbar$ carry canonical $W_{1}\times W_{2}$-actions by usual Springer theory, therefore by proper base change
+\begin{equation}
+\Pi'_{*}\Qlbar=\mu^{*}(\pi'_{1*}\Qlbar\bt\pi'_{2*}\Qlbar), \quad \Pi_{*}\Qlbar=\mu^{*}_{\cN}(\pi_{1*}\Qlbar\bt\pi_{2*}\Qlbar)
+\end{equation}
+also carry canonical $W_{1}\times W_{2}$-actions.
+
+Similarly, for the dualizing complexes $\DD_{\wt\VV}$ and $\DD_{\wt\cN_{\VV}}$, $\Pi'_{*}\DD_{\wt\VV}$ and $\Pi'_{*}\DD_{\wt\cN_{\VV}}$ also carry $W_{1}\times W_{2}$-actions. In particular, the Borel-Moore homology $H^{BM}_{*}(\wt\VV)$ and $H^{BM}_{*}(\wt\cN_{\VV})$ carry  $W_{1}\times W_{2}$-actions. Our first theorem gives a decomposition of $H^{BM}_{*}(\wt\cN_{\VV})$ 
+under the action of  $W_{1}\times W_{2}$ in the Springer style.  
+
+A $G_{1}\times G_{2}$-orbit $\cO\in \cN_{\VV}$ is called relevant, if $\dim\Pi^{-1}(\cO)=\dim \wt\cN_{\VV}$. Let $R_{\VV}$ be the set of relevant $G_{1}\times G_{2}$-orbits in $\cN_{\VV}$. We have a map
+\begin{equation}\label{cpt to orb}
+\Irr(\wt\cN_{\VV})\to \cN_{\VV}/(G_{1}\times G_{2})
+\end{equation}
+sending an irreducible component $Z\subset \wt\cN_{\VV}$ to the dense orbit in its image $\Pi(Z)\subset \cN_{\VV}$. 
+This is analogous to the map from $W$ (irreducible components of Steinberg variety of $G$) to the set of nilpotent orbits of $\frg$.
+Then relevant orbits are exactly those in the image of \eqref{cpt to orb}. A pair of nilpotent orbits $(\cO_1, \cO_2)$ of $G_1\times G_2$ is called relevant if there exists a $\cO\in R_{\VV}$ such that $\mu_i(\cO)=\cO_i$ for $i=1,2$. Let $R_{G_{1},G_{2}}$ be the set of relevant pairs of nilpotent orbits. In \Cref{relevant orbit classification}, we proved that the moment map $\mu$
+gives a bijection between $R_{\VV}$ and $R_{G_{1},G_{2}}$. 
+
+
+Let $\cO\in R_{\VV}$ and $a\in \cO$ with $\mu(a)=(e_1,e_2)\in \cO_1\times \cO_2=\mu_1(\cO)\times \mu_2(\cO)$. Let $A_{\cO}=\pi_{0}(C_{G_{1}\times G_{2}}(a))$ and $A_{\cO_{i}}=\pi_{0}(C_{G_{i}}(e_i))$ for $i=1,2$. Then have natural map 
+\begin{equation}
+\mu^*=\mu_1^*\times \mu_2^*: A_{\cO}\to A_{\cO_{1}}\times A_{\cO_{2}}.
+\end{equation}
+A pair $(\chi_{1},\chi_{2})\in \Irr(A_{\cO_{1}})\times \Irr(A_{\cO_{2}})$ is called compatible, if $(\chi_{1}\bt\chi_{2})^{\mu^*(A_{\cO})}\ne0$. Since $G_{1}$ and $G_{2}$ are classical groups, $A_{\cO}, A_{\cO_{i}}$ are abelian (in fact products of $\ZZ/2\ZZ$), therefore $\chi_{i}$ are one-dimensional, and $(\chi_{1},\chi_{2})$  are compatible if and only if $\chi_{1}|_{\mu_1^*(A_{\cO})}=\chi^{-1}_{2}|_{\mu_2^*(A_{\cO})}$. Let $\wt R_{G_{1},G_{2}}$ be the set of quadruples $(\cO_{1},\chi_{1},\cO_{2},\chi_{2})$, where $(\cO_{1},\cO_{2})$ is a relevant pair of nilpotent orbits in $\cN_{1}$ and $\cN_{2}$, and $(\chi_{1},\chi_{2})$ are compatible.
+\zjl{What is the general definition ? include the case when $A_{\cO_i}$ may not be abelian and $\mu$ may not be injective ? Pull back local system.
+Moment map $M\rightarrow \mathfrak N$, for each $\cO\in \cN$, let $M_{\cO}$ be the pull back along $\cO$ and $\widetilde M_{\cO}$ be the pull back along Springer correspondence. 
+\[
+H^{top}(M)=\oplus_{\Omega \in R(M),\chi} 
+\]
+where $R(M)$ is the relevant orbit in $M$. For each relevant orbit $\Omega$ map to $\cO$, we have the map 
+\[
+\iota: A_\Omega \rightarrow A_\cO.
+\]
+For each $\chi\in \Irr(A_\cO)$, we define $m(\chi)= \dim (\chi^{A_\Omega})$. (For each $G$-equivalent local system on $\cO$, count the multiplicity of the trivial local system of the pullback. 
+
+BZSV:  $G$ 
+\[
+H\times \SL_2 \rightarrow G
+\]
+and a symplectic representation of $H$. 
+
+}
+Let us recall some notations from Springer theory. For a pair $(\cO_{i}, \chi_{i})$ consisting of a nilpotent orbit $\cO_{i}$ of $G_{i}$ and an irreducible representation $\chi_{i}$ of $A_{\cO_{i}}=\pi_{0}(C_{G_{i}}(e_{i}))$ ($e_{i}\in \cO_{i}$),\zjl{$\pi_{0}(C_{G^{\ad}_{i}}(e_{i})$ or $\pi_{0}(C_{G_{i}}(e_{i})$ )} let
+\begin{equation}
+E_{\cO_{i},\chi_{i}}=\Hom_{A_{\cO_{i}}}(\chi_{i}, H^{BM}_{top}(\cB_{e_{i}})).
+\end{equation}
+where $\cB_{e_{i}}=\pi_i^{-1}(e_i)$ is the Springer fiber over $e_i$. This is either an irreducible representation of $W_{i}$ or $0$ by Springer theory. The following theorem will be proved in (add). 
+\begin{thm} \label{thm: Springer for orth-symplectic steinberg}
+As a $W_{1}\times W_{2}$-module, we have
+\begin{equation}
+H^{BM}_{top}(\wt\cN_{\VV})\cong \bigoplus_{(\cO_{1},\chi_{1},\cO_{2},\chi_{2})\in \wt R_{G_{1},G_{2}}}E_{\cO_{1}, \chi_{1}}\bt E_{\cO_{2},\chi_{2}}.
+\end{equation}
+\end{thm}
+In section (add), we also give a complete description of the set $R_{\VV}$, $R_{G_{1}, G_{2}}$ and $\wt R_{G_{1}, G_{2}}$ in terms of some combinatoric data. 
+
+The reader would wonder whether the action of $W_{1}\times W_{2}$ on $H^{BM}_{top}(\wt\cN_{\VV})$ comes from a degenerate deformation of the action of generic Hecke algebra on some modules arising from representation theory?. Indeed, this is the case and the Borel invariants of the Weil representation give such a module. 
+
+\subsection{The Hecke algebra module from theta correspondence and it's categorification}
+\subsubsection*{\bf{The Hecke module $M$ arising from Theta correspondence }}
+In this subsection, we fix a finite field $F=F_q$ of cardinality $q$ and characteristic $p$. (\zjl{$p\neq 2$ ?}). Let $(V_1,\langle ,\rangle_{V_1})$ be a $2m$-dimensional orthogonal space over $F$ and $(V_2, \langle ,\rangle_{V_2})$  be a $2n$-dimensional symplectic space over $F$. Let $G_1=\rO(V_1)$ and $G_2=\Sp(V_2)$ be the corresponding even orthogonal and symplectic groups. The tensor product space $\VV=V_1\otimes V_2$ carries a natural symplectic form $\langle ,\rangle_{\VV}$ as in \Cref{tensor form}. There is a natural map 
+\[
+i: G_1\times G_2 \longrightarrow \Sp(\VV) 
+\]
+and we call $(G_1,G_2)$ the reductive dual pair in $\Sp(\VV)$. 
+
+Fix an addtive character $\psi$ of $F$ and let $\omega_\psi$ be the Weil representation of $\Sp(\VV)$ attached to $\psi$ constructed in G\'erardin~\cite[Theorem 2.4]{Ger}. The Weil representation $\omega_{\psi,V_1,V_2}$ of $G_1\times G_2$ is defined by pulling back $\omega_\psi$ along the map $i$. (\zjl{Do we need to modify it like MQZ paper ?}). We sometimes write $\omega_{\psi,V_1,V_2}$ to be $\omega$ as abbreviation if there is no-ambiguity. 
+
+Fix Borel subgroups $B_i\subset G_i$ for $i=1,2$ and let $H_i=H(G_i,B_i)$ be the corresponding Hecke algebras, i.e., 
+\[
+H_i=\{f: G_i \longrightarrow \mathbb C| f(b_1 gb_2)=f(g)\,\, \forall b_1,b_2\in B_i\}
+\]
+with the multiplication given by the convolution. Let $M:=\om^{B_{1}\times B_{2}}$ as a bimodule for the Hecke algebras  $H_{1}$ and $H_{2}$. Let $L_{1}\subset V_{1}$ be a Lagrangian stable under $B_{1}$ and $P_{L_1}$ be the Siegel parabolic subgroup of $G_1$ stabilizing $L_1$. We denote by $\overline{B}_1$ the image of $B_1$ under the natural projection map $P_{L_1}\rightarrow \GL(L_1)$. Then $\overline{B}_1$ is a Borel subgroup of $\GL(L_1)$. 
+\begin{defn}
+    The moment cone 
+    \[
+    \cN_{L_1}\coloneqq \{T\in \Hom(L_1,V_2)| T(L_1)\, \mbox{is isotropic}\}.
+    \]
+    \zjl{better use moment map}
+\end{defn}
+There is natural geometric action of $\GL(L_1)\times G_2$ on $\cN_{L_1}$. Using the Schrodinger model of $\omega$, we have (cf. add) 
+\[
+M= \mathbb C[\cN_{L_1}]^{\overline{B}_1\times B_2}= \mathbb C[\overline{B}_1\backslash \cN_{L_1}/ B_2].
+\]
+(oscillator Bi-module) 
+The $\overline{B}_1\times B_2$-orbits on $\cN_{L_1}$ are finite and we will give a combinatoric description of this in section (add). For each $\overline{B}_1\times B_2$ orbit $i_\sO\colon \sO\rightarrow \NL$, we denote by $I_{\sO}$ the characteristic function of $\sO$. Then $\set{I_{\sO}}$ forms a basis of $M$. An explicit description of the action of $H_1\times H_2$ on this basis $\set{I_{\sO}}$  is obtained in (add MQZ). 
+
+One may also take a Lagrangian $L_{2}\subset V_{2}$ stable under $B_{2}$ and get 
+\[
+M= \mathbb C[\cN_{L_2}]^{B_1\times \overline{B}_2}= \mathbb C[B_1\backslash \cN_{L_2}/ \overline{B}_2],
+\]
+where $\cN_{L_2}$ and $\overline{B}_2$ are defined similarly. 
+(Introduce $R=\bZ[v,v^{-1}]$ and replace $\bC$ by $R$. Let $\nu$ be an indeterminate and $R:= \bZ[\nu^{\half},\nu^{-\half}]$
+  the ring of polynomials with coefficients in $\bZ$ generated by $\nu^{\pm\half}$. Introduce the generic Hecke algebra $\sfH_i$ and the module $\sfM$)
+\subsubsection*{\bf{The categorification of $\sfM$}}
+We keep the notation as in the previous subsection. Let 
+\[
+\cM\coloneqq D_m^b(\overline{B}_1\backslash \cN_{L_1}/ B_2)
+\]
+be the $\overline{B}_1\times B_2$-equivariant derived category of complexes of sheaves on $\cN_{L_1}$ with $\overline{\bQ_l}$-coefficients whose cohomology sheaves are mixed in the sense of \cite[1.2.2]{MR0601520}.
+Let $\cK(\cM)$ denote the Grothendieck group of $\mathcal{M}$. 
+For each $\overline{B}_1\times B_2$ orbit $\iota_\sO\colon \sO\rightarrow \NL$, we denote by $\mathcal I_{\sO}=\iota_{\sO,!}(\Ql)$, where (to add). Then $\set{\mathcal I_{\sO}}$ forms a basis of $\cK(\mathcal M)$. 
+
+\zjl{The following sentence need more details}
+ By sheaf to function correspondence, we have a map 
+\begin{equation}
+    \label{eq:fmix}
+\begin{tikzcd}
+\fmix \colon \cK(\Dmix{\barB_1\times B_2}(\NL)) %\otimes_\bZ \Ql
+\ar[r] & 
+ R[\barB_1\times B_2\backslash \NL] .
+ \end{tikzcd}
+\end{equation}
+We have 
+$\fmix(\mathcal I_{\sO})  = I_{\sO}$, 
+$\fmix(\sS[a]) = (-v)^a \fmix_{\sS}$ and  
+$\fmix(\sS(a)) = v^{-2a} \fmix_{\sS}$
+where $\sS(a)$ is the Tate twist of $\sS$. 
+
+ 
+ %\[
+% f \colon \cK(D_{\barB_1\times B_2}(\NL)) \otimes_\bZ \Ql\rightarrow
+ % \Ql[\NL]^{\barB_1\times B_2} 
+% \]
+\trivial[]{
+The sheaf 
+$\cH^i(\sS|_{\sO})$ has a weight filtration. Let $\Gr_w\cH^i(i_a^*\sS)$ denoted by the $w$-weight space. 
+\[
+\fmix_{\sS}(a) = \sum_{w,i} (-1)^i \rank \Gr_w \cH^i(i_a^* \sS) v^{w-i}
+\]
+with $a$ a geometric point in $\NL$. 
+}
+
+For each $i=1,2$, let $\cH_i=D_m^b(B_i\backslash G_i/B_i)$ be the mixed Hecke category of $G_i$. The Hecke category $D_m^b(B_i\backslash G_i/B_i)$ carriers a monoidal structure under convolution and gives a categorification of the generic Hecke algebra $\sfH_i$. Let $\cK(\cH_i)$ denote the Grothendieck group of $\cH_i$. We have the sheaf to function correspondence map 
+\[
+\fmix \colon \cK(\cH_i) %\otimes \Ql
+\rightarrow \sfH_i
+\]
+by the same definition in \eqref{eq:fmix}. For each $w_i\in W_i$ and the $B_i\times B_i$ orbit $\iota_{\sO_{w_i}}\colon \sO_{w_i}\rightarrow \G_i$ on $G_i$ corresponds to $w_i$, let $\sT_{w_i} =\iota_{\sO_{w_i},!}( \Ql)$. Then $\fmix(\sT_{w_i})=\sfT_{w_i}$. (Introduce the $\sfT_{w_i}$ for the generic Hecke operator). 
+
+In section (add), we construct a natural action of the monoid category $\cH_1\times \cH_2$ on the category $\cM$ which categories the Hecke action of $\sfH_1\otimes \sfH_2$ on $\sfM$ arising from theta correspondence. 
+\begin{thm}\label{thm: Categorification of M}
+  Let $\sS\in \cM$ and $\sT_i\in \cH_i, i=1,2$, we denote by $\fmix(\sS)=\varphi$ and $\fmix(\sT_i)=\sfT_i, i=1,2$. Then  
+    \[
+     \fmix((\sT_1,\sT_2)\cdot \sS)= (\sfT_1,\sfT_2) \cdot \varphi.
+    \]
+ (  On the left-hand side, $(\sT_1,\sT_2)$ acts by the Hecke category action. On the right-hand side, $(\sfT_1,\sfT_2)$ acts by theta over the finite field. Add more)
+\end{thm}
+The proof involves changing the models and Fourier transforms (say more about it). 
+
+\subsection{The CC map and main theorem}
+\zjl{Rewrite this}
+Let $\CC$ denote the Characteristic cycle.
+Follow from the definition: 
+\[
+\begin{tikzcd}[column sep=5em]
+\Dmix(\barB_1\times B_2)(\cN_{\bL}) \ar[rr,"\fmix"] \ar[d,"forget"]
+\arrow[loop left,"\text{Hecke cat. act.}"]
+&& 
+{A [\barB_1\times B_2\backslash \cN_\bL]} \ar[d,"v=1"]\\
+\cK(D_{\barB_1\times B_2}(\cN_{\bL})) \ar[r,"=","\parbox{7em}{equiv under Groth. of Hecke cat$=\bZ[W'_1\times W_2]$}"'] &\cK(D_{\barB_1\times B_2}(\cNC_{\bL})) \ar[d,"\CC"] \ar[r,"Euler-Char","\cong"']& {\bZ [\barB_1\times B_2\backslash \cNC_\bL]} \ar[ld,"\NCC"]\\
+ & {\HBM (\tNV)} \\ %\ar[r,=]  & {H_{top} (\Xi)}\\
+\end{tikzcd}
+\]
+Here 
+$\cK(D_{\barB_1\times B_2}(\cN_{\bL}^\bC))$ denote the object defined over the variety over $\bC$.  
+Note that $\CC$ and $\NCC$ are isomorphisms. 
+
+\subsection{A generalization}
+
+
+
+
+\section{The Springer theory for ortho-symplectic Steinberg variety}
+In this section, we keep the notation used in \Cref{Springer section}. In particular, we are working on the complex number $\bC$. 
+
+\subsection{Nilpotent orbits and its component group}
+We first recall the classification of nilpotent orbits for orthogonal and symplectic groups. The main reference is \cite{MR1251060}. 
+%Let $\mathcal P(N)$ be the set of partitions of $N$. 
+
+Let $G=G(V)$ be the isometry group of the $\epsilon$-Hermition space and $\mathfrak g$ be its Lie algebra. We denote by $\mathcal N_{G}$ the set of nilpotent in $\mathfrak g$. The $G$-adjoint orbits in 
+$\mathcal N_{G}$ can be parameterized by certain partitions as follows. Recall that a partition of $N$ is a tuple $[d_1,\cdots, d_r]$ of positive integers such that 
+\[
+d_1\geq d_2\geq \cdots \geq d_r >0\quad \mbox{and}\quad d_1+\cdots+d_r=N. 
+\]
+It is convenient to represent the partitions geometrically as Young-diagrams with rows consisting of $d_1,\cdots, d_r$ boxes respectively. 
+We also introduce exponential notation for partitions. Write $[t_1^{i_1},\cdots, t_k^{i_k}]$ to denote the partition $[d_1,\cdots, d_r]$, where 
+\[
+d_j=\begin{cases}
+    t_1\quad & 1\leq j\leq i_1\\
+    t_2\quad  & i_1+1\leq j\leq i_1+i_2 \\
+    \vdots& \vdots \\
+    t_k \quad & i_1+\cdots+i_{k-1}+1 \leq j \leq i_1+\cdots +i_k. 
+\end{cases}
+\]
+For example, $[3^2,2^3, 1]=[3,3,2,2,2,1]$ is a partition of $13$. Denote by $\mathcal P(N)$ the set of all partitions of $N$ and 
+\[
+\mathcal P_{\epsilon}(N)=\{[t_1^{i_1},\cdots, t_k^{i_k}]\in \mathcal P(N)| \mbox{$i_j$ is even if $(-1)^{t_j}=\epsilon$ }
+\}.
+\]
+The following lemma can be found at \cite[Theorem 5.1.6]{MR1251060}.
+%More explicitly, $P_{1}(N)$ consists of partitions of $N$ in which odd parts occur with even multiplicity and $P_{-1}(N)$ consists of partitions of $N$ in which even parts occur with even multiplicity.  
+\begin{lemma}
+  The $G$-adjoint orbits in $\mathcal N_{G}$ are in one-to-one correspondence with the set of partitions on $\mathcal P_\epsilon(N)$ for $N=\dim V$.   
+\end{lemma}
+%\begin{enumerate}
+ %   \item The nilpotent orbits in $\sp_{2n}$ are in one-to-one correspondence with the set of partitions of $2n$ in which odd parts occur with even multiplicity. 
+ %   \item The nilpotent orbits in $\mathfrak{o}_{m}$ are in one-to-one correspondence with the set of partitions of $m$ in which even parts occur with even multiplicity.  
+%\end{enumerate}
+We use the notation $\mathcal O_{[t_1^{i_1},\cdots, t_k^{i_k}]}$ for the nilpotent orbit attached to the partition $\mathbf{d}=[t_1^{i_1},\cdots, t_k^{i_k}]$. For each nilpotent orbit $\mathcal O$ in $\mathfrak g$ with $X\in \mathcal O$, we define the component group (\zjl{do we use $G^{ad}$ here ?})
+\[
+A_{\mathcal O}\coloneqq \pi_0(G_X),
+\]
+where $G_X$ is the stabilizer of $X$ in $G$. Note that $A_{\mathcal O}$ is independent of the choice of $X$. By \cite[Theorem 3.7.3]{MR1251060}, we know that $G_X$ has a semidirect product decomposition $G_X\cong G_X^{r}\rtimes U_X$ with $G_X^r$ reductive and $U_X$ unipotent. The embedding of $G_X^r$ into $G_X$ induce an isomorphism 
+\[
+A_{\mathcal O}\cong \pi_0(G_X^r).
+\]
+%Next, we describe a description of $A_{\mathcal O_{[t_1^{i_1},\cdots, t_k^{i_k}}]}$ in terms of the partition $\mathbf{d}=[t_1^{i_1},\cdots, t_k^{i_k}]$.
+The following lemma gives a description of $G_X^r$ and $A_{\mathcal O}$.
+\begin{lemma}\label{component group adjoint orbit}
+    Let $\mathcal O=\mathcal O_{[t_1^{i_1},\cdots, t_k^{i_k}]}$ be a $G$-adjoint orbit in $\cN_{G}$ associated to $\mathbf{d}=[t_1^{i_1},\cdots, t_k^{i_k}]\in \mathcal P_\epsilon(N)$.  
+    Then 
+    \begin{enumerate}
+        \item 
+        \[
+        G_X^r\cong \prod_{j\in I} \Sp_{i_j}\times \prod_{j\in J} \mathrm O_{i_j}
+        \]
+        where  $I=\{j|(-1)^{t_j}=\epsilon\}$ and $J=\{j|(-1)^{t_j}=-\epsilon\}$.
+        \item  
+        \[
+        A_{\mathcal O}\cong \bigoplus_{j\in J}(\bZ/2\bZ) a_{j}\cong (\bZ/2\bZ)^{\# J}. 
+        \]
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    See \cite[Theorem 6.1.3]{MR1251060}. \zjl{Over $\bC$ or finite field? }
+\end{proof}
+
+%define  
+%\[
+%\begin{split}
+%    a_{\mathbf{d}}=\mbox{number of distinct even $d_i$},\\
+%    b_{\mathbf{d}} =\mbox{number of distinct odd $d_i$}.
+%\end{split}
+%\]
+%The component group for a nilpotent orbit $\mathcal O_{[d_1,\cdots, d_r]}$ of  orthogonal and symplectic Lie algebras is given in terms of the partition $\mathbf{d}=[d_1,\cdots, d_r]$ as follows
+%\begin{enumerate}
+%    \item If  $\mathcal O_{[d_1,\cdots, d_r]}$ is a nilpotent orbit of a symplectic group, then  $A_{\mathcal O_{[d_1,\cdots, d_r]}}\cong (\bZ/2\bZ)^{a_{\mathbf{d}}}$. More explicitly, $A_{\mathcal O_{[d_1,\cdots, d_r]}}$ is a free $(\bZ/2\bZ)$-module with a standard basis $e_i, i=1,\cdots, a_{\mathbf{d}}$ corresponding to distinct even $x_i$. 
+%    \item If  $\mathcal O_{[d_1,\cdots, d_r]}$ is a nilpotent orbit of an orthogonal group, then $A_{\mathcal O_{[d_1,\cdots, d_r]}}\cong (\bZ/2\bZ)^{a_{\mathbf{d}}}$. 
+%    More explicitly, $A_{\mathcal O_{[d_1,\cdots, d_r]}}$ is a free $(\bZ/2\bZ)$-module with a standard basis $f_i, i=1,\cdots, b_{\mathbf{d}}$ corresponding to distinct odd $x_i$. 
+%\end{enumerate}
+
+
+Next we review the work of Kraft-Procesi \cite[\S 6]{MR694606} on the classification of $G_{1}\times G_{2}$-orbits in $\cN_{\VV}$. Consider the embedding 
+\[
+\begin{split}
+\Hom(V_1,V_2) & \longrightarrow \Hom(V_2,V_1)\oplus \Hom(V_1,V_2) \\
+X& \mapsto (X^*, X). 
+\end{split}
+\]
+If $X\in \cN_{\VV}$, we denote by $\cO_X$ its $G_1\times G_2$-orbit in $\Hom(V_1,V_2)$ and by $\cP_X$ the $\GL(V_1)\times \GL(V_2)$-orbit of the corresponding pair $(X^*, X)$. 
+\begin{lemma}\label{Orbit compare}
+    We have 
+    \[
+\cP_X\cap \Hom(V_1,V_2)= \cO_X. 
+\]
+\end{lemma}
+\begin{proof}
+    To be written. See DKP-paper. \qcl{Only for nilpotent orbit, not general?}
+\end{proof}
+We first study the $\GL(V_1)\times \GL(V_2)$-orbit of the nilpotent pair $V_1 \xrightleftharpoons[B]{A} V_2$ in  $\Hom(V_2,V_1)\oplus \Hom(V_1,V_2)$. Here we say $V_1 \xrightleftharpoons[B]{A} V_2$ a nilpotent pair if $AB$ (or equivalently $BA$) is nilpotent. The nilpotent pair is a direct sum of indecomposable nilpotent pair and the classification of indecomposable nilpotent pair resembles the theory of Jordan blocks. The indecomposable nilpotent pair are of the following four types: 
+\begin{itemize}
+    \item \zjl{Add a zigzag diagram}. The space $V_1$ has basis $a_1,\cdots, a_{k+1}$, $V_2$ has basis $b_1,\cdots, b_k$ and 
+    \[
+    A a_i=b_i, \quad B b_j=a_{j+1}. 
+    \]
+    We indicate this type by a string $abab\cdots aba$ with $k+1$ $a's$ and $k$ $b's$. 
+    \item  The space $V_1$ has basis $a_1,\cdots, a_{k}$, $V_2$ has basis $b_1,\cdots, b_{k+1}$ and 
+    \[
+    A a_i=b_{i+1}, \quad B b_j=a_{j}. 
+    \]
+    We indicate this type by a string $baba\cdots bab$
+    with $k$ $a's$ and $k+1$ $b's$. 
+    \item The space $V_1$ has basis $a_1,\cdots, a_{k}$, $V_2$ has basis $b_1,\cdots, b_{k}$ and 
+    \[
+    A a_i=b_{i+1}, \quad B b_j=\begin{cases}
+       a_{j+1} & 1\leq j\leq k-1 \\
+       0 & j=k.
+    \end{cases} 
+    \]
+    We indicate this type by a string $ baba\cdots bab$
+    with $k$ $a's$ and $k+1$ $b's$. 
+    \item The space $V_1$ has basis $a_1,\cdots, a_{k}$, $V_2$ has basis $b_1,\cdots, b_{k+1}$ and 
+    \[
+    A a_i=\begin{cases}
+       b_{i+1} & 1\leq i\leq k-1 \\
+       0 & i=k
+    \end{cases} 
+       , \quad B b_j=a_{j}. 
+    \]
+    We indicate this type by a string $baba\cdots bab$
+    with $k$ $a's$ and $k+1$ $b's$. 
+\end{itemize}
+It is also convenient to denote the above four $ab$-strings by pairs of numbers $(k,k+1), (k+1,k), (k,k)_1$, and $(k,k)_2$. In general, a $\GL(V_1)\times \GL(V_2)$-orbit of the nilpotent pairs in  $\Hom(V_2,V_1)\oplus \Hom(V_1,V_2)$ is determined by a finite set of the four $ab$-strings above (cf. \cite[\S 4]{MR549399}). By \Cref{Orbit compare}, we know that a $G_1\times G_2$-orbit in $\cN_{\VV}$ is also determined by a finite   set of the four $ab$-strings above. It follows from \cite[\S 6]{MR694606} that such a finite set of $ab$-strings corresponds to a $G_1\times G_2$-orbit in $\cN_{\VV}$ if and only if it satisfied the following conditions
+\begin{itemize}
+    \item $(k,k)_1$ and $(k,k)_2$ must appear in pairs;
+    \item if $(-1)^k=\epsilon$, then both $(k,k+1)$ and $(k,k-1)$ appears with even multiplicities. 
+\end{itemize}
+For a pair of positive integers $(N,M)$, we define $\mathcal P_{\epsilon}(N,M)$ to be the set of pairs of non-negative integers $\{[(x_1,y_1),\cdots, (x_r,y_r)]\} $ such that 
+\begin{itemize}
+    \item $x_1+\cdots+x_r=N$ and $y_1+\cdots+y_r=M$; 
+  %  \item $x_1+y_1\geq x_2+y_2\geq \cdots \geq  x_{r}+y_{r}>0$; 
+    \item $|x_i-y_i|\leq 1$ and $x_i+y_i>0$ for $1\leq i\leq r$; 
+    \item If $x_i=y_i$, then $(x_i,y_i)$ appears with even multiplicity; 
+    \item If $(-1)^{x_i}=\epsilon$, then $(x_i,x_i+1)$ and $(x_i,x_i-1)$ appears with even multiplicities. 
+\end{itemize} 
+One can view $\mathcal P_{\epsilon}(N,M)$ as the set of bi-partitions of $(N, M)$ satisfying certain conditions. The above discussions imply the following lemma. 
+\begin{lemma}\label{orthosymplectic orbits}
+ The $G_1\times G_2$ orbits in $\cN_{\VV}$ are in one-to-one correspondence with the elements in $\mathcal P_{\epsilon}(N,M)$  for $N=\dim V_1, M=\dim V_2$.
+\end{lemma}
+%\begin{proof}
+ %   See \cite[\S 6]{MR694606}.  
+%\end{proof}
+We use the notation $\cO_{[(x_1,y_1),\cdots, (x_r,y_r)]}$
+for the $G_1\times G_2$ orbit $\mathcal O$ in $\cN_{\VV}$ attached to $\mathbf {f} =[(x_1,y_1),\cdots, (x_r,y_r)]\in  \mathcal P_{\epsilon}(N,M)$. The following lemma give a description of the moment map defined in \Cref{Moment map Weil}. 
+\begin{lemma}\label{Moment map partions}
+Let $\cO=\cO_{[(x_1,y_1),\cdots, (x_r,y_r)]}$ be a $G_1\times G_2$ orbit in $\cN_{\VV}$ associated to $\mathbf f=[(x_1,y_1),\cdots, (x_r,y_r)]\in \mathcal P_{\epsilon}(N,M)$. Then $\mu_1(\mathcal O)\in \cN_{G_1}$ is associated to the partitions 
+$[z_1\cdots, z_r]$ where $(z_1,\cdots, z_r)$ is a rearrangement of $(x_1,\cdots, x_r)$ and $\mu_2(\mathcal O)\in \cN_{G_2}$ is associated to the partitions 
+$[w_1\cdots, w_r]$ where $(w_1,\cdots, w_r)$ is a rearrangement of $(y_1,\cdots, y_r)$. 
+\end{lemma}
+\begin{proof}
+    See \cite[\S 6]{MR694606}. 
+\end{proof}
+% then the Young-diagram of $\mu_1(\cO)$ and $\mu_2(\cO)$ are obtained from $\tau$ by erasing the $b$'s (respectively $a$'s). 
+We also write $[(x_1,y_1)^{i_1},\cdots, (x_l,y_l)^{i_l}] $ with pairwise distinct pairs $(x_j,y_j)$ to denote the element 
+\[
+[\underbrace{(x_1,y_1),\cdots, (x_1,y_1)}_{i_1},\cdots, \underbrace{(x_l,y_l)\cdots (x_l,y_l)}_{i_l} ]\in \mathcal P_{\epsilon}(N,M). 
+\]
+For example $[(4,3]^2,[3,3]^2,[0,1]^1]=[(4,3),(4,3),(3,3),(3,3),(0,1)]$. To any $\mathbf f=[(x_1,y_1)^{i_1},\cdots, (x_l,y_l)^{i_l}]\in  \mathcal P_{\epsilon}(N,M)$, we associate the number 
+\begin{equation}\label{Delta f}
+ \Delta(\mathbf f)\coloneqq \sum_{k\in \mathbb N} a_k\cdot b_k 
+\end{equation}
+where 
+\[
+a_k=\begin{cases}
+    i_j \quad &\mbox{if $(x_j,y_j)=(k,k+1)$ for a $1\leq j\leq l$}\\
+    0 \quad & \mbox{otherwise}
+\end{cases} 
+\]
+and 
+\[
+b_k=\begin{cases}
+    i_j \quad &\mbox{if $(x_j,y_j)=(k+1,k)$ for a $1\leq j\leq l$}\\
+    0 \quad & \mbox{otherwise}. 
+\end{cases} 
+\] 
+\begin{lemma}\label{dimension formula}
+ Let $\cO=\cO_{[(x_1,y_1)^{i_1},\cdots, (x_l,y_l)^{i_l}]}$ be a $G_1\times G_2$ orbit in $\cN_{\VV}$ associated to $\mathbf f=[(x_1,y_1)^{i_1},\cdots, (x_l,y_l)^{i_l}]\in \mathcal P_{\epsilon}(\dim V_1,\dim V_2)$. Then  
+    \[
+    \dim \cO=\frac{1}{2}(\dim \mu_1(\cO)+\dim \mu_2(\cO)+\dim V_1\dim V_2-\Delta(\mathbf f)). 
+    \]
+\end{lemma}
+\begin{proof}
+   See \cite[\S 7]{MR694606}.
+\end{proof}
+
+
+
+
+
+
+%orthosymplectic $ab$-diagram is a direct sum of the so-called indecomposable orthosymplectic $ab$-diagram. The indecomposable orthosymplectic $ab$-diagram is given by the following 
+%table. \zjl{Add a table.}
+
+%$ab$-diagram of the nilpotent pair $(A,B)=(X^*,X)$; we refer the reader to \cite[\S 4]{MR549399} for a discussion of nilpotent pairs and their $ab$-diagrams in $\Hom(V_2,V_1)\oplus \Hom(V_1,V_2)$. Following \cite{MR694606}, the $ab$-diagram corresponds to some $\cO_X\in \cN_{\VV}$ will be called orthosymplectic. 
+
+
+
+
+
+
+
+%In \cite[\S 6]{MR694606}, they classified the $G_{1}\times G_{2}$-orbits in$\cN_{\VV}$ in terms of the so-called $ab$-diagram. We briefly recall their results.  
+
+
+%The component group $A_{\cO}$. 
+%\zjl{We would a $K$-theory version of the proposition}
+
+\subsection{Relevant nilpotent orbits}
+
+\begin{lemma}\label{dimension formula relevant}
+Let $\cO$ be a $G_1\times G_2$-orbit in $\cN_{\VV}$, with image $\cO_i$ under $\mu_i$. Then $\cO$ is relevant if and only if
+\begin{equation}
+    \dim\cO=\frac{1}{2}(\dim\VV+\dim\cO_1+\dim\cO_2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+%\zjlc{What is the analogy of Springer resolution in here ?}
+%\zjl {
+Recall that the {\em nilpotent ortho-Steinberg variety} $\wt\cN_{\VV}$ 
+\[
+\wt\cN_{\VV}=\{a\in \VV, B_1\in \mathcal B_1, B_2\in \mathcal B_2| \mu_{i}(a)\in \frb^\perp_{i}=\frn_i,i=1,2.\}
+\]
+Here we denote by $\mathcal B_1$ and $\mathcal B_2$ the variety of all Borels of $G_1$ and $G_2$.
+
+$\wt\cN_{\VV}$ is the analogy of Steinberg variety in the Springer theory. We have 
+\[
+T^*((L_2\otimes V_2)\times \mathcal B_1\times \mathcal B_2)= \VV \times \wt \cN_1\times \wt \cN_2. 
+\]
+Then we have $\wt\cN_{\VV}$ is union of the conormals of $\GL(L_1)\times G_2$ orbits in $\cN_{L_1} \times \mathcal B_1\times \mathcal B_2$, i.e., 
+\[
+\wt\cN_{\VV}= \bigsqcup_{Z} T^*_Z((L_2\otimes V_2)\times \mathcal B_1\times \mathcal B_2)).
+\]
+After fixing a Borel $B_1$ and $B_2$ of $G_1$ and $G_2$, there is a bijection of $\GL(L_1)\times G_2$ orbits in $\cN_{L_1} \times \mathcal B_1\times \mathcal B_2$ and $\overline B_1\times B_2$-orbits in $\cN_{L_1}$. We see that $\wt\cN_{\VV}$ is a union of Lagrangians of $\VV \times \wt \cN_1\times \wt \cN_2$ and therefore we have 
+ \begin{equation}\label{dimension of cNvv}
+      \dim \wt\cN_{\VV}= \half( \dim V_1\dim V_2+\dim \wt \cN_1+\dim \wt \cN_2) 
+ \end{equation}
+(Can one directly see this without using the polarization ?) 
+
+\zjl{
+The irreducible components of $\wt\cN_{\VV}$ are parametrized by $\overline B_1\times B_2$-orbits in $\cN_{L_1}$, which has a filtration with each pieces parametrized by  
+\[
+P_k := \Set{ \varphi: S_1\rightarrow S_2 | \varphi(-i) = -\varphi(i), 
+\forall i\in S_1
+} 
+\]
+Here $S_1$ and $S_2$ are size $2k$-subsets of $\set{\pm 1, \cdots, \pm m}$
+and $\set{\pm1, \cdots, \pm n}$ such that $j\in S_i$ if and only if $ -j \in S_i$. 
+}
+
+For each $a\in \cO$. We have 
+\begin{equation}\label{Dimension for pi-1o}
+    \dim \Pi^{-1}(\cO)= \dim \cO+\dim \Pi^{-1}(x). 
+\end{equation}
+Let $x_i=\nu_i(a), i=1,2$. Then it follows from \Cref{Cartesian 2} that   
+\[
+\Pi^{-1}(x) =\pi_1^{-1}(x_1)\times \pi_2^{-1}(x_2) =\mathcal B_{x_1}\times \mathcal B_{x_2}.
+\]
+So we have 
+\begin{equation}\label{Dimension for fibre}
+ \dim \Pi^{-1}(x)= \dim \mathcal B_{x_1}+ \dim \mathcal B_{x_2}.   
+\end{equation}
+By Springer theory, we know that 
+\begin{equation}\label{Springer fibre}
+    \mathcal B_{x_1} =\half( \dim \wt \cN_1-\dim \cO_1) \quad\mbox{and}\quad  \mathcal B_{x_2} =\half( \dim \wt \cN_2-\dim \cO_2).
+\end{equation}
+The proof of \Cref{dimension formula} follows from \Cref{Dimension for pi-1o}, \Cref{dimension of cNvv}, \Cref{Dimension for fibre} and \Cref{Springer fibre}. 
+%}
+\end{proof}
+
+\begin{cor}\label{relevant ab diagram}
+Let $\cO=\cO_{[(x_1,y_1),\cdots, (x_r,y_r)]}$ be a $G_1\times G_2$ orbit in $\cN_{\VV}$ associated to $\mathbf f=[(x_1,y_1),\cdots, (x_r,y_r)]\in \mathcal P_{\epsilon}(\dim V_1,\dim V_2)$. Then 
+\begin{enumerate}
+    \item $\cO$ is relevant if and only if $\Delta(\mathbf f)=0$, in this case, we call $\mathbf f$ a relevant element in $ \mathcal P_{\epsilon}(\dim V_1,\dim V_2)$;
+    \item If $\mathbf f$ is relevant, then there is a unique way to write $\mathbf f=[(z_1,w_1),\cdots, (z_r,w_r)]$ such that 
+    \begin{itemize}
+        \item $\{(z_1,w_1),\cdots, (z_r,w_r)\}$ is a rearrangement of $\{(x_1,y_1),\cdots, (x_r,y_r)\}$; 
+        \item \[
+z_i+w_i\geq z_{i+1}+w_{i+1}\quad \mbox{for}\,\, 1\leq i\leq l-1.
+\]
+    \end{itemize}
+\end{enumerate}
+\end{cor}
+\begin{proof}
+    (1) follows from  \Cref{dimension formula} and \Cref{dimension formula relevant}. If $\Delta(\mathbf f)=0$, then it follows from \Cref{Delta f} that $(k,k+1)$ and $(k+1,k)$ can not both appear in $\mathbf f$. Therefore, $x_i+y_i=x_j+y_j$ for $i\neq j$ implies 
+    $x_i=x_j, y_i=y_j$. This proves (2). 
+\end{proof}
+
+\zjl{Define $R_{G_{1},G_{2}}$  to be the image of moment map and then prove each relevant orbit can be hit by a relevant orbit in $\cN_{\VV}$.}
+
+When there is a relevant $G_{1}\times G_{2}$-orbit in $\mu^{-1}(\cO_{1}\times \cO_{2})$, we call the pair $(\cO_{1},\cO_{2})$ relevant. Let $R_{G_{1},G_{2}}$ be the set of relevant pairs of nilpotent orbits. 
+\begin{lemma}\label{relevant orbit classification}
+    Let $\cO_i\in \cN_i, i=1,2$ be nilpotent orbits with partitions $\mathbf d_1=[x_1,\cdots, x_n]$ and $\mathbf d_2=[y_1,\cdots, y_n]$. Here we add zero parts to make $\mathbf d_1$ and $\mathbf d_2$ having the same length. Then 
+    \zjl{Check if the image of the moment map all satisdfy the condition $|x_i-y_i|$.}
+    \begin{enumerate}
+        \item   $(\cO_{1},\cO_{2})\in R_{G_{1},G_{2}}$ if and only if 
+    \[
+    |x_i-y_i|\leq 1 \quad \mbox{for all $i=1,\cdots, n$};
+    \]
+    \item If $(\cO_{1},\cO_{2})\in R_{G_{1},G_{2}}$, then there is only one relevant $G_{1}\times G_{2}$-orbit in $\mu^{-1}(\cO_{1}\times \cO_{2})$. Therefore, the map sending $\cO$ to $(\mu_{1}(\cO), \mu_{2}(\cO))$ gives a bijection 
+\begin{equation*}
+R_{\VV}\bij R_{G_{1},G_{2}}
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The only if part of (1) is obvious. If $(\cO_{1},\cO_{2})\in R_{G_{1},G_{2}}$ satisfying 
+    \[
+    |x_i-y_i|\leq 1 \quad \mbox{for all $i=1,\cdots, n$}.
+    \]
+Let $\mathbf f=[(x_1,y_1),\cdots (x_n,y_n)]$. It is easy to check that $\mathbf f\in  \mathcal P_{\epsilon}(\dim V_1,\dim V_2)$ is relevant with $\mu_i(\mathbf f)=\mathbf d_i, i=1,2$. \zjl{Define $\mu_i$} This proves the only if part of (1). (2) follows from part (2) of \Cref{relevant ab diagram}. 
+%Next we prove (2). Let $\tau$ and $\tau'$ be two relevant $ab$-diagrams with $\mu_i(\tau)=\tau_i, i=1,2$ and $\mu_i(\tau)=\tau_i, i=1,2$ .
+\end{proof}
+
+
+\begin{example}
+    Add an example
+\end{example}
+
+\zjl{Question: The closure order on $\cN_{\VV}$ bases on the $ab$-diagram.}
+ 
+For each relevant orbit $\mathcal O\in R_{\VV}$ with $T\in \mathcal O$, we define the component group 
+\[
+A_{\mathcal O}\coloneqq \pi_0((G_1\times G_2)_T),
+\]
+where $(G_1\times G_2)_T$ is the stabilizer of $T$ in $G_1\times G_2$. This is independent of the choice of $T$. Define $(G_1\times G_2)^r_T$ be the reductive part of $(G_1\times G_2)_T$. \zjl{check this} The embedding of $(G_1\times G_2)^r_T$ into $(G_1\times G_2)_T$ induce an isomorphism 
+\[
+A_{\mathcal O}\cong \pi_0((G_1\times G_2)^r_T). 
+\]
+Denote by $X=\mu_1(T)\in \mathfrak g_1$ and $Y=\mu_2(T)\in \mathfrak g_2$. Then we have  
+\[
+(G_1\times G_2)^r_T\subseteq (G_1)^r_{X}\times (G_2)^r_Y. 
+\]
+By \Cref{relevant ab diagram}, we can write $\mathcal O=\mathcal O_{[(x_1,y_1)^{i_1},\cdots, (x_l,y_l)^{i_l}]}$ uniquely with 
+\[
+x_1+y_1>  x_2+y_2\geq \cdots > x_l+y_l. 
+\]
+It is easy to check that 
+\[
+x_1\geq x_2\cdots \geq x_l\quad \mbox{and}\quad y_1\geq y_2\cdots \geq y_l.
+\]
+We denote by $\mu_1(\mathcal O)=\cO_1$ and $\mu_2(\mathcal O)=\cO_2$. Then $\cO_1$ is associated to the partition $\mathbf d_1=[x_1^{i_1},\cdots, x_l^{i_l}]$ and $\cO_2$ is associated to the partition $\mathbf d_2=[y_1^{i_1},\cdots, y_l^{i_l}]$. Define 
+\[
+A=\{j| 1\leq j\leq l, x_j=y_j \}], \quad B=\{j| 1\leq j\leq l, x_j\neq y_j \}],
+\]
+\[
+I_1=\{j|1\leq j\leq l, (-1)^{x_j}=\epsilon\},\quad J_1=\{\{j|1\leq j\leq l, (-1)^{x_j}=-\epsilon\}\},
+\] 
+\[
+I_2=\{j|1\leq j\leq l, (-1)^{y_j}=\epsilon\},\quad J_2=\{\{j|1\leq j\leq l, (-1)^{y_j}=-\epsilon\}\}.
+\]
+Then we have 
+\[
+I_1\cap A=I_2\cap A, I_1\cap B=J_2\cap B, J_1\cap A=J_2\cap A, J_1\cap B=I_2\cap B. 
+\]
+It follows from \Cref{component group adjoint orbit} that 
+\[
+(G_1)^r_{X}\cong  \prod_{j\in I_1} \Sp_{i_j}\times \prod_{j\in J_1} \mathrm O_{i_j}, \quad A_{\cO_1}\cong \bigoplus_{j\in J_1}(\bZ/2\bZ)a_j
+\]
+and 
+\[
+(G_2)^r_{Y}\cong  \prod_{j\in J_2} \Sp_{i_j}\times \prod_{j\in I_2} \mathrm O_{i_j},\quad  A_{\cO_2}\cong \bigoplus_{j\in I_2}(\bZ/2\bZ)b_j
+\]
+
+\begin{prop}\label{Component group embedding}
+   We have 
+   \begin{enumerate}
+       \item  \[
+ (G_1\times G_2)^r_T\cong   \prod_{j\in I_1\cap A} \GL_{\frac{i_j}{2}}\times \prod_{j\in I_1\cap B} \Sp_{i_j}\times   \prod_{j\in J_1\cap A} \GL_{\frac{i_j}{2}} \times \prod_{j\in J_1\cap B} \mathrm O_{i_j}
+   \]
+   and the embedding of $(G_1\times G_2)^r_T$ into $(G_1)^r_{X}\times (G_2)^r_Y$ is giveb by (to be write). 
+   \item The component group 
+   \[
+   A_{\cO}\cong \bigoplus_{j\in J_1\cap B} (\bZ/2\bZ)c_j,
+   \]
+   and we have the embedding 
+   \[
+   \begin{split}
+      A_{\cO}& \longrightarrow A_{\cO_1}\times A_{\cO_2}\\
+     c_j& \mapsto (a_j, b_j) . 
+   \end{split}
+   \]
+   \end{enumerate} 
+\end{prop}
+\begin{proof}
+    To be writen. 
+\end{proof}
+
+
+\subsection{Proof of \Cref{thm: Springer for orth-symplectic steinberg}}
+
+The following proposition is immediate from the definition of Weyl group action via Springer theory. 
+\begin{prop} As a $W_{1}\times W_{2}$-module, we have
+\begin{equation}
+H^{BM}_{top}(\wt\cN_{\VV})\cong \bigoplus_{(\cO_{1},\chi_{1},\cO_{2},\chi_{2})\in \wt R_{G_{1},G_{2}}}E_{\cO_{1}, \chi_{1}}\bt E_{\cO_{2},\chi_{2}}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Decompose the Springer sheaf ${\Pi_1}_*(\bD_{\tN_1})$ of $\cN_1 = \bigoplus_{(\cO_1,\chi_1)} E_{\cO_1,\chi_1} \otimes \IC(\cO_1,\chi_1)$
+where $E_{\cO_1,\chi_1}$ is the Weyl group representation given by Springer correspondence. 
+
+Write 
+\[
+ ({\Pi_\cN}_* (\bD_{\tNV})) = \bigoplus_{(\cO_1,\cO_1,\chi_1,\chi_2)} E_{\cO_1,\chi_1}\otimes E_{\cO_2,\chi_2} \otimes \mu^!(IC(\cO_1,\chi_1)\otimes IC(\cO_2,\chi_2)). 
+\]
+
+Let $d = \dim \tNV$. 
+Now we study when 
+$
+H^{2d}(\mu^!(IC(\cO_1,\chi_1)\otimes IC(\cO_2,\chi_2))$ 
+is non-zero. 
+
+Note that 
+$
+H^{BM}_{top}(\tNV) 
+$
+is spanned by the fundamental class  of top dimensional $\tNV$. 
+So 
+\[
+H^{BM}_{2d}(\tNV) \cong \bigoplus_{\cO \in R_{\VV} } H^{BM}_{2d}(\Pi^{-1} (\cO)) 
+\]
+Suppose $\cO \longleftrightarrow (\cO_1,\cO_2)$. Take a point $v\in \cO$ and let $(v_1,v_2) = \mu(v)$.  
+
+
+
+Let $d_v$ be the dimension of $\Pi^{-1}(v)$. 
+Note that $\Pi^{-1}(v)  = \Pi_1^{-1}(v_1)\times \Pi_2^{-1}(v_2)$. 
+Therefore 
+\[
+\begin{split}
+H^{BM}_{2d}(\Pi^{-1}(\cO)) &= H^{BM}_{top}(\Pi^{-1}(v))^{A(\cO)} \\
+&=  (H^{BM}_{2dv}(\Pi_1^{-1}(v_1))\otimes H^{BM}_{top}(\Pi_2^{-1}(v_2)))^{A(\cO)}\\
+%& =
+\end{split}
+\]
+
+\[
+\begin{split}
+i_{v}^!  ({\Pi_\cN}_* (\bD_{\tNV})) &=\sum_{\chi_1,\chi_2} E_{\cO_1,\chi_1}\otimes  E_{\cO_2,\chi_2}  \chi_1\otimes \chi_2 [2d_v] + \text{higher degree terms} 
+%i_{v}^! \mu^!(IC(\cO_1,\chi_1)\otimes IC(\cO_2,\chi_2))\\
+%&=E_{\cO_1,\chi_1}\otimes E_{\cO_2,\chi_2}  i_{v_1}^! (IC(\cO_1,\chi_1))\otimes i_{v_2}^!(IC(\cO_2,\chi_2)) \\
+\end{split}
+\]
+So 
+\[
+H^{-2d_v}(i_{v}^!  ({\Pi_\cN}_* (\bD_{\tNV}))
+= \sum_{(\chi_1,\chi_2)} E_{\cO_1,\chi_1}\otimes E_{\cO_2,\chi_2} \otimes
+(\chi_1\otimes \chi_2)
+\]
+\end{proof}
+
+\section{The Hecke algebra module from theta correspondence and it's categorification}
+\subsection{Review of theta correspondence}
+
+\subsection{The Hecke module $M$ arising from Theta correspondence }
+
+\subsection{The categorification of $\sfM$}
+We will prove \Cref{thm: Categorification of M} in this subsection. 
+\subsubsection*{\bf{The model $\cN_{L_1}$} }
+Let $\barcH_1$ be the generic Hecke algebra
+of $\barG_1 := \GL(L_1)$. 
+
+\begin{lemma}
+There is an unique $\barcH_1\times \cH_2$-action on  
+ $A[\barB_1\times B_2\backslash \NL]$ such that  
+ $\fmix$ is compatible with actions
+ in the sense that for any 
+ $(\sS, \sT_1, \sT_2) \in
+ \cK(\Dmix{\barB_1\times B_2}(\NL))\times 
+ \cK(\Dmix(\barB_1\backslash \barG_1/\barB_1)\times\cK(\Dmix(B_2\backslash G_2/B_2)) $
+ \[
+\fmix( (\sT_1,\sT_2)\cdot \sS ) = 
+\fmix(\sT_1)\fmix(\sT_2) \cdot \fmix(\sS). 
+ \]
+\end{lemma}
+\begin{proof}
+Can be deduced based on Deligne's Weil II. 
+\end{proof} Let $\Dtate_{\barB_1\times B_2}(\NL) $ be the full subcategory of  $\Dmix{\barB_1\times B_2}(\NL)$ of objects whose Frobenius eigenvalues on stalks are integer powers of $q$. 
+\trivial[]{
+Note that $\Dtate_{\barB_1\times B_2}(\NL) $ may not be stable under certain operations on sheaves. But stable under pullback and shriek pushforward. This is the case for Hecke category action due to properness.
+}
+\begin{lemma}
+   The generic Hecke algebra action is compatible with theta correspondence over $k$ via specialization at $v = \sqrt{q}$ ($\sqrt{q}$ is any square root of $q$ in $\Ql$):
+   \[
+ \sp_{\sqrt{q}} \colon  A[\barB_1\times B_2\backslash \NL] \otimes_A \Ql \rightarrow \Ql[\NL]^{\barB_1 \times B_2} 
+   \]
+Here $I_\sO$ to the characteristic function of $\sO(k)$. 
+$T_{\sO_i}$ is sending to the characteristic function of $\sO_i(k) \in \Ql[G_i(k)]^{B_i(k)\times B_i(k)}$ 
+\end{lemma}
+\begin{proof}
+    Hint, restrict to $\Dtate$. 
+\[
+\cK(\Dtate_{\barB_1\times B_2}(\NL))
+\xrightarrow{\fmix} A[\barB_1\times B_2 \backslash \NL]\xrightarrow{\sp_{\sqrt{q}}} \Ql[\NL]^{\barB_1 \times B_2} 
+\]
+is the same as
+    the sheaf-to-function correspondence. 
+    The sheaf-to-function correspondence is compatible with convolution action (which is the way of the finite Hecke algebra acts). 
+\end{proof}
+
+\subsubsection*{\bf{Changing the model and the Fourier transform}}
+
+Example: $(G,G')= (\Sp(2),\rO(1,1))$
+$\bL := \bV/\Hom(L_1^*,V_2)$ is $2$-dimensional.  
+Let $\bL' := \bV/\Hom(V_1,L_2) = \Hom(V_1,L_2^*)$. 
+
+\[
+\begin{tikzcd}
+\Hom(L_1,L_2) \ar[d]& & \Hom(L_1^*,L_2^*) \ar[d] \ar[r,equal]&\Hom(L_2,L_1) \\
+\Hom(L_1,V_2)
+\ar[dr] & 
+&  \Hom(V_1,L_2^*)=:\bL' \ar[dl]\\
+& \Hom(L_1,L_2^*) \\
+\end{tikzcd}
+\]
+
+Let $\sF \colon D(\bL)\rightarrow D(\bL')$ 
+be the partial Fourier transform. 
+
+
+
+$\Hom(L_1,V_2) = \Hom(L_1,L_2)\oplus\Hom(L_1, L_2^*)$
+
+Taking support and Fourier transform are compatible with the forgetful functor 
+$\Dmix{\barB_1\times B_2}(\NL)\rightarrow  D(\NL)$. 
+
+Let $\pr_i: B_i\rightarrow \barB_i$
+ with kernel $U_i$. 
+\begin{lemma}
+   The  $U_2$-equivariant derived category  $D_{U_2}(\bL)$ is a full subcategory of 
+   $D(\bL)$. 
+\end{lemma}
+
+\begin{lemma}
+   The map $\sF$ restricts to an equivalence of category  
+   $D_{U_2}(\bL)$ into $D(\NLp)$. 
+
+   Similarly, $D(\NL)\xrightarrow{\cong} D_{U_1}(\bL')$. 
+
+   We have 
+   $ D_{U_1}(\bL) \cap D(\NL)= D_{U_2}(\NL) \xrightarrow{\cong} D_{U_1}(\NLp)$. 
+\end{lemma}
+
+Example
+Consider $\bG_a$ acts on $\bA^1$.
+The lemma says $D_{\bG_a}(\bA^1) = D(\set{0}) ?= D_{\bG_a}(\set{0})$ where $\set{0}\subset (\bA^1)^*$.
+ 
+\begin{lemma}
+
+\[
+\sF \colon\Dmix{\barB_1\times B_2}(\NL) \rightarrow \Dmix{B_1\times \barB_2}(\NLp)
+\]
+\end{lemma}
+\begin{proof}
+    Hint? Write $B_1 = \barB_1\ltimes U_1$. 
+\end{proof}
+
+
+Let  $\fmixq:= \spq\circ \fmix$. Note that $\fmixq$ and $f$ has the same restriction on $\Dtate$.
+
+Example $(G,G') = (\Sp(2),\O(1,1)$. 
+Let $t$  be the non-trivial element 
+in $W(G)$ and $\sT := i_{BsB,!}\Ql \in \Dtate(B\backslash G/B)$. 
+%and $\sfT:= \fmix(\sT)$. 
+Let $T := \fmixq(\sT)$
+
+
+The following is a key proposition to compare the geometry and theta over finite fields: 
+\begin{prop}
+%    For each $\sS\in \Dmix(\bL)$, 
+    
+    For each $\sS\in \Dmix{\barB_1\times B_2}(\NL)$, 
+    we have 
+    \[
+    f (\sF^{-1} (\sT \cdot \sF(\sS))) = T\cdot  f(\sS) = (\cF^{-1} T \cF f(\sS)). 
+    \]
+    On the left-hand side, $\sT$ acts by the Hecke category action. 
+    On the right-hand side, $T$ acts by theta over the finite field. 
+\end{prop}
+The sheaf to function can only get $\Ql$-valued functions, but not $A$-valued functions.
+
+\begin{proof}
+    Consider the partial Fourier transform map $\cF \colon \Ql[\bL]\rightarrow
+    \Ql[\bL']$. 
+    Note that $\cF^{-1} \circ T \circ \cF = T$ 
+    for any $T\in \cH_q$.  
+    Now the proposition follows from the compatibility between $\sF$ and $\cF$  ?? 
+\end{proof}
+
+For each $\sT\in \Dmix(B_1\backslash G_1/B_1) = \cH_1$. 
+We define the $\sT$ action on $\Dmix{\barB_1\times B_2}(\cN_\bL)$ by 
+\[
+\sT\cdot \sS := \sF^{-1} \sT \circ \sF (\sS)
+\]
+
+
+Question: Whether $\sT$ and $\sT'$ actions are commutes, i.e.
+\[
+\sT \cdot \sT' \cdot \sS = \sT' \cdot \sT \cdot \sS. 
+\]
+functorial in all three variables. (we also need the algebraic structure) 
+
+If $\sT \in \bar\cH_1$, then 
+\[
+\sT\cdot \sS = \sT \sS
+\]
+where the right action is given by geometric action. 
+
+It is clear that $(\bar\cH_1 ,\cH_2)$-actions commute, and 
+$(\cH_1 ,\bar\cH_2)$-actions commute by the symmetric roles of... under the isomorphism  $\Dtate_{\barB_1\times B_2}(\NL)\cong \Dtate_{B_1\times \bar B_2}(??)$. 
+
+If we would like to prove the theorem at the Grothendicek group level, we only need to verify $\sT_0$ and $\sT'_0$ commute with each other. 
+($\sT_0$ is the long simple root for the symplectic group)
+Baby case : ($SL(2)-O(2)$)
+
+
+
+The following corollary of the above proposition. 
+
+\begin{prop}
+    For each $\sS\in \Dtate_{\barB_1\times B_2}(\NL)$, 
+    we have 
+    \[
+    \fmixq (\sF^{-1} (\sT \cdot \sF(\sS))) = T\cdot  \fmixq(\sS) . 
+    \]
+    On the left-hand side, $\sT$ acts by the Hecke category action. 
+    On the right-hand side, $T$ acts by theta over the finite field. 
+\end{prop}
+
+\section{The CC map and main theorem}
+\subsection{Singular support of sheaves}
+Let $\om$ be the Weil representation of $\Sp(\VV)$. Fix Borel subgroups $B_i\subset G_i$. Let $M:=\om^{B_{1}\times B_{2}}$ as a bimodule for the Hecke algebras  $H_{1}$ and $H_{2}$.
+
+Let $L_{1}\subset V_{1}$ be a Lagrangian stable under $B_{1}$. A geometrization of $M$ is the category $\cM=D_{\ov B_{1}\times B_{2}}(\cN_{L_{1}})$, where $\cN_{L_{1}}\subset \Hom(L_{1}, V_{2})$ is the moment cone, and $\ov B_{1}$ is the  image of $B_{1}$ in $\GL(L_{1})$. It is known that there are finitely many $\ov B_1\times B_2$-orbits on $\cN_{L_1}$.
+
+Note canonical isomorphism $T^{*}\Hom(L_{1}, V_{2})\cong \Hom(V_{1},V_{2})$. Let $\L$ be the union of conormals of $\ov B_{1}\times B_{2}$-orbits $Z\subset \cN_{L_{1}}$ (the conormals are calculated as a subvariety of $\Hom(V_{1}, V_{2})$): 
+\begin{equation}
+\L=\bigcup_{Z} T^{*}_{Z}\Hom(L_{1}, V_{2})\subset \Hom(V_{1},V_{2}).
+\end{equation}
+This is a closed conical Lagrangian in $\Hom(V_{1},V_{2})$.  For $\cF\in D_{\ov B_{1}\times B_{2}}(\cN_{L_{1}})$ we have
+\begin{equation*}
+SS(\cF)\subset \L.
+\end{equation*}
+
+\begin{prop}
+The conical Lagrangian $\L$ is stable under $B_{1}\times B_{2}$. Under the moment map
+\begin{equation}
+\mu=(\mu_{1},\mu_{2}): \Hom(V_{1},V_{2})\to \frg_{1}\times\frg_{2}
+\end{equation}
+we have $\mu(\L)\subset \frn_{1}\times \frn_{2}$ (nilpotent radical of $\frb_{i}$). 
+\end{prop}
+\begin{proof}
+Since $\cN_{L_{1}}$ is $B_{1}$-stable so is $\L$. Also $\mu_{2}(\L)\subset\frn_{2}$ because $\L$ is a union of conormals of $B_{2}$-orbits.
+
+We treat the case $\dim V_{2}$ is even. Let $L_{2}\subset V_{2}$ be a Lagrangian, and $\cN_{L_{2}}\subset \Hom(L_{2}, V_{1})$ be the moment cone. We can similarly define $\L_{2}$ as the union of conormals of $B_{1}\times \ov B_{2}$-orbits. Then $\L_{2}$ is a another conical Lagrangian in $\Hom(V_{1},V_{2})\cong T^{*}\Hom(L_{2}, V_{1})$. It is stable under $B_{1}$ and maps to $\frn_{1}$  under $\mu_{1}$. 
+
+We claim that $\L=\L_{2}$. Indeed, partial Fourier transform identifies $D_{\ov B_{1}\times B_{2}}(\cN_{L_{1}})$ and $D_{B_{1}\times \ov B_{2}}(\cN_{L_{2}})$. Now $\L$ is the union of singular supports of objects in $D_{\ov B_{1}\times B_{2}}(\cN_{L_{1}})$ and $\L_{2}$  is the union of singular supports of objects in $D_{B_{1}\times \ov B_{2}}(\cN_{L_{2}})$, hence they are equal.
+\end{proof}
+
+\trivial[h]{
+\begin{ques} $\L$ should have an intrinsic definition without using the Lagrangian $L_{1}$ or $L_{2}$. It is likely that $\L=\mu^{-1}(\frn_{1}\times \frn_{2})$.
+\end{ques}
+}
+
+
+\begin{ques}
+%\item Is $\L$ is stable under $B_{1}\times B_{2}$? Is there a simple description of $\L$?
+%\item Consider the moment map $\mu=(\mu_{1},\mu_{2}): V_{1}\ot V_{2}\to \frg_{1}\times\frg_{2}$. Is it true that $\mu_{i}(\L)\subset \frn_{i}$ (nilpotent radical of $\frb_{i}$)?
+Which pairs of nilpotent orbits $(\cO_{1},\cO_{2})$ appear in $\mu(\L)$? 
+\mjjc{This question is already solved.}
+\end{ques}
+
+%The Lagrangian $\L$ depends on the choices of $B_{1}, B_{2}$, or equivalently the choices of full isotropic flags $F_{1}$ of $V_{1}$ and $F_{2}$ of $V_{2}$. To emphasize the dependence we denote $\L$ by $\L_{F_{1},F_{2}}$. It is more natural to introduce the $G_{1}\times G_{2}$-scheme
+%\begin{equation}
+%\Xi:=(G_{1}\times G_{2})\times^{B_{1}\times B_{2}}\L.
+%\end{equation}
+%Then $\Xi$ classifies triples $(a, F_{1}, F_{2})$ where $F_{i}$ is a full isotropic flag of $V_{i}$, $a: V_{1}\to V_{2}$ is such that $a\in \L_{F_{1},F_{2}}$. Then the moment map induces a $G_{1}\times G_{2}$-equivariant map
+%\begin{equation}
+%\nu: \Xi \to \cN_{1}\times \cN_{2},
+%\end{equation}
+%where $\cN_{i}\subset \frg_{i}$ is the nilpotent cone. For a pair of nilpotent elements $(e_{1},e_{2})\in \cN_{1}\times \cN_{2}$, the fiber 
+%\begin{equation*}
+%\Xi_{e_{1},e_{2}}:=\nu^{-1}(e_{1},e_{2})
+%\end{equation*}
+%maps to the Springer fibers $\cB_{e_{1}}\times \cB_{e_{2}}$.
+
+\subsection{Intrinsic definition of $\L$}
+I add the proof for the question ``$\L=\mu^{-1}(\frn_{1}\times \frn_{2})$'' here. The proof also works for the odd-orthogonal-symplectic dual pair case. 
+\vskip 5pt
+
+\textbf{Moment map for dual pair} 
+
+Let $(G_{1}, G_{2})$ be a dual pair, with standard representations $V_{1},V_{2}$. Let $\VV=\Hom(V_{1},V_{2})\cong V_1\otimes V_2$ with the symplectic form. Moment map
+\begin{equation}\label{Moment map Weil}
+\mu=(\mu_{1},\mu_{2}): \VV\to \frg^*_{1}\times\frg^*_{2}.
+\end{equation}
+with $\mu_1(a)(g_1)=\half \langle g_1 a, a\rangle_{\VV}$ and $\mu_2(a)(g_2)=\half \langle g_2 a, a\rangle_{\VV}$. 
+\begin{remark}
+    \begin{enumerate}
+    \item The $\half$ here is necessary. A computation is omitted here. 
+    \item The moment map equals the moment map defined in \Cref{moment map killing form} up to a constant if we identify $ \frg^*_{1}\times\frg^*_{2}$ with $ \frg_{1}\times\frg_{2}$ by using the killing forms.  
+    \end{enumerate}
+\end{remark}
+
+\textbf{Moment map on con-tangent bundles}
+
+A manifold $M$ with a $G$-action. The action of $G$ can be lift to the cotangent bundle $T^*(M)$. Write $T^*(M)=\{(x,\xi_x)|x\in M,\zeta(x)\in T_x^*(M)$ with the projection map 
+\[
+\begin{split}
+    \pi: T^*(M) & \longrightarrow M\\
+    (x,\xi_x) & \mapsto x.
+\end{split}
+\]
+For each $g\in \frg$, we denote by $\mathscr X_g$ the vector field induced by the infinitesimal action of $g$. Then the moment map from 
+$T^*(M)$ to $\frg^*$ is given by 
+\begin{equation}\label{Moment map cotangent}
+   \mu(x,\xi_x)(g)= \langle (\mathscr X_g)_x, \xi_x\rangle.  
+\end{equation}
+
+
+For each sub-manifold $Z\subset M$, we denote by $T_{Z}^*(M)$ the co-normal bundle of $Z$ in $M$. It is a Lagrangian in $T^*(M)$. 
+
+\begin{lemma}\label{Symplectic reduction 1}
+    We have $\mu^{-1}(0)$ is the union of conormal bundles of $G$-orbits in $M$, i.e., 
+    \[
+    \mu^{-1}(0)= \bigsqcup_{Z\subset M} T_Z^*(M)
+    \]
+    where the summation runs over all the $G$-orbits in $M$. 
+\end{lemma}
+
+A relative version of the above lemma 
+\begin{lemma}\label{Symplectic reduction 2}
+    Let $H\subset G$ be a (connected) Lie subgroup of $G$ and $\frh\subset \frg$ be the corresponding Lie subalgebra. Then we have 
+    \[
+    \mu^{-1}(\frh^\perp )= \bigsqcup_{Z\subset M} T_Z^*(M)
+    \]
+    where summation runs over all the $H$-orbits in $M$.
+\end{lemma}
+
+\textbf{Relation with two moment maps}
+
+%If we have a surjective map from $V_1$ to a Lagrangian subspace $L_2$ of $V_1$ with the kernel also 
+If we have polarization $V_1\cong L_1\oplus L_2 $. Then we can identify $\VV$ with $T^*(L_2\otimes V_2)$ with the natural projection map 
+\[
+\pi: \VV\longrightarrow L_2\otimes V_2. 
+\]
+Let $P_1=M_1U_1$ be the parabolic subgroup of $G_1$ stabilizing $L_1$ and $M_1$ be the Levi subgroup of $P_1$ stabilizing $L_2$. We have a natural isomorphism $M_1\cong \GL(L_1)$. Let $\overline \frg_1$ be the Lie algebra of $\GL(L_1)\subset G_1$. 
+
+One can check that the action of $\GL(L_1)\times G_2$ on $\VV=T^*(L_2\otimes V_2) $ lifts the action of $\GL(L_1)\times G_2$ on $L_2\otimes V_2$. Therefore, we know that the restriction of the moment map defined in \Cref{Moment map Weil} to the action of $\GL(L_1)\times G_2$ is given by \Cref{Moment map cotangent}. 
+\begin{remark}
+    To make this coincide, the factor $\half$ in \Cref{Moment map Weil} is needed. 
+\end{remark}
+
+Next, we consider the action of $U_1$. Let $\fru_1\subset \frg_1$ be the Lie algebra of $U_1$. We have a natural isomorphism between $\fru_1$ and $\Sym(L_2,L_1)$. Let $\cN_{L_{1}}\subset L_2\otimes V_2$ be the moment cone, i.e., 
+\begin{equation}\label{Moment cone}
+ \cN_{L_{1}}= \{y\in L_2\otimes V_2, \langle u y, y\rangle =0 \quad \mbox{for all $u \in  \fru_1$}\}
+\end{equation}
+\begin{lemma}\label{Moment map fru1}
+    We have 
+    \[
+    \mu_1^{-1}(\fru_1^\perp)= \pi^{-1}(\cN_{L_{1}})
+    \]
+\end{lemma}
+\begin{proof}
+   Write 
+    \[
+    \VV=\{x+y | x\in L_1\otimes V_2, y \in L_2\otimes V_2\}.
+    \]
+  It follows by \Cref{Moment map Weil} that 
+    \begin{equation}\label{Moment map for frn1}
+           (\mu_1(x+y))(u)=\half \langle u(x+y), x+y\rangle= \half \langle u y, y\rangle \quad \mbox{for $u \in \fru_1$}.
+    \end{equation}
+Then the lemma follows from \Cref{Moment map Weil} and \Cref{Moment map for frn1}. 
+\end{proof}
+
+\textbf{The intrinsic definition of $\L$}
+Recall that $\L$ is the union of conormals of $\ov B_{1}\times B_{2}$-orbits $Z\subset \cN_{L_{1}}$, i.e., 
+\[
+\L=\bigsqcup_{Z} T^{*}_{Z}(L_2\otimes V_{2}). 
+\]
+\begin{prop}
+    We have 
+    \[
+    \L= \mu^{-1}(\frb_1^\perp\times \frb_2^{\perp})=\mu^{-1}(\frn_1 \times \frn_2)
+    \]
+\end{prop}
+\begin{proof}
+We have 
+    \begin{equation}
+    \begin{split}
+    \mu^{-1}(\frb_1^\perp\times \frb_2^{\perp})=\mu_1^{-1}(\fru^\perp)\cap \mu^{-1}(\overline \frb_1^\perp\times \frb_2^{\perp})\quad &( \mbox{since $\frb_1=\overline \frb_1 \fru $})\\
+    = \pi^{-1}(\cN_{L_{1}}) \cap  \mu^{-1}(\overline \frb_1^\perp\times \frb_2^{\perp}) \quad & (\mbox{by \Cref{Moment map fru1}})\\
+      =  \L \quad & (\mbox{by \Cref{Symplectic reduction 2}})
+    \end{split}
+     \end{equation}
+\end{proof}
+
+
+
+
+
+
+
+%The parameter set of irreducible elements in $\cM$ is given by $P_k \cup_k P_k$.  
+%\[
+%P_k := \Set{ \varphi: S_1\rightarrow S_2 | \varphi(-i) = -\varphi(i), 
+%\forall i\in S_1
+%} 
+%\]
+%Here $S_1$ and $S_2$ are size $2k$-subsets of $\set{\pm 1, \cdots, \pm m}$
+%and $\set{\pm1, \cdots, \pm n}$ such that $j\in S_i$ if and only if $ -j \in S_i$. 
+
+
+
+
+\subsection{Specialzation at $v=1$}
+
+Let $\CC$ denote the Characteristic cycle.
+Follow from the definition: 
+\[
+\begin{tikzcd}[column sep=6em]
+\Dmix{\barB_1\times B_2}(\cN_{\bL}) \ar[rr,"\fmix"] \ar[d,"forget"]
+\arrow[loop left,"\text{Hecke cat. act.}"]
+&& 
+{A [\barB_1\times B_2\backslash \cN_\bL]} \ar[d,"v=1"]\\
+\cK(D_{\barB_1\times B_2}(\cN_{\bL})) \ar[r,"=","\parbox{7em}{equiv under Groth. of Hecke cat$=\bZ[W'_1\times W_2]$}"'] &\cK(D_{\barB_1\times B_2}(\cNC_{\bL})) \ar[d,"\CC"] \ar[r,"Euler-Char","\cong"']& {\bZ [\barB_1\times B_2\backslash \cNC_\bL]} \ar[ld,"\NCC"]\\
+ & {\HBM (\tNV)} \\ %\ar[r,=]  & {H_{top} (\Xi)}\\
+\end{tikzcd}
+\]
+Here 
+$\cK(D_{\barB_1\times B_2}(\cN_{\bL}^\bC))$ denote the object defined over the variety over $\bC$.  
+Note that $\CC$ and $\NCC$ are isomorphisms. 
+
+For each orbit $\cO\subset  \barB_1\times B_2\backslash \cN_{\bL}$, 
+ Euler-Characteristic  of $i_{\cO,!}\Ql$  = $\cO$. 
+ Therefore, we define 
+ \[
+ \NCC(\cO) := \CC(i_{\cO,!}\Ql) 
+ \]
+
+The goal show that $\CC$ is equivariant under Weyl group action, where $\cK(D_{\barB_1\times B_2}(\cNC_{\bL}))$ has Hecke-category action and 
+$\HBM(\tNV)$ has $W$-action by Springer theory a la Kazhdan-Lusztig . 
+
+For  a  simple reflection $s\in W_2$.
+Let $\piSpr(s)$ denote the Springer action on $\HBM(\tNV)$. 
+
+WTS: 
+For each $\sS\in \DBB$, choose $\IC_s$  where $s$ is a simple reflection in $\cH_2$. We need to prove 
+\begin{equation}\label{1}
+  \CC(\IC_s \cdot \sS) = (\piSpr(s)-1)\CC(\sS)  
+\end{equation}
+
+The action of $\IC_s$ is proper pushforward plus smooth pullback. 
+
+
+\def\piCC{\pi^{\CC}}
+Let $P_{2,s}:= B_2 \cup B_2sB_2$.
+Recall that the $\IC_s$ action is defined by 
+\[
+D_{\barB_1\times B_2}(\cNC) \xrightarrow{\text{push forward} } D_{\barB_1\times P_{s}}(\cNC)\xrightarrow{\text{pull back and shift by $[1]$ } } D_{\barB_1\times B_2}(\cNC). 
+\]
+\qclc{Apply proper base change to the definition of Hecke action}
+
+ Let 
+ \[
+ q_s \colon
+ \barB_1\times B_2 \backslash \NLC  \xrightarrow{p_s}
+ \barB_1\times P_s \backslash \NLC  
+ \]
+
+
+\begin{lemma}
+This action induces an endomorphism 
+$\piCC(s)$  on $\HBM(\tNV)$ such that 
+\[
+\piCC(s)(CC(\sS)) = CC(\IC_s \sS).  
+\]
+\end{lemma}
+\begin{proof}
+
+ 
+ By Kashiwara-Tanisaki Theorem 7 part (b), 
+ there is a map 
+ $CC_{s}\colon \HBM(\tNV)\rightarrow 
+ \HBM(\tNVs)$ such that 
+ \[
+ Q_s( \CC(\sS)) = CC((q_s)_* \sS) 
+ \quad \text{for $\sS\in D_{\barB_1\times B_2}(\NLC)$}.
+ \]
+ By part (i) of KT Theorem~7, 
+\begin{equation}\label{KT7i}
+\CC((q_s)^* \sS') = (i_s)_*(p_s)^* (\sS') \quad \text{for $\sS'\in D_{\barB_1\times P_s}(\NLC)$ }.
+\end{equation}
+We define
+\[
+\piCC(s):=   (i_s)_*(p_s)^*  Q_s.  
+\]
+Combine the above equations we see that 
+\[
+\CC(\IC_s(\sS)) =  \piCC(s) (\CC(\sS))) 
+\]
+
+ 
+\qclc{ KT Thm7 (1) only need $X,Y$ smooth, (2,b) requires projective?}
+ \end{proof}
+
+
+\begin{thm}\label{thm:piCC}
+   We have the following formula
+   \[
+  \piSpr(s)-1  = \piCC(s)   
+\]
+as endomorphisms of $\HBM(\tNV)$.
+%   \[
+%  (\piSpr(s)-1 )(C) = \piCC(s)(C)   \quad \text{for $C\in \HBM(\Xi)$}.
+%\]
+\end{thm}
+
+Consider $\Xi_s = \bigcup_{\sO \in\barB_1\times P_{2,s}\backslash \cNC} G_1G_2 \cdot T_{\sO}\cNC$. Note that 
+\[
+   \tNVs = \set{(w, \fbb_1,\fpp_{2,s}) \in W\times  G_1/B_1\times G_2/P_{2,s}| M(w)\in \Rad(\fbb_1),M'(w)\in \Rad(\fpp_{2,s}) } 
+\]
+
+\def\tXis{\widetilde{\Xi}_s}
+Define
+\[
+   \ttNVs = \set{(w, \fbb_1,\fbb_2) \in W\times G_1/B_1\times G_2/B_{2}| M(w)\in \Rad(\fbb_1),M'(w)\in \Rad(\fpp_{2,s}) } 
+\]
+where $\fpp_{2,s}$ is the parabolic of type $s$ relative to $\fbb_2 \in G_2/B_2$. 
+
+    Note there is a Lagrangian correspondence 
+\[
+\begin{tikzcd}
+    &\ttNVs \ar[dr, "p_s"]\ar[dl,hook', "i_s"]\\
+    \tNV & & \tNVs 
+\end{tikzcd}
+\]
+
+An irreducible component of $\tNV$ is called \emph{$s$-vertical} if it lies in  $\ttNVs$. 
+The right-hand side map is a $\bP_1$-bundle. 
+
+
+% (WTS) This diagram gives the explicit formula of $\piSpr(s)$ action on $\HBM(\Xi)$ 
+% \[ 
+%   (\piSpr(s)-1 )(C) = i_{s,*}(p_{s}^*(p_{s,*})(C \tXis)  ) \quad \text{for $C\in \HBM(\Xi)$}.
+% \]
+
+
+\subsection{Proof of {\Cref{thm:piCC}}}
+ \subsubsection{vertical components}
+ Suppose $\fC\in\HBM(\tNV) $ is $s$-vertical. 
+
+ \begin{lemma}
+ Then $\piCC(\fC) = -2\fC$.
+ \end{lemma}
+\begin{proof} 
+
+ Note that, by \eqref{KT7i},  $\CC(q_s^*(D_{\barB_1\times P_s}(\NLC)))$ spans the space generated by $s$-vertical components.
+ Its enough to prove the case when 
+ $\fC = \CC(q_s^*(\sS'))$ for some $\sS'\in D_{\barB_1\times P_s}(\NLC)))$. 
+
+It is known that
+\[
+\IC_s((q_s)^*(\sS'))  = 
+ (q_s)^*(q_s)_*(q_s)^*(\sS')[1] = (q_s)^*(\sS')[1] \oplus  (q_s)^*(\sS')[-1]
+\]
+Take $CC$ on the both sides, we have 
+\[
+ \piCC(\fC) =  \CC(\IC_s((q_s)^*(\sS')) = -2 \fC. 
+\]
+\end{proof}
+
+
+\subsubsection{$s$-horizontal component}
+
+\begin{lemma}
+    Suppose $\fC$ is $s$-horizontal. 
+    Then 
+    \[
+    \piCC(s)(\fC) = (i_s)_*(p_s)^* (p_s)_*(i_s)^*(\fC)
+    \]
+\end{lemma}
+\begin{proof}
+
+
+
+    This is KT Theorem~7 (ii.c). Check the ``non-characteristic" condition. 
+    
+\end{proof}
+
+
+\begin{remark}
+Kashiwara-Tanisaki's theorem can be applied since $P_{2,s}\times\cNC /\Delta B_2\to \cNC$ is a smooth cover of the previous map and CC is  compatible under smooth base change.
+
+Note KT Theorem 7 part i is for D-modules, differ with the pullback of perverse sheaves  by  $(-1)^{reldim}$. In our case $reldim=1$.  
+When defining the action of $\IC_s$, also need a shift  by 1.
+\end{remark}
+
+
+% On vertical components, this should be by -2 from the consideration of (2) below.
+% 
+% (WTS) The $\IC_s$-action on $\cK(D_{\barB_1\times B_2}(\cN_{\bL}))$ should be of the same form.
+% 
+% 
+% % \[
+% % \begin{tikzcd}
+% %     
+% %     \barB_1\times B_2\backslash \NC
+% %     \tXis \ar[dr, "p_s"]\ar[dl,hook', "i_s"]\\
+% %     \Xi & &  \barB_1\times P_{2,s}\backslash \NC 
+% % \end{tikzcd}
+% % \]
+% 
+% 
+% 
+% 
+% (1), A horizontal component satisfies KT non-characteristic condition (Theorem 7 part ii (c)) for the projection $\barB_1\times B_{2}\backslash \cNC\to \barB_1\times P_{2,s}\backslash \cNC  $. 
+% 
+% 
+% (2), WTS, $\IC_s$  acts on vertical components by 2. Since CC of pullback sheaves span vertical components, only need to consider such components. The action of $\IC_s$ on the pull-back sheaves $\cF$ is $\cF[1]\oplus\cF[-1]$ in the derived category . 
+% Shift by an even number does not change CC. 
+% 
+% %\qclc{Dimension of $\dim\Xi_s  - \dim G_1 -\dim G_2 = \dim \cNL - \dim \barB_1 - \dim P_{2,s}$.
+%So $\dim\Xi_s=\dim \Xi-1$. 
+%And $  \tXis$ is a $\BP^1$-bundle over $\Xi_s$ and thus of the same dimension with $\Xi$, in fact  a union of components of $\Xi$.}
+
+%The map $i_s^* \colon \HBM(\Xi)\rightarrow  $
+
+\def\tcN{\widetilde{\cN}}
+\subsubsection{Springer action}
+Recall that we have map 
+\[
+\mu:=\mu_1\times \mu_2 \colon \tNV \rightarrow \tcN_1 \times \tcN_2
+\]
+
+Question constant sheaf (With trivial $W_1\times W_2$- action occurs with which multiplicity in $\Pi_*(\Qlbar)$? 
+
+Assume rank $G_1\leq$ rank $G_2$. 
+Let $\bV^{rs}$ be the set of ``regular semisimple elements'' in $\bV$. 
+Here regular semisimple means $\mu_1(w)$ is regular semisimple in $\fgg_1$. 
+
+The classical invariant theory implies  $\bV//G_2 = \fgg_1$. So $\bV//G_1\times G_2  = \fgg_1//G_1$. 
+
+\begin{lemma}
+    Suppose $X_1\in \fgg_1$ is regular semisimple, 
+    then $\mu_1^{-1}(X_1)$ is a single $G_2$-orbit. 
+\end{lemma}
+\begin{proof}
+    This follows from Witt's theorem on the classification of formed space. 
+\end{proof}
+
+Then $\wtV^{rs}\rightarrow \bV$ is a fiber bundle with fiber isomorphic   
+
+
+Assume $G_1$ is symplectic, $G_2$ is orthogonal, 
+dim $V_1$< $\dim V_2$. 
+
+Take $v\in \bV^{rs}$. 
+Then $X_1 := \mu_1(v) \in \fgg_1$ gives
+a non-degenerate quadratic subspace  $U_2:= v(V_1)$ of $V_2 $. 
+Then $X_2$ is a regular semisimple element in $\rO(U_2)$, and zero on $U_2^\perp$. 
+
+Take $T_1 = Z_{G_1}(X_1)$. Let $\{B_{w_1} | w_1 \in N(T_1)/T_1 \}$ be 
+set of all Borels containing $T_1$. 
+Let $W_2^\perp:= W(\rO(U_2^\perp))$
+
+The connected components of $\sB_{X_2}$ is parameterized by $W_2 / W_2^{\perp}$. 
+Each component is isomorphic to  
+the flag variety of $\rO(U_2^\perp)$. 
+
+The total cohomology of $\tilde{\bV}_{v}$ 
+has the dimension is $|W_1|\cdot  |W_2|/ |W_{2}^\perp| \cdot |W_2^\perp| = |W_1|\cdot |W_2|$. 
+In fact, it is the induced representation 
+\[
+\Ind_{1\times 1\times W_2^\perp}^{W_1\times W_2} 
+H^*(\sB_2^\perp)
+\]
+where $\sB_2^\perp$ is the flag variety of $\rO(U_2^\perp)$.
+
+Fix $(X_1,X_2)\in \fgg_1^{rs}\times \fgg_2$ such that 
+$\mu_1^{-1}(X_1)$
+
+
+
+Now consider the case when $\mu_1(v)$ is regular nilpotent. Assume $\dim V_1 < \dim V_2$. 
+$U_2 = $ subspace in $V_2$ of dimension $\dim V_1+1$. 
+
+Richdarson orbit of parabolic $P$ := the orbit $\cO $ such that $\overline{\cO} = \overline{G\cdot \Rad(\Lie(P))}$.
+
+$G_2 \cdot \mu_2(v)$ gives a Richardson orbit in $G_2$. 
+$W_2^\perp$ is the Weyl group of the parabolic of this Richardson orbit. 
+So $W_2^\perp \cong \sfW_{(\dim V_2 -\dim V_1)/2}$
+
+Then $H^{top}(\tilde{\bV}_v) = 1_{W_1}\otimes j_{W_2^\perp}^{W_2} \sgn. $
+
+
+
+We can apply Hotta's result? 
+% \begin{lemma}
+%    Let $\fC = \bar{\cO}$ be an  irreducible component of $\Xi$ with $\cO$ a $G_1\times G_2$-orbit.  
+%    Then $\fC$ is $s$-vertical 
+%    if and only if $\overline{\mu_2(\cO)}$is $s$-vertical. 
+% \end{lemma}
+
+
+{\bf The springer correspondence situation:}
+We retain the notation in Hotta: "local formula". 
+
+$Y_s:= \set{(gP_s, x)| x\in \Lie(g P_s g^{-1})}$. 
+We have the following pull back to $SL_2$ case
+\[
+\begin{tikzcd}
+    T^* X_s \ar[d] & \ar[l,"\varpi_s"] \ar[d,"\rho_s"]
+    X\times_{X_s}T^* X_s\\ 
+    Y_s \ar[d,"y_s"] &\ar[l,"\phi_s"] \ar[d,"\pi_s"] T^* X \\
+    N_{L_s}/L_s &\ar[l,"\chi_s"] \tilde{N}_{L_s}/L_s 
+\end{tikzcd}
+\]
+
+
+The map $y_s$ is given by 
+\[
+y_s(gP_s, x) = [\Ad(g^{-1}) \cdot x]. 
+\]
+
+
+The map $\pi_s$ is given by 
+\[
+\pi_s(gB,x)= [(\barB, \Ad(g^{-1})\cdot  x)] 
+\]
+Let $\barB$ be the image of $B$ in $P_s/U_s$ ($U_s$ is the unipotent radical of $P_s$). 
+
+\[R (\phi_s)_* \Qlbar = y_s^* R(\chi_s)_*\Qlbar=
+y_s^*( {\Qlbar}_{,N_{L_s}} )\oplus {\Qlbar}_{,0}[-2])
+\]
+
+It is known that the $s$-action on 
+${\Qlbar}_{,N_{L_s}}$ is $1$ and  on 
+${\Qlbar}_{,0}$ by $-1$. 
+Here ${\Qlbar}_{,0}$ is the $s$-vertical part. 
+
+Take a nilpotent element $x\in N_\fgg$. 
+The springer fibers of $x$ is denoted by $X_x$ and 
+$(Y_s)_x$. 
+\[
+\begin{split}
+H^i(X_x,\Qlbar)  &= H^i((Y_s)_x, R (\phi_s)_* \Qlbar )\\
+&= H^i((Y_s)_x, y_s^* R(\chi_s)_*\Qlbar)\\
+&= H^i((Y_s)_x,
+y_s^*( {\Qlbar}_{,N_{L_s}}) \oplus {\Qlbar}_{,0}[-2]))\\
+& = H^i((Y_s)_x,
+ {\Qlbar}_{,Y_{s}} \oplus {\Qlbar}_{,T^*X_s}[-2])\\
+& = H^i((Y_s)_x,
+ {\Qlbar}_{,(Y_{s})_x} \oplus {\Qlbar}_{,T^*X_s\cap (Y_s)_x}[-2])\\
+& = H^i((Y_s)_x,
+ {\Qlbar}_{,(Y_{s})_x})  \oplus H^i((Y_s)_x,{\Qlbar}_{,T^*X_s\cap (Y_s)_x}[-2])\\
+\end{split}
+\]
+
+Let 
+\[
+V_{s,x} := \bigcup C = \rho_s(X\times_{X_s} T^* X_s) \cap (X_x)
+\]
+where $C$ runs over all $s$-vertical components in $X_x$. 
+
+Considering the top cohomology. We have a natural map  
+\[
+\bfvv:
+H^{top}(X_x, \Qlbar) \rightarrow 
+ H^{top}((Y_s)_x,
+ {\Qlbar}_{,T^*X_s\cap (Y_s)_x}[-2]) 
+ = H^{top}(V_{s,x},\Qlbar)
+ %= \HBM_{top}( T^*X_s\cap (Y_s)_x)
+\]
+given by restriction to the $s$-vertical components, and $s$ acts by $(-1)$ on the right hand side. 
+
+We identify $s$-vertical space with the $-1$-eigen space of $s$ in $H^{top}(X_x,\Qlbar)$. 
+
+{\bf For our situation, the proof should work similarly. }
+
+
+%$y^*_s ({\Qlbar}_{,0})$ 
+
+
+% \def\tfgg{\tilde{\fgg}}
+% In general, there is a 
+% $W$-cover $\tfgg^{rs}\xrightarrow{f} \fgg^{rs}$. 
+{\bf $s$-horizontal case}
+Let \[
+H_{s,x} = 
+\bigcup C \subset X_x
+\]
+be the union of all $s$-horizontal components of $C$.  
+
+There is a section
+
+Similarly, 
+we have the restriction map to $s$-horizontal part
+\[
+H^{top}(V_{s,x}, \Qlbar)\xrightarrow{}
+H^{top}(X_x, \Qlbar) \xrightarrow{\bfhh} 
+ H^{top}(H_{s,x},
+ \Qlbar)
+\]
+Now we compute the $s$-action on the $s$-horizontal case. 
+
+\begin{lemma}
+For each $C\in H^{top}((Y_s)_x, $
+\[
+\ \ \ 
+\]
+\end{lemma}
+
+\section{This section contains things not used now}
+\subsection{The main theorem}
+\def\Groth{\mathrm{Groth}}
+\def\Groth{\mathrm{Groth}}
+\def\SS{\mathrm{SS}}
+Consider the map 
+\[
+% \cM  = D_{\barB_1,B_2}(\VV) \xrightarrow{} 
+ \Groth(D_{\barB_1,B_2}(\VV) ) \xrightarrow{\ \ SS\ \ }  H^{BM}_{top}(\wt\cN_{\VV}).
+\]
+
+The left-hand side has Weyl algebra action by degeneration of finite Hecke algebra action convolution (finite Hecke algebra acts on Grothendieck group of mixed sheaf).  
+
+The right-hand side has Weyl group action by Kazhdan-Lusztig's topological approach of Springer theory.  
+
+\begin{thm}
+   The map $\SS$ is Weyl group equivariant. 
+\end{thm}
+Idea: check for each simple reflection. Compatible with $\cH_2$ is clear, then change the model to see it is compatible with $\cH_1$-action. Need to prove the Frouier transform is compatible with taking $\CC$. 
+
+\begin{thm}
+   The $\theta$ correspondence gives a finite Hecke algebra action on mixed sheaf. The actions are compatible with  $\Groth(D_{\barB_1,B_2}(\cN_\bL) ) $
+\end{thm}
+
+
+\subsubsection{Weyl group action}
+Recall $\Pi'\colon \tilde{\bV} \rightarrow \bV$ and $\Pi \colon \tNV \rightarrow \NV$. 
+
+The cartian diagrm in (1.2) and (1.3) says 
+\[
+\Pi'_{*}\Qlbar=\mu^{*}(\pi'_{1*}\Qlbar\bt\pi'_{2*}\Qlbar), \quad \Pi_{*}\Qlbar=\mu^{*}_{\cN}(\pi_{1*}\Qlbar\bt\pi_{2*}\Qlbar)
+\]
+
+We have 
+\[
+W_1\times W_2  \rightarrow \End(\Pi'_! \Qlbar)  \rightarrow \End(\Pi_i \Qlbar).
+\]
+
+In springer's springer correspondence (given by the W action on the Fourier transform of the Gorthendieck sheaf), 
+\[
+\text{regular nilpotent } \rightarrow \text{trivial repn}
+\]
+
+In Luszitg's springer correspondence, (given by the W action on the restriction of the Gorthendieck sheaf), 
+\[
+\text{regular nilpotent } \rightarrow \text{sign repn}
+\]
+
+
+
+\printbibliography
+
+\end{document}

@@ -1,0 +1,1255 @@
+%\def\showtrivial{}
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=2.5cm]{geometry}
+%\usepackage[margin=2.5cm,marginpar=2cm]{geometry}
+%\usepackage{varioref}
+\usepackage{mathtools}
+\usepackage{graphicx}
+%\usepackage{showkeys}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+%\usepackage{cleveref}
+
+% Showkey work with cleveref:
+%\usepackage{Xy-pic}
+%\usepackage{xymatrix}
+
+%% Prevent overflow of line
+\setlength\emergencystretch{\hsize}
+
+%\usepackage{verbatim}
+%\usepackage{enumerate}
+\usepackage{multirow}
+\usepackage[normalem]{ulem}
+
+%\newcommand\hmmax{0}
+
+%\usepackage[abbrev]{amsrefs}
+%\usepackage{amsrefs}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{braket}
+%\usepackage[pointedenum]{paralist}
+%\usepackage{paralist}
+\usepackage{enumitem}
+\usepackage[all,cmtip]{xy}
+\usepackage{rotating}
+
+\usepackage[dvipdfx,cmyk,table]{xcolor}
+%\usepackage{mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usetikzlibrary{matrix,arrows,decorations.pathreplacing,decorations.pathmorphing,cd,calc}
+\usepackage{comment}
+
+\usepackage{accents}
+
+%% FONTS
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathrsfs}
+% \usepackage{mathbbol}
+
+% \DeclareSymbolFontAlphabet{\amsmathbb}{AMSb}%
+\usepackage{bbm}
+
+%% STIX Font seems not work with arxiv
+%\usepackage{stix}
+
+%\usepackage[abbrev]{amsrefs}
+
+\usepackage{biblatex}
+\addbibresource{Thetacell.bib}
+
+
+
+\definecolor{refkey}{gray}{.3}
+\definecolor{labelkey}{gray}{.3}
+
+
+
+
+% \def\cone{\ding{172}}/Users/lokehungyean/Desktop/Google Chrome.app
+% \def\ctwo{\ding{173}}
+% \def\cthree{\ding{174}}
+% \def\cfour{\ding{175}}
+% \def\cfive{\ding{176}}
+
+\def\mand{\quad \text{and}\quad}
+
+
+\newcommand{\rk}{\mathrm{rk}}
+\newcommand{\cqq}{\mathscr{D}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\rSp}{\mathrm{Sp}}
+\newcommand{\rO}{\mathrm{O}}
+\newcommand{\rsym}{\mathrm{sym}}
+\newcommand{\rskew}{\mathrm{skew}}
+\newcommand{\fraksp}{\mathfrak{sp}}
+\newcommand{\frakso}{\mathfrak{so}}
+\newcommand{\frakm}{\mathfrak{m}}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\rhopst}{\rho'^*}
+\newcommand{\Rad}{\mathrm{Rad}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\Hol}{\mathrm{Hol}}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\AV}{\mathrm{AV}}
+\newcommand{\VC}{\mathrm{V}_\bC}
+\newcommand{\bfv}{\mathbf{v}}
+\newcommand{\depth}{\mathrm{depth}}
+\newcommand{\wtH}{\widetilde{H}}
+\newcommand{\wtM}{\widetilde{M}}
+\newcommand{\wtMone}{{\widetilde{M}^{(1,1)}}}
+\newcommand{\nullpp}{N(\fpp'^*)}
+\newcommand{\nullp}{N(\fpp^*)}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\GGP}{\mathrm{GGP}}
+
+
+
+\def\bfone{\mathbf{1}}
+\def\bbone{\mathbbm{1}}
+\newcommand{\piSigma}{\pi_\Sigma}
+\newcommand{\piSigmap}{\pi'_\Sigma}
+
+
+\newcommand{\sfVprime}{\mathsf{V}^\prime}
+\newcommand{\sfVdprime}{\mathsf{V}^{\prime \prime}}
+\newcommand{\gminusone}{\mathfrak{g}_{-\frac{1}{m}}}
+
+\newcommand{\eva}{\mathrm{eva}}
+
+% \newcommand\iso{\xrightarrow{
+%    \,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+\def\Ueven{{U_{\rm{even}}}}
+\def\Uodd{{U_{\rm{odd}}}}
+\def\ttau{\tilde{\tau}}
+\def\Wcp{W}
+\def\Kur{{K^{\mathrm{u}}}}
+
+
+\providecommand{\bcN}{{\overline{\cN}}}
+\providecommand{\bcO}{{\overline{\cO}}}
+
+\def\olC{\overline{C}}
+\def\olcCp{\overline{\cC'}}
+
+\def\Mpii{M'^{(1,1)}}
+\def\Mptz{M'^{(2,0)}}
+\def\Mpzt{M'^{(0,2)}}
+\def\mpii{\fmm'^{(1,1)}}
+\def\mptz{\fmm'^{(2,0)}}
+\def\mpzt{\fmm'^{(0,2)}}
+\def\bcOp{\overline{\cO'}}
+\newcommand{\lb}{\left(} \newcommand{\rb}{\right)}
+
+\def\frakN{\mathfrak{N}}
+\def\topform{\mbox{$\bigwedge^{\! \mathrm{top} \, }$}}
+
+\def\barxi{{\overline{\xi}}}
+\def\Stab{{\rm Stab}}
+\def\ad{{\rm ad}}
+\def\id{{\rm id}}
+\def\idCx{\id_{\bC^\times}}
+\def\tv{\bfone}
+\def\sgn{{\rm sgn}}
+\def\gcd{{\rm gcd}}
+
+\def\psiS{\psi^S}
+
+\makeatletter
+\def\inn#1#2{\left\langle 
+\def\ta{#1}\def\tb{#2}
+\ifx\ta\@empty{\;} \else {\ta}\fi ,
+\ifx\tb\@empty{\;} \else {\tb}\fi
+\right\rangle} 
+\makeatother
+
+% \makeatletter
+% \def\binn#1#2{\left\lAngle 
+%       \def\ta{#1}\def\tb{#2}
+%       \ifx\ta\@empty{\;} \else {\ta}\fi ,
+%       \ifx\tb\@empty{\;} \else {\tb}\fi
+%       \right\rAngle} 
+% \makeatother
+
+\makeatletter
+\def\binn#1#2{\overline{\inn{#1}{#2}}} 
+\makeatother
+
+
+\def\si#1{{}^i \! #1} 
+\def\sj#1{{}^j \! #1}
+
+\def\innuga#1#2{\inn{#1}{#2}_{V_\Gamma}}
+\def\innw#1#2{\inn{#1}{#2}_{W}}
+\def\innv#1#2{\inn{#1}{#2}_{V}}
+\def\innvl#1#2{\inn{#1}{#2}_{V_l}}
+\def\innvz#1#2{\inn{#1}{#2}_{V_0}}
+\def\innvp#1#2{\inn{#1}{#2}_{V'}}
+\def\innvpl#1#2{\inn{#1}{#2}_{V'_{l'}}}
+\def\innGa#1#2{\inn{#1}{#2}_{\Gamma}}
+\def\innGap#1#2{\inn{#1}{#2}_{-\Gamma'}}
+\def\binnGa#1#2{\binn{#1}{#2}_{\Gamma}}
+\def\binnGap#1#2{\binn{#1}{#2}_{-\Gamma'}}
+
+% choose one of then 
+\def\simrightarrow{\iso}
+\def\surj{\xrightarrow{\hspace*{1.5em}}\!\!\!\!\!\to}
+%\def\simrightarrow{\xrightarrow{\sim}}
+
+\newcommand\iso{\xrightarrow{
+\,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+\newcommand\riso{\xleftarrow{
+\,\smash{\raisebox{-0.65ex}{\ensuremath{\scriptstyle\sim}}}\,}}
+
+
+
+
+
+\def\abs#1{\left|{#1}\right|}
+\def\norm#1{{\left\|{#1}\right\|}}
+\def\Sp{{\rm Sp}}
+\def\Rep{{\rm Rep}}
+\def\rSp{{\rm Sp}}
+\def\SL{{\rm SL}}
+\def\O{{\rm O}}
+\def\rmT{{\rm T}}
+\def\rmS{{\rm S}}
+\def\rmSK{{\rm S}_K}
+\def\SO{{\rm SO}}
+\def\det{{\rm det}}
+
+\def\NV{{\cN_{\bV}}}
+\def\tNV{{\widetilde{\cN}_{\bV}}}
+
+%% Define symboles 
+\usepackage{xparse}
+\def\usecsname#1{\csname #1\endcsname}
+\def\useLetter#1{#1}
+\def\usedbletter#1{#1#1}
+
+% \def\useCSf#1{\csname f#1\endcsname}
+
+\ExplSyntaxOn 
+
+\def\mydefbar#1#2#3{\expandafter\def\csname bar#3{#1}\endcsname{\bar{#2{#1}}}}
+\def\mydefhat#1#2#3{\expandafter\def\csname hat#3{#1}\endcsname{\hat{#2{#1}}}}
+\def\mydefwh#1#2#3{\expandafter\def\csname wh#3{#1}\endcsname{\widehat{#2{#1}}}}
+\def\mydeft#1#2#3{\expandafter\def\csname t#3{#1}\endcsname{\tilde{#2{#1}}}}
+\def\mydefu#1#2#3{\expandafter\def\csname u#3{#1}\endcsname{\underline{#2{#1}}}}
+\def\mydefr#1#2#3{\expandafter\def\csname r#3{#1}\endcsname{\mathrm{#2{#1}}}}
+\def\mydefb#1#2#3{\expandafter\def\csname b#3{#1}\endcsname{\mathbb{#2{#1}}}}
+\def\mydefwt#1#2#3{\expandafter\def\csname wt#3{#1}\endcsname{\widetilde{#2{#1}}}}
+\def\mydeff#1#2#3{\expandafter\def\csname f#3{#1}\endcsname{\mathfrak{#2{#1}}}}
+\def\mydefbf#1#2#3{\expandafter\def\csname bf#3{#1}\endcsname{\mathbf{#2{#1}}}}
+\def\mydefc#1#2#3{\expandafter\def\csname c#3{#1}\endcsname{\mathcal{#2{#1}}}}
+\def\mydefsf#1#2#3{\expandafter\def\csname sf#3{#1}\endcsname{\mathsf{#2{#1}}}}
+\def\mydefs#1#2#3{\expandafter\def\csname s#3{#1}\endcsname{\mathscr{#2{#1}}}}
+\def\mydefcks#1#2#3{\expandafter\def\csname cks#3{#1}\endcsname{{\check{
+\csname s#2{#1}\endcsname}}}}
+\def\mydefckc#1#2#3{\expandafter\def\csname ckc#3{#1}\endcsname{{\check{
+\csname c#2{#1}\endcsname}}}}
+\def\mydefck#1#2#3{\expandafter\def\csname ck#3{#1}\endcsname{{\check{#2{#1}}}}}
+
+
+\NewDocumentCommand{\doGreek}{m}
+{
+\clist_map_inline:nn {alpha,beta,gamma,Gamma,delta,Delta,epsilon,varepsilon,zeta,eta,theta,vartheta,Theta,iota,kappa,lambda,Lambda,mu,nu,xi,Xi,pi,Pi,rho,sigma,varsigma,Sigma,tau,upsilon,Upsilon,phi,varphi,Phi,chi,psi,Psi,omega,Omega,tG} {#1{##1}{\usecsname}{\useLetter}} 
+}
+
+\NewDocumentCommand{\doAtZ}{m}
+{
+\clist_map_inline:nn {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {#1{##1}{\useLetter}{\useLetter}} 
+}
+\NewDocumentCommand{\doatz}{m}
+{
+\clist_map_inline:nn {a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z} {#1{##1}{\useLetter}{\usedbletter}} 
+}
+
+\NewDocumentCommand{\doallAtZ}{}
+{
+\clist_map_inline:nn {mydefsf,mydeft,mydefu,mydefwh,mydefhat,mydefr,mydefwt,mydeff,mydefb,mydefbf,mydefc,mydefs,mydefck,mydefcks,mydefckc,mydefbar} {\doAtZ{\csname ##1\endcsname}}
+}
+\NewDocumentCommand{\doallatz}{}
+{
+\clist_map_inline:nn {mydefsf,mydeft,mydefu,mydefwh,mydefhat,mydefr,mydefwt,mydeff,mydefb,mydefbf,mydefc,mydefs,mydefck,mydefbar} {\doatz{\csname ##1\endcsname}}
+}
+
+\NewDocumentCommand{\doallGreek}{}
+{
+\clist_map_inline:nn {mydefck,mydefwt,mydeft,mydefwh,mydefbar,mydefu} {\doGreek{\csname ##1\endcsname}}
+}
+
+\NewDocumentCommand{\doGroups}{m}
+{
+\clist_map_inline:nn {GL,Sp,rO,rU,fgl,fsp,foo,fuu,fkk,fuu,ufkk,uK} {#1{##1}{\usecsname}{\useLetter}} 
+}
+\NewDocumentCommand{\doallGroups}{}
+{
+\clist_map_inline:nn {mydeft,mydefu,mydefwh,mydefhat,mydefwt,mydefck,mydefbar} {\doGroups{\csname ##1\endcsname}}
+}
+
+
+\doallAtZ
+\doallatz
+\doallGreek
+\doallGroups
+\ExplSyntaxOff
+
+
+\def\wtGL{\widetilde{\GL}}
+\def\wtSp{\widetilde{\rSp}}
+\def\tSp{\tilde{\rSp}}
+
+\def\td{{\tilde{d}}}
+
+
+\def\teta{{\widetilde{\eta}}}
+\def\tSigma{{\widetilde{\Sigma}}}
+\def\tSigmap{{\widetilde{\Sigma}'}}
+\def\trho{{\tilde{\rho}}}
+\def\tiota{{\widetilde{\iota}}}
+\def\biota{{\,\bar{\iota}\,}}
+
+
+\def\sfGL{\mathsf{GL}}
+\def\GL{\mathrm{GL}}
+\def\wtSp{\widetilde{\mathrm{Sp}}}
+\def\fsp{{\mathfrak{sp}}}
+\def\fgl{{\mathfrak{gl}}}
+
+\def\Id{\mathrm{Id}}
+\def\Ann{{\mathrm{Ann}\,}}
+\def\Isom{{\rm Isom}}
+\def\Ker{{\rm Ker}\,}
+\def\Lie{{\rm Lie}}
+\def\Im{{\rm Im\,}}
+\def\Mat{{\rm Mat}}
+\def\Ind{{\rm Ind}}
+\def\ind{{\rm ind}}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\triv}{triv}
+\DeclareMathOperator{\IC}{IC}
+\DeclareMathOperator{\Shuff}{Shuff}
+\DeclareMathOperator{\NI}{NI}
+\DeclareMathOperator{\PI}{PI}
+
+\def\Supp{\mathrm{Supp}}
+\def\Sym{\mathrm{Sym}}
+\def\Alt{\mathrm{Alt}}
+\def\Gr{\mathrm{Gr\,}}
+\def\codim{\mathrm{codim}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Norm}{Norm}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\an}{an}
+
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\St}{St}
+
+\def\lD{\cD}
+\def\nD{\mathring{\lD}}
+\def\nrho{\mathring{\rho}}
+\def\nnrho{{\ddot{\rho}}}
+\def\tD{\widetilde{\lD}}
+\def\tnD{\widetilde{\nD}}
+\def\tpiD{\tpi_{\tD}}
+\def\tpiDp{\tpi'_{\tD'}}
+\def\etaSigma{\eta_{\Sigma}}
+\def\tetaSigma{\teta_{\tSigma}}
+\def\etaSigmap{\eta'_{\Sigma'}}
+\def\tetaSigmap{\teta'_{\tSigma'}}
+\def\etaD{\eta_{\lD}}
+\def\tetaD{\teta_{\tD}}
+\def\etanD{\eta_{\nD}}
+\def\etaaanD{\eta_{\aanD}}
+\def\etabbnD{\eta_{\bbnD}}
+\def\tetanD{\teta_{\tnD}}
+
+\def\nosizesub#1#2{{{#1}_{\makebox[0pt][l]{$\scriptstyle {#2}$}}}}
+
+% editing macros. 
+\long\def\okay#1{\ifcsname highlightokay\endcsname 
+{\color{red} #1}
+\else
+{#1}
+\fi
+}
+\long\def\mjj#1{{{\color{purple}MJJ: #1}}}
+\long\def\qcl#1{{{\color{green}QCL: #1}}}
+\long\def\zjl#1{{{\color{blue}ZJL: #1}}}
+
+
+%\long\def\zjl#1{\relax}
+%\long\def\qcl#1{\relax}
+%\long\def\zjl#1{\relax}
+
+\long\def\mjjd#1#2{{\color{purple} #1 \sout{#2}}}
+\long\def\loke#1{{{\color{blue}#1}}}
+\long\def\loked#1#2{{\color{green}#1  \sout{#2}}}
+\long\def\mv#1{{{\color{red} {\bf move to a proper place:} #1}}}
+\long\def\delete#1{}
+
+%\reversemarginpar
+\newcommand{\mjjc}[1]{\marginpar{\color{green}MJJ: \tiny #1 \mbox{--ma}}}
+\newcommand{\zjlc}[1]{\marginpar{\color{purple}ZJL: \tiny #1 \mbox{--zou}}}
+\newcommand{\qclc}[1]{\marginpar{\color{blue}QCL: \tiny #1 \mbox{--qiu}}}
+
+\newcommand{\trivial}[2][]{\if\relax\detokenize{#1}\relax
+{\color{red} \vspace{0em} {[} #2 {]}}
+\else 
+\ifx#1h
+\ifcsname showtrivial\endcsname 
+{\color{orange} \vspace{0em} {[}  #2 {]}}
+\fi
+\else {\red Wrong argument!} \fi
+\fi
+}
+
+\def\floor#1{{\lfloor #1 \rfloor}}
+\def\ceil#1{{\lceil #1 \rceil}}
+\def\foo{{\mathfrak{o}}}
+\def\sV{{\mathscr{V}}}
+\def\tjj{{\tilde{j}}}
+\def\wtA{{\widetilde{A}}}
+\def\iinn#1#2{\ll#1,#2\gg}
+\def\fF{{\mathfrak{F}}}
+\def\fM{{\mathfrak{M}}}
+\def\Hom{{\mathrm{Hom}}}
+
+\def\tww{{\tilde{w}}}
+\def\tgg{{\tilde{g}}}
+\def\hG{{\hat{G}}}
+\def\LG{{{}^LG}}
+\def\LN{{{}^LN}}
+\def\hn{{\hat{n}}}
+\def\hns{{\hat{n}_s}}
+\def\hnt{{\hat{n}_t}}
+
+
+\def\sW{{\mathscr{W}}}
+\def\Stab{{\mathrm{Stab}}}
+\def\Sp{{\mathrm{Sp}}}
+\def\cX{{\mathcal{X}}}
+\def\cW{{\mathcal{W}}}
+\def\rG{{\mathrm{G}}}
+
+\def\tNV{\widetilde{\mathcal{N}}_{\mathbb V}}
+\def\tNM{\widetilde{\Lambda}_{M}}
+\def\Xllp{{{\mathsf{X}}_{\lambda,\lambda'}}}
+\def\Pil{{\pi_{\lambda,\check{\rho}}}}
+\def\Pilp{{\pi'_{\lambda',\rho'}}}
+
+\def\tpiSigma{\tpi_{\tSigma}}
+\def\tpiSigmap{\tpi'_{\tSigma'}}
+\def\tpiSigmapp{\tpi'_{\tSigma''}}
+
+
+\def\wteta{{\widetilde{\eta}}}
+\def\wtdoteta{{\widetilde{\dot{\eta}}}}
+\def\wtpi{{\widetilde{\pi}}}
+\def\tpidotSigma{\tpi_{\dot{\tSigma}}}
+\def\tpiSigmap{{\tpi'_{\tSigma'}}}
+\def\tpiSigmapp{{\tpi'_{\tSigma''}}}
+
+\def\Latto{{\mathrm{Latt^1}}}
+
+
+\def\half{{\frac{1}{2}}}
+\def\quarter{{\frac{1}{4}}}
+\def\third{{\frac{1}{3}}}
+\def\halfm{{\frac{m}{2}}}
+\def\halfmm{{\frac{m-1}{2}}}
+\def\fracmm{{\frac{1}{m}}}
+\def\fracdmm{{\frac{1}{2m}}}
+
+\def\cdt{{c}}
+\def\bPsi{{\overline{\Psi}}}
+\def\bpsi{{\overline{\psi}}}
+
+\def\vG{{\overrightarrow{G}}}
+\def\vrr{{\overrightarrow{r}}}
+\def\vphi{{\overrightarrow{\phi}}}
+
+\def\Cent#1#2{{\mathrm{Z}_{#1}({#2})}}
+\NewDocumentCommand\cent{m o}{ 
+\IfValueTF{#2}{\mathrm{Z}_{#1}({#2})
+}{\mathrm{Z}({#1})}
+}
+\def\omegaGa{\omega_\Gamma}
+
+\def\bomega{{\overline{\omega}}}
+\def\bomegab{\overline{\omega}_{\bfbb}}
+\def\bomegabz{\overline{\omega}_{\bfbbz}}
+\def\bomegaS{{\bomega_S}}
+\def\bomegaww{{\bomega_w}}
+\def\bomegaSK{{\bomega_{\SK}}}
+\def\bomegadgS{{\bomega_{\dgS}}}
+\def\bomegaiiS{{\bomega_{\iiS}}}
+\def\bomegaaaS{{\bomega_{\aaS}}}
+\def\bomegabbS{{\bomega_{\bbS}}}
+\def\bomegadgSK{{\bomega_{\dgSK}}}
+\def\bomegaiiSK{{\bomega_{\iiSK}}}
+\def\bomegaaaSK{{\bomega_{\aaSK}}}
+\def\bomegabbSK{{\bomega_{\bbSK}}}
+
+
+\def\Dmix{D^{\mathrm{mix}}}
+\def\Dtate{D^{\mathrm{Tate}}}
+\def\NL{\cN_{\bL}}
+\def\NLp{\cN_{\bL'}}
+\def\Ql{\overline{\bQ_l}}
+\def\fmix{f^{\mathrm{mix}}}
+\def\fmix{{\bar{f}}}
+\def\fmixq{{\fmix_{\sqrt{q}}}}
+\def\barcH{\bar{\cH}}
+\def\sp{\mathfrak{sp}}
+\def\spq{\sp_{\sqrt{q}}}
+
+%\def\triangle{{\mathrm{\Delta}}}
+
+
+\def\mstar{{\medstar}}
+%\def\dstar{{\medstarofdavid}}
+%\def\nequiv{\not{\equiv}}
+
+
+\def\skewinu{{\mathrm{skew-inu}}}
+\def\btt{{\mathbbm{t}}}
+
+\def\diagJ{{J^\triangle}}
+
+\def\dd{{\mathrm{d}}}
+\def\dalpha{{\dd\alpha}}
+\def\dalphap{{\dalpha^\perp}}
+\def\odalpha{\overline{\dalpha}}
+\def\odalphaprime{\overline{\dalpha'}}
+\def\odalphap{\overline{\dalpha}^\perp}
+
+\def\vol{{\mathrm{vol}}}
+
+\def\Jump{{\mathrm{Jump}}}
+
+
+\def\ckfgg{{\check{\fgg}}}
+\def\ckfgl{{\check{\fgl}}}
+\def\ckGamma{{\check{\Gamma}}}
+\def\ckww{{\check{w}}}
+\def\ckD{{\check{D}}}
+
+\def\sspan{{\mathrm{Span}}}
+
+
+
+\def\dbbfW{{\breve{\bfW}}}
+\def\dbKp{{\dbK_+}}
+\def\dbKzp{{\dbK_{0^+}}}
+\def\dbbomega{{\breve{\bomega}}}
+\def\dbsfGz{{\breve{\sfG}^0}}
+
+\def\mydefdb#1#2#3{\expandafter\def\csname db#3{#1}\endcsname{\breve{#2{#1}}}}
+\doGreek{\mydefdb}
+\doAtZ{\mydefdb}
+\doatz{\mydefdb}
+
+\def\SK{S_K}
+
+
+\def\TTidx#1#2{\,{}^{#1}\hspace{-0.1em}#2} %the hspace need to be adjust later. 
+\def\dg{\boxbackslash}
+
+\def\any{\smblksquare}
+\def\mydefTT#1#2#3{
+\expandafter\def\csname ii#3{#1}\endcsname{\TTidx{i}{#2{#1}}}
+\expandafter\def\csname jj#3{#1}\endcsname{\TTidx{j}{#2{#1}}}
+\expandafter\def\csname zz#3{#1}\endcsname{\TTidx{0}{#2{#1}}}
+\expandafter\def\csname ll#3{#1}\endcsname{\TTidx{l}{#2{#1}}}
+\expandafter\def\csname aa#3{#1}\endcsname{\TTidx{a}{#2{#1}}}
+\expandafter\def\csname bb#3{#1}\endcsname{\TTidx{b}{#2{#1}}}
+\expandafter\def\csname oo#3{#1}\endcsname{\TTidx{1}{#2{#1}}}
+\expandafter\def\csname ss#3{#1}\endcsname{\TTidx{\boxslash}{#2{#1}}}
+\expandafter\def\csname dg#3{#1}\endcsname{\TTidx{\boxbackslash}{#2{#1}}}
+\expandafter\def\csname any#3{#1}\endcsname{\TTidx{\any}{#2{#1}}}
+}
+\def\usecsname#1{\csname #1\endcsname}
+\def\useLetter#1{#1}
+\def\usedbletter#1{#1#1}
+
+\def\cTp{\cT'}
+\def\VGa{V_\Gamma}
+\def\Vp{V'}
+\def\sLp{\sL'}
+\def\Sigmap{\Sigma'}
+\def\Gammap{\Gamma'}
+\def\fggp{\fgg'}
+\def\OmegaK{\Omega_K}
+
+
+\doGreek{\mydefTT}
+\doAtZ{\mydefTT}
+\doatz{\mydefTT}
+
+\mydefTT{cTp}{\usecsname}{\useLetter}
+\mydefTT{sB}{\usecsname}{\useLetter}
+\mydefTT{sL}{\usecsname}{\useLetter}
+\mydefTT{tD}{\usecsname}{\useLetter}
+\mydefTT{tSigma}{\usecsname}{\useLetter}
+\mydefTT{Sigmap}{\usecsname}{\useLetter}
+\mydefTT{ckGamma}{\usecsname}{\useLetter}
+\mydefTT{Gammap}{\usecsname}{\useLetter}
+\mydefTT{OmegaK}{\usecsname}{\useLetter}
+\mydefTT{etanD}{\usecsname}{\useLetter}
+\mydefTT{teta}{\usecsname}{\useLetter}
+\mydefTT{dbkappa}{\usecsname}{\useLetter}
+\mydefTT{bomega}{\usecsname}{\useLetter}
+\mydefTT{biota}{\usecsname}{\useLetter}
+\mydefTT{nrho}{\usecsname}{\useLetter}
+\mydefTT{nnrho}{\usecsname}{\useLetter}
+\mydefTT{dbrho}{\usecsname}{\useLetter}
+\mydefTT{bfbb}{\usecsname}{\useLetter}
+\mydefTT{sL}{\usecsname}{\useLetter}
+\mydefTT{sLp}{\usecsname}{\useLetter}
+\mydefTT{lD}{\usecsname}{\useLetter}
+\mydefTT{nD}{\usecsname}{\useLetter}
+\mydefTT{tnD}{\usecsname}{\useLetter}
+\mydefTT{Vp}{\usecsname}{\useLetter}
+\mydefTT{bfW}{\usecsname}{\useLetter}
+\mydefTT{dbK}{\usecsname}{\useLetter}
+\mydefTT{dbeta}{\usecsname}{\useLetter}
+\mydefTT{dbG}{\usecsname}{\useLetter}
+\mydefTT{dbJ}{\usecsname}{\useLetter}
+\mydefTT{SK}{\usecsname}{\useLetter}
+\mydefTT{ckG}{\usecsname}{\useLetter}
+\mydefTT{End}{\usecsname}{\useLetter}
+\mydefTT{fgg}{\usecsname}{\useLetter}
+\mydefTT{fggp}{\usecsname}{\useLetter}
+\mydefTT{sH}{\usecsname}{\useLetter}
+
+\def\zzll{\ell}
+
+\def\dgsSB{\sS(\dgsB_0)}
+\def\bbsSB{\sS(\bbsB_0)}
+\def\aasSB{\sS(\aasB_0)}
+\def\iisSB{\sS(\iisB_0)}
+\def\ssdbkappa{\TTidx{\boxslash}{\dbkappa}}
+
+\def\basB{{}^{ba}\sB}
+\def\absB{{}^{ab}\sB}
+\def\ssiota{\TTidx{\boxslash}{\iota}}
+
+\def\babfbb{\bfbb^{ba}}
+\def\abbfbb{\bfbb^{ab}}
+
+
+\def\baW{{}^{ba}W}
+\def\abW{{}^{ab}W}
+
+\def\ggs{\fgg_{x,s}}
+\def\ggsp{\fgg'_{x',s}}
+\def\ggss{\fgg_{x,s:s^+}}
+\def\ggssp{\fgg'_{x',s:s^+}}
+
+
+\def\nuD{{\nu_D}}
+\def\nuE{{\nu_E}}
+\def\nuF{{\nu_F}}
+\def\fooD{{\foo_D}}
+\def\fppD{{\fpp_D}}
+\def\fffD{{\fff_D}}
+
+\def\tkappa{{\widetilde{\kappa}}}
+\def\tpsi{{\widetilde{\psi}}}
+
+\def\sfGz{\sfG^0_x}
+\def\sfGzp{\sfG'^0_{x'}}
+
+\def\II{\mathcal{I}}
+
+\def\TT{\mathfrak{T}}
+
+\def\fglDV{{\fgl(V)}}
+\def\fglDVp{{\fgl(V')}}
+
+\def\EndDV{{\End_D(V)}}
+\def\EndDVp{{\End_D(V')}}
+
+
+\def\ufN{\underline{\fN}}
+
+\def\Sec#1{\S~#1}
+
+\def\sfSp{\mathsf{Sp}}
+\def\dotsfV{\dot{\sfV}}
+\def\momega{{\bomega^\flat\!}}
+\def\bsfP{\overline{\sfP}}
+\def\bcCp{\overline{\cC'}}
+\def\bcC{\overline{\cC}}
+\def\mM{{\rM^\flat\!}}
+\def\mTheta{{\sfTheta^\flat\!}}
+\def\srank{\text{rk}}
+\def\bigboxtimes{{\scalebox{2}{$\boxtimes$}}}
+
+\def\cf{{\it cf.\ }}
+\def\mand{\quad \text{and} \quad}
+
+% Bruhat-Tits Building 
+\newcommand{\BTB}[2][]{\if\relax\detokenize{#1}\relax
+\cB(#2)
+\else 
+\cB(#2,#1)
+\fi
+}
+\newcommand{\rBTB}[2][]{\if\relax\detokenize{#1}\relax
+\cB_{\rm red}(#2)
+\else 
+\cB_{\rm red}(#2,#1)
+\fi
+}
+%\def\BTB#1{\cB(#1,F)}
+
+
+
+\newcommand{\remove}[1]{\relax}
+
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\red}{\color{red}}
+\newcommand{\blue}{\color{blue}}
+\newcommand{\green}{\color{green}}
+
+
+\newcommand{\Gtheta}{{{\mathsf{H}}^\theta}}
+\newcommand{\Gprimetheta}{{{\mathsf{H}}^{\prime \theta'}}}
+%\newcommand{\sfGL}{{{\mathsf{G}}_L}}
+\newcommand{\sfGprimeL}{{{\mathsf{G}}_{L'}'}}
+
+%\newtheorem{thmA}{Theorem}
+
+\crefformat{equation}{(#2#1#3)}
+
+\crefformat{enumi}{(#2#1#3)}
+\crefformat{enumi}{(#2#1#3)}
+\Crefformat{enumi}{part (#2#1#3)}
+\crefmultiformat{enumi}{(#2#1#3)}{ and~(#2#1#3)}{, (#2#1#3)}{ and~(#2#1#3)}
+\Crefmultiformat{enumi}{part~(#2#1#3)}{ and~(#2#1#3)}{, (#2#1#3)}{ and~(#2#1#3)}
+\crefrangeformat{enumi}{(#3#1#4) to~(#5#2#6)}
+\Crefrangeformat{enumi}{part~(#3#1#4) to~(#5#2#6)}
+\crefformat{rmk}{remark~#2#1#3}
+
+%\renewcommand*{\thethmA}{\Alph{thmA}}
+%\newtheorem{lemA}[thmA]{Lemma}
+%\newtheorem{propA}[thmA]{Proposition}
+%\newtheorem{corA}[thmA]{Corollary}
+\newtheorem*{thmM}{Main Theorem}
+\crefformat{thmM}{main theorem}
+\Crefformat{thmM}{Main Theorem}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{example}[thm]{Example}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{lemdef}[thm]{Definition/Lemma}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{fact}[thm]{Fact}
+\newtheorem{conjecture}[thm]{Conjecture}
+%\newtheorem*{prop*}{Proposition}
+\newtheorem{claim}{Claim}
+\newtheorem*{claim*}{Claim}
+\newtheorem*{problema}{Problem A}
+\newtheorem*{problemb}{Problem B}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem*{IndH}{Induction Hypothesis}
+%\theoremstyle{remark}
+%\newtheorem*{remark}{Remark}
+%\newtheorem*{remarks}{Remarks}
+
+
+\crefformat{del}{{\mbox{\red Deleted reference!}}}
+\Crefformat{del}{{\mbox{\red Deleted reference!}}}
+
+\def\utrianglez{\overline{\triangle^0}}
+
+
+
+
+
+\def\pidotSigma{\pi_{\dot{\Sigma}}}
+\def\doteta{\dot{\eta}}
+
+\def\dotGamma{{\dot{\Gamma}}}
+\def\dotxi{{\dot{\xi}}}
+\def\tdotxi{{\tilde{\dotxi}}}
+\def\dotphi{{\dot{\phi}}}
+\def\dotrho{{\dot{\rho}}}
+\def\dotSigma{{\dot{\Sigma}}}
+\def\dottSigma{{\dot{\tSigma}}}
+
+\def\varpiD{\varpi_{D}}
+\def\varpiFp{\varpi_{F'}}
+\def\varpiF{\varpi_{F}}
+
+\def\SH{\zeta}
+
+%\def\remark{\noindent {\bf Remark. }}
+%\def\remark{\subsection*{Remark}}
+
+
+
+%% Enumitem 
+\newlist{enumR}{enumerate}{1} % Remarks
+\setlist[enumR]{wide,label=\arabic*.}
+
+\newlist{enumC}{enumerate}{3} % Conditions in Lemma/Theorem/Prop
+\setlist[enumC]{label=(\alph*)}
+\newlist{enumP}{enumerate}{3} % "Proposition"=conclusions in Lemma/Theorem/Prop
+\setlist[enumP]{label=(\roman*)}
+\setlist[enumP,1]{label=(\roman*)}
+\setlist[enumP,2]{label=(\alph*)}
+\setlist[enumP,3]{label=(\arabic*)}
+\newlist{enumPF}{enumerate}{3}
+\setlist[enumPF]{label=(\roman*),wide}
+\setlist[enumPF,1]{label=(\roman*),wide}
+\setlist[enumPF,2]{label=(\alph*)}
+\setlist[enumPF,3]{label=\arabic*).}
+\newlist{enumS}{enumerate}{3} % Statement outside Lemma/Theorem/Prop
+\setlist[enumS]{label=\roman*)}
+\setlist[enumS,1]{label=\roman*)}
+\setlist[enumS,2]{label=\alph*)}
+\setlist[enumS,3]{label=\arabic*.}
+\newlist{enumIL}{enumerate*}{1} % inline enum
+\setlist*[enumIL]{label=\roman*)}
+\newlist{enumI}{itemize}{1} % item enum
+\setlist*[enumI]{label=\textbullet}
+
+\newlist{enumST}{enumerate}{2} % item enum
+\setlist*[enumST,1]{wide,font=\bfseries,label=Step~\arabic*,leftmargin=2em}
+\setlist*[enumST,2]{wide,font=\bfseries, label*=.\arabic*,leftmargin=2em}
+
+
+
+\def\IGamma{{\fI_\Gamma}}
+\def\CC{\sfC}
+\def\AA{\sfA}
+
+
+% Zhiwei's addition
+
+
+
+\newcommand{\VV}{\mathbb{V}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\frb}{\mathfrak{b}}
+\newcommand{\frg}{\mathfrak{g}}
+\newcommand{\frh}{\mathfrak{h}}
+\newcommand{\frn}{\mathfrak{n}}
+\newcommand{\fru}{\mathfrak{u}}
+\newcommand{\frp}{\mathfrak{p}}
+\newcommand{\frM}{\mathfrak{M}}
+
+
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\ov}{\overline}
+\newcommand{\ot}{\otimes}
+\newcommand{\wt}{\widetilde}
+\newcommand{\bt}{\boxtimes}
+\newcommand{\Qlbar}{\overline{\mathbb{Q}}_{\ell}}
+\newcommand{\bij}{\longleftrightarrow}
+\newcommand{\Gm}{\mathbb{G}_{m}}
+\newcommand{\reg}{\textup{reg}}
+
+
+
+\newtheorem{ques}[thm]{Question}
+\newtheorem{exam}[thm]{Example}
+\newtheorem{cons}[thm]{Construction}
+
+
+%%%%% Greek %%%%%
+
+\renewcommand\a\alpha
+\renewcommand\b\beta
+\newcommand\G\Gamma
+\newcommand\g\gamma
+\renewcommand\d\delta
+\newcommand\D{\Delta}
+\newcommand{\e}{\epsilon}
+\newcommand{\io}{\iota}
+\renewcommand{\k}{\kappa}
+\renewcommand{\th}{\theta}
+\newcommand{\Th}{\Theta}
+\newcommand{\ph}{\varphi}
+\renewcommand{\r}{\rho}
+\newcommand{\s}{\sigma}
+\renewcommand{\t}{\tau}
+\newcommand{\x}{\chi}
+\newcommand{\y}{\eta}
+\newcommand{\z}{\zeta}
+\newcommand{\ep}{\epsilon}
+\newcommand{\vp}{\varpi}
+\renewcommand{\l}{\lambda}
+\renewcommand{\L}{\Lambda}
+\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sig}{\Sigma}
+
+
+\def\NLC{\cN_{\bL}^{\bC}}
+\def\PM{{\mathrm{PM}}}
+\def\SPM{{\mathrm{SPM}}}
+
+%\author{Jia-jun Ma}
+%%\address{
+%School of Mathematical Sciences, Xiamen University,
+%Xiamen China
+%}
+
+%\email{hoxide@xmu.edu.cn}
+
+%\author{Congling Qiu}
+%\address{
+%Department of Mathematics, Yale University, New Haven, USA 
+%}
+%\email{congling.qiu@yale.com}
+
+%\author{Jia-liang Zou}
+%\address{
+%Department of Mathematical Sciences, National University of Singapore, Singapore 
+%}
+%\email{zoujialiang@u.nus.edu}
+
+\def\CC{\mathrm{CC}}
+
+
+\subjclass{22E46, 22E47}
+
+
+\numberwithin{equation}{section}
+
+%\keywords{Generic Hecke algebra, Hecke module, Tits's deformation, Theta correspondence, Finite fields, }
+
+
+\title[]{Notes on Hecke action on spherical variety finite field}
+
+
+% Begin Release mode 
+\def\highlightokay{} 
+% \long\def\editc#1{}
+% \long\def\mjj#1{#1}
+% \long\def\loke#1{#1}
+% \long\def\mv#1{}
+% \long\def\delete#1{}
+% \long\def\mjjd#1#2{#1}
+% End Release mode
+
+\def\HW{\rH(W)}
+
+\def\sSB{{\sS(\sB_0)}}
+\def\Sww{{S_{w}}}
+\def\bSb{{\bS(\bfbb)}}
+\def\bSbz{{\bS(\bfbbz)}}
+\def\dgbSb{{\bS(\dgbfbb)}}
+\def\ssbSb{{\bS(\ssbfbb)}}
+
+\def\bfSp{\mathbf{Sp}}
+\def\bfSH{\mathbf{SH}}
+
+
+\def\KSp{{\Sp_{\sB}}}
+\def\KSpp{{\Sp_{\sB,0^+}}}
+\def\wtKSp{{\wtSp_{\sB}}}
+\def\wtKSpp{{\wtSp_{\sB,0^+}}}
+\def\CSPT{\Xi}
+
+\def\wteep{\widetilde{e'}}
+\def\op{{\mathrm{op}}}
+\def\sfTheta{\mathsf{\Theta}}
+\def\sftheta{\mathsf{\theta}}
+\def\dbsfN{\breve{\sfN}}
+\def\dotcF{\dot{\cF}}
+\def\dotxx{\dot{x}}
+\def\Cusp#1{\mathrm{Cusp}({#1})}
+
+\def\No{N_1}
+
+\def\IInd#1#2{I_{#1,#2}}
+
+\def\AND{\quad\text{and}\quad}
+\providecommand{\Span}{\mathrm{Span}}
+\providecommand{\qtoone}{\xrightarrow{\ \ q\to 1\ \ }}
+
+\def\barcA{\overline{\cA}}
+\def\barcAkk{\overline{\cA}_{k}}
+\def\dcA{{\partial\cA}}
+\def\hatcA{\widehat{\cA}}
+
+\def\daa{\dot{a}}
+\def\dww{\dot{w}}
+
+\def\BWp{B_{W^+}}
+\def\BVp{B_{V^+}}
+\def\SSS{\subsection{}}
+
+\def\tcV{\widetilde{\cV}}
+
+%\def\sfss{s}
+%\def\sftt{t}
+
+
+\def\tcN{\widetilde{\cN}}
+\def\Akk{A_{k}}
+\def\cAkk{\cA_{k}}
+\def\Ak'{A'_{k-1}}
+\def\cAk'{\cA'_{k-1}}
+\def\tcB{{\widetilde{\cB}}}
+\def\tcO{{\widetilde{\cO}}}
+
+\def\PGL{{\mathrm{PGL}}}
+
+\def\RS{\mathrm{RS}}
+
+\begin{document}
+
+\def\sfPp{\sfP_{V'^+}}
+\def\xiVpp{\xi_{V'^+}}
+\def\sfbb{\bW}
+\def\disc{\mathrm{disc}}
+
+\def\lVp{l'}
+\def\lWp{l}
+\def\ZV{Z'}
+\def\ZW{Z}
+\def\PV{P'}
+\def\PW{P}
+\def\LV{L'}
+\def\LW{L}
+\def\UV{U'}
+\def\UW{U}
+%\def\lVp{l_{V^+}}
+%\def\lWp{l_{W^+}}
+%
+%\def\ZV{Z_{V^+}}
+%\def\ZW{Z_{W^+}}
+%\def\PV{P_{V^+}}
+%\def\PW{P_{W^+}}
+%\def\LV{L_{V^+}}
+%\def\LW{L_{W^+}}
+%\def\UV{U_{V^+}}
+%\def\UW{U_{W^+}}
+
+\def\cksigmaP{\cksigma_{P}}
+\def\cksigmaPp{\cksigma'_{P'}}
+\def\sigmaP{\sigma_{l}}
+\def\sigmaL{\sigma_{L}}
+\def\tsigmaL{\widetilde{\sigma}_{L}}
+\def\sigmaPp{\sigma'_{l'}}
+
+\def\tsgn{\widetilde{\sgn}}
+\def\sigmaPW{\sigma_{\PW}}
+\def\sigmaPV{\sigma'_{\PV}}
+\def\eV{\varepsilon_V}
+
+\def\Mp{\mathrm{Mp}}
+
+\def\SPM{\mathrm{SPM}}
+
+\def\Iso{\mathrm{Iso}}
+
+%\def\deltaan{\delta_{\rm an}}
+\def\deltaan{\delta}
+
+\def\Weil#1{{{\omega}_{\ensuremath{#1}}}}
+
+\def\tNV{\widetilde{\mathcal{N}}_{\mathbb V}}
+\def\tNVs{\widetilde{\mathcal{N}}_{\mathbb V, s}}
+\def\ttNVs{\accentset{\approx}{\mathcal{N}}_{\mathbb V, s}}
+\def\NV{{\mathcal{N}}_{\mathbb V}}
+
+\maketitle
+\setcounter{tocdepth}{1}
+
+
+\section{A computation of the Hecke module $M\coloneqq S(X)^B$}
+Rank of $B$-orbits: For each $B$-orbit $Y$ of $X$ and $y\in Y$. Let $B_y$ be the stabilizer of $y$ in $B$ and $T_y$ be the image of $B_y$ modulo $U$. We define 
+\begin{equation}\label{Rank B-orbits}
+ \rank(Y)=\rank (T)-\rank (T_y).    
+\end{equation}
+
+Let $\alpha\in \Delta$ be a simple root, we compute the action of $T_{\alpha}$ (unnormalized Hecke operator) on $M\coloneqq S(X)^B$. For a subset $\cS \subset X$, let $I_{\cS}$ be the characteristic function on $\cS$. Let $G_\alpha=B\cup B s_\alpha B$ and $Y$ be a $B$-orbit. We denote by $Y_\alpha= G_\alpha Y$. The support of $T_\alpha\cdot  I_Y$ lies in $Y_\alpha$. Since $X$ is spherical, we know that $Y_\alpha$ also has finite many $B$-orbits, which implies $Y_\alpha$ is a spherical variety for $G_\alpha$. Choose $y\in Y$ and let the stabilize of $y$ in $B$ and $G_\alpha$ be $B_y$ and $G_{\alpha,y}$. Then $Y_\alpha = G_\alpha Y = G_\alpha \cdot y = G_\alpha/G_{\alpha,y}$,  
+\[
+\set{\text{$B$-orbits in $Y_\alpha$}} = \set{\text{$G_{\alpha,y}$-orbits in $\mathbb P^1 = G_\alpha/B$}} = \set{\text{ $G_{\alpha}$ orbits in $Y_\alpha\times \mathbb P^1$}}.
+\]
+ The action of $G_\alpha$ on $\mathbb P^1$ will fact through the quotient 
+$$
+G_\alpha \rightarrow \PGL_2 =\Aut(\mathbb P^1)
+$$
+Let $\overline{G}_{\alpha,y}$ be the image of $G_{\alpha, y}$ under that map, then $\overline{G}_{\alpha,y}$ is a spherical subgroup of $\PGL_2$. 
+\begin{lemma}\label{Spherical PGL2}
+    The spherical subgroup of $\PGL_2$ is classified as follows:
+	\begin{enumerate}
+		\item Type $G$: $H=G$, one single $B$-orbits 
+		\item Type $T$: $H=T$ maximal torus; three $B$-orbits 
+		\item Type $N$: $H=N=N_{G}(T)$; two $B$-orbits 
+		\item Type $H=S\cdot U$: $U$ unipotent and $S\subset T$; two $B$-orbits.
+	\end{enumerate}
+\end{lemma}
+\zjl{
+	We give also an explicit model for these $G/H$ and caculated the stabilizer in $B$ and the rank for each orbit, i.e. we will embed these to some affine or projective space. 
+	\begin{enumerate}
+		\item Type $G$: $G/G$ is a point. 
+		\item Type T: $G/T\cong (\mathbb P^1\times \mathbb P^1)\setminus \diag (\mathbb P^1)$, choose $(\infty,0)\in \mathbb P^1\times \mathbb P^1$, then the stabilizer is $B\cap \bar B=T$.  The three $B$-orbits is represented by $(\infty, 0), (0,\infty)$ and $(0,1)$, the first two orbits are closed and the third is open, the stabilizer in $B$ is $T, T$ and $1$. The rank for these 3 orbits is $0,0,1$. 
+		\item Type N: $G/N\cong \left( (\mathbb P^1\times \mathbb P^1)\setminus \diag (\mathbb P^1)\right)/ \mu_2$ where the action of $\mu_2$ sends $(x,y)\in \mathbb P^1\times \mathbb P^1$ to $(y,x)$. The orbits  $(\infty, 0), (0,\infty)$ in 2 becomes one orbit here, so there are two $B$-orbits $\overline{(\infty, 0)}$ and $\overline{(0,1)}$ with stabilizer $T$ and $1$. The rank for these 2 orbits is $0,1$. 
+		
+		\item Type $U$: we give the example for $S=1$ and $S=T$. To avoid the $\mu_2$ action, we replace $\PGL_2$ by $\SL_2$ here. 
+		\begin{enumerate}
+			\item $G/U\cong A^2\setminus(0,0) $. The two orbits are represented by $(1,0)$ and $(0,1)$(open), and the stabilizer is $U$ and $1$.  The rank for these two orbits is $1,1$.
+			\item $G/TN\cong P^1$. The two orbits are represented by $\infty$ and $0$(open) with the stabilizer $B$ and $T$.  The rank for these two orbits is $0,0$
+		\end{enumerate}
+	\end{enumerate}
+}
+We compute the Hecke algebra action on the above rank 1 case. 
+\begin{lemma}\label{Hecke PGL2}
+    \begin{enumerate}
+        \item Case $G$: 
+        \[
+        T_\alpha\cdot  I_{\cO}= q I_{\cO}
+        \]
+        \item Case $T$: Let $\cO_1,\cO_2$ be the two rank $0$-orbit and $\cO$ be the rank $1$-orbit. 
+        \[
+       \begin{split}
+             T_{\alpha} \cdot I_{\cO_1}&=I_{\cO_2}+I_{\cO}\\
+             T_{\alpha} \cdot I_{\cO_2}&=I_{\cO_1}+I_{\cO}\\
+             T_{\alpha} \cdot I_{\cO}&=(q-1)I_{\cO_1}+(q-1)I_{\cO_2}+(q-2)I_{\cO}.
+       \end{split}
+        \]
+        \item  Case $N$: Let $\cO_1$ be the rank $0$-orbit and $\cO$ be the rank $1$-orbit. 
+        \[
+       \begin{split}
+             T_{\alpha} \cdot I_{\cO_1}&=I_{\cO_1}+2 I_{\cO}\\
+             T_{\alpha} \cdot I_{\cO}&=(q-1)I_{\cO_1}+(q-2)I_{\cO}.
+       \end{split}
+        \]
+        \item Case $U$:  Both orbits are of rank $0$.
+        \[
+       \begin{split}
+             T_{\alpha} \cdot I_{\cO_1}&=I_{\cO_2}\\
+             T_{\alpha} \cdot I_{\cO_2}&=q I_{\cO_1}+(q-1)I_{\cO_2}.
+       \end{split}
+        \]
+    \end{enumerate}
+\end{lemma}
+The action of $T_{\alpha}$ on $I_{Y}$ can be reduced to the computations in \cref{{Hecke PGL2}}. 
+
+\begin{prop}
+    The deformation of the Hecke action: 
+       \begin{enumerate}
+        \item Case $G$: 
+        \[
+        T_\alpha\cdot  I_{\cO}=  I_{\cO}
+        \]
+        \item Case $T$: Let $\cO_1,\cO_2$ be the two rank $0$-orbit and $\cO$ be the rank $1$-orbit. 
+        \[
+       \begin{split}
+             T_{\alpha} \cdot I_{\cO_1}&=I_{\cO_2}+I_{\cO}\\
+             T_{\alpha} \cdot I_{\cO_2}&=I_{\cO_1}+I_{\cO}\\
+             T_{\alpha} \cdot I_{\cO}&=-I_{\cO}.
+       \end{split}
+        \]
+        \item  Case $N$: Let $\cO_1$ be the rank $0$-orbit and $\cO$ be the rank $1$-orbit. 
+        \[
+       \begin{split}
+             T_{\alpha} \cdot I_{\cO_1}&=I_{\cO_1}+2 I_{\cO}\\
+             T_{\alpha} \cdot I_{\cO}&=-I_{\cO}.
+       \end{split}
+        \]
+        \item Case $U$: 
+        \[
+       \begin{split}
+             T_{\alpha} \cdot I_{\cO_1}&=I_{\cO_2}\\
+             T_{\alpha} \cdot I_{\cO_2}&=q I_{\cO_1}.
+       \end{split}
+        \]
+    \end{enumerate}
+\end{prop}
+Let $\cX$ be the set of $B$-orbits in $X$ and 
+\[
+\cX_k=\{\cO\in \cX|\rank(\cO)=k\}. 
+\]
+For each $k$, we define $M_k\subset M$ consisting of functions support on $\cX_k$ and 
+\[
+M_{\geq k}= \bigoplus_{i\geq k} M_k.
+\]
+\begin{cor}
+The deformation of the Hecke algebra action at $1$ stable $M_{\geq k}$.  The action on the graded pieces  $M_{\geq k}/M_{\geq k+1}$ is given by 
+ \begin{enumerate}
+        \item Case $G$: 
+        \[
+        T_\alpha\cdot  I_{\cO}=  I_{\cO}
+        \]
+        \item Case $T$: Let $\cO_1,\cO_2$ be the two rank $0$-orbit and $\cO$ be the rank $1$-orbit. 
+        \[
+       \begin{split}
+             T_{\alpha} \cdot I_{\cO_1}&=I_{\cO_2}\\
+             T_{\alpha} \cdot I_{\cO_2}&=I_{\cO_1}\\
+             T_{\alpha} \cdot I_{\cO}&=-I_{\cO}.
+       \end{split}
+        \]
+        \item  Case $N$: Let $\cO_1$ be the rank $0$-orbit and $\cO$ be the rank $1$-orbit. 
+        \[
+       \begin{split}
+             T_{\alpha} \cdot I_{\cO_1}&=I_{\cO_1}\\
+             T_{\alpha} \cdot I_{\cO}&=-I_{\cO}.
+       \end{split}
+        \]
+        \item Case $U$: 
+        \[
+       \begin{split}
+             T_{\alpha} \cdot I_{\cO_1}&=I_{\cO_2}\\
+             T_{\alpha} \cdot I_{\cO_2}&=I_{\cO_1}.
+       \end{split}
+        \]
+    \end{enumerate}
+\end{cor}
+
+
+Knop defined an action of the Wely group on the set of $B$-orbits in $X$. For the simple reflection $s_\alpha$ corresponding to a simple root $\alpha$, it is defined as follows
+\begin{enumerate}
+	\item Type $G$, $s_\alpha$ stabilizes the unique $B$-orbits in $Y_\alpha$. 
+	\item Type $T$, $s_\alpha$ stabilizes the open orbits and interchange the other two. 
+	\item Type $N$, $s_\alpha$ stabilizes both orbits. 
+	\item Type $U$, $s_\alpha$  interchange the two orbits. 
+\end{enumerate}
+
+\begin{thm}
+  The deformation of this Hecke action is the Weyl group action on the Knop graph defined above.  \zjl{Define the decorated Knop graph to keep track of the $\pm 1$}
+\end{thm}
+
+Knop's little Weyl group $W_X$. 
+
+The $\SL_2/T$ example in \Cref{Hecke PGL2} is wrong. It has Non-trivial local system. There are four $B(\bF_p)$-orbits on $\SL_2/T$. The open geometric $B$-orbits split into two rational $B(F_p)$-orbits since the stablizer is $\bZ/2\bZ$. Explicitly
+$G/T\cong (\mathbb P^1\times \mathbb P^1)\setminus \diag (\mathbb P^1)$, choose $(\infty,0)\in \mathbb P^1\times \mathbb P^1$, then the stabilizer is $B\cap \bar B=T$.  The four $B$-orbits is represented by $(\infty, 0), (0,\infty)$, $(0,1)$ and $(0,a), a\notin F_p^{\times 2}$ , the first two orbits are closed and the last two is open, the stabilizer in $B$ is $T, T$ and $\bZ/2\bZ, \bZ/2\bZ$. The rank for these 3 orbits is $0,0,1,1$.
+
+Compute the Hecke action. 
+
+
+\printbibliography
+
+\end{document}
